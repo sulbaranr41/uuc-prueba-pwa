@@ -1,3 +1,4 @@
+import { comprobarConfiguracionIntegracionUUC } from "./integracion-preflight.js";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -50,6 +51,21 @@ const UUC_API_URL =
   "https://uuc-puente-seguro.sulbaranr41.workers.dev";
 
 export async function verificarPuenteUUC() {
+  const diagnostico = comprobarConfiguracionIntegracionUUC({
+    firebase: UUC_FIREBASE_CONFIG,
+    puente: { url: UUC_API_URL },
+    permisos: {
+      requiereValidacionServidor: UUC_AUTH_CONFIG.requiereValidacionServidor,
+      permiteRegistroDesdeApp: UUC_AUTH_CONFIG.permiteRegistroDesdeApp,
+      accesoPrivadoHabilitado: false,
+      pagosHabilitados: false,
+      modoPruebaPublica: true
+    }
+  });
+  if (!diagnostico.permiteConexionExterna) {
+    throw new Error("La configuración de integración no superó la revisión local.");
+  }
+
   const respuesta = await fetch(
     `${UUC_API_URL}/health`,
     {
