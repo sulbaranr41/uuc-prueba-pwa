@@ -66,3 +66,15 @@ Cambios documentales únicamente: añadir esta sección sin eliminar historial y
 - El traspaso CHAT 1 ya existe ahora, pero CHAT 2 sigue documentado como no cerrado; requiere reconciliación y ejecución segura de B01–B10.
 - Fuente de detalle: `UUC_TRASPASO_CHAT_3.md`.
 - **Estado CHAT 3: cierre documental por bloqueo, no C01–C12 técnicamente completados.**
+
+
+---
+
+## CHAT 4 — 2026-12-17 — continuidad y comunidad
+- GitHub accesible; se revisó código demostrativo (`app.js`), caché de shell público (`sw.js`) y contrato simulado (`contrato-autorizacion.mjs`).
+- Al consultar directamente `UUC_TRASPASO_CHAT_3.md` se obtuvo 404; un registro de CHAT 3 apareció en esta bitácora durante una edición concurrente, pero el archivo obligatorio continuó ausente al reintentar.
+- El cierre técnico de B01–B10 del CHAT 2 permanece sin acreditación. No se han confirmado contratos reales de comunidad, permisos, puntos ni sincronización.
+- D01–D08, D10 y D12: bloqueados/no verificados; D09 parcial (solo shell público); D11 parcial (tema claro/oscuro demo). No se han ejecutado pruebas reales D01–D12.
+- Se creó `UUC_TRASPASO_CHAT_4.md` con matriz de estado, pruebas documentales, riesgos y condiciones de desbloqueo.
+- Sin modificaciones de código o infraestructura, sin operaciones sobre datos privados ni pagos.
+- **CHAT 4: TRASPASO DOCUMENTAL PROVISIONAL; NO CERRADO TÉCNICAMENTE. No iniciar CHAT 5.**
