@@ -1,0 +1,25 @@
+name: Pruebas UUC sin datos privados
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'integracion-preflight.js'
+      - 'salud-publica.mjs'
+      - 'firebase-auth.js'
+      - 'tests/**'
+      - 'package.json'
+      - '.github/workflows/pruebas-seguridad.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ejecutar pruebas aisladas sin secretos
+        run: npm test
