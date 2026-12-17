@@ -117,3 +117,6 @@ Exigir verificación de firma RS256 con claves oficiales Firebase y rotación, i
 
 ### B05 — BLOQUEADO
 Consulta por UID Firebase verificado a fuente autorizada; asociación UID-miembro única, no asumir ID de hoja igual a UID ni usar email del cliente. Sin filas reales ni cambios de esquema; respuesta mínima y no-store.
+
+### B06 — BLOQUEADO
+Reutilizar política existente sin reconstruirla; recurso y rol resueltos en servidor. Premium vigente por tiempo del servidor y regla de gracia existente confirmada por fuente; administrador aprobado sin candados; Premium vencido conserva acceso estándar si aprobado. No inferir vigencia de un campo no documentado.
