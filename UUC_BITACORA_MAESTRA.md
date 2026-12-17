@@ -108,3 +108,6 @@ Lectura dirigida firebase-auth.js, integracion-preflight.js, salud-publica.mjs: 
 
 ### B02 — DISEÑO DEFINIDO / NO IMPLEMENTADO
 Propuesta condicionada a revisión de código real: HTTPS, autenticación servidor-servidor HMAC-SHA256 con secreto exclusivo en Worker Secrets y Script Properties; firma de versión, operación, timestamp, nonce y hash de payload canónico. Comparación constante, ventana corta, nonce de uso único con almacenamiento atómico y rechazo si no disponible; rotación por identificador de clave. Apps Script doPost recibe sobre firmado en body (no asumir acceso a headers HTTP). Respuesta mínima ligada a nonce/UID, autenticada si atraviesa intermediarios. No enviar ID token al Apps Script ni roles suministrados por cliente. CORS solo origen PWA; CORS no es autorización. Evaluar alternativa existente antes de adoptar HMAC; sin costes ni despliegue.
+
+### B03 — BLOQUEADO
+Obtener fuente Worker actual y Apps Script v1.3.0, configuración de despliegue y permisos de lectura; sin ello no se puede insertar integración sin reemplazar trabajo previo.
