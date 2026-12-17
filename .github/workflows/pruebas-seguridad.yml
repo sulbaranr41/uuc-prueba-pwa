@@ -8,6 +8,7 @@ on:
       - 'firebase-auth.js'
       - 'politicas-autorizacion.mjs'
       - 'guardia-membresia-simulada.mjs'
+      - 'contrato-autorizacion.mjs'
       - 'sw.js'
       - 'app.js'
       - 'index.html'
