@@ -95,3 +95,10 @@ Cambios documentales únicamente: añadir esta sección sin eliminar historial y
 - Restricciones conservadas: US$0, correo/contraseña, administración en web, contenido Premium protegido, sin compras in-app, no activar contratación antes de 2027-01-01.
 - Evidencia y procedimiento de desbloqueo: `UUC_INFORME_FINAL_IMPLEMENTACION.md`.
 - **Veredicto: NO APTO PARA LANZAMIENTO FINAL.** No se autoriza rotular la app como versión estable ni afirmar implementación finalizada. Se requiere cierre técnico comprobable de B, C y D y las pruebas E01–E12 pertinentes.
+
+
+---
+
+## CHAT 2 — Reanudación 2026-12-17
+- Leídos bitácora y traspaso CHAT 1; bloqueo documental RESUELTO. HEAD comprobado al reanudar: 8918b9ad9d363116301e41b2203f76eb5211ed27. Se conserva historial de chats 1–5.
+- B01 iniciado: pendiente obtener fuente y configuración efectiva de Worker, Firebase y Apps Script sin modificar producción.
