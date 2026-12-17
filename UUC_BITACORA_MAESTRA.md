@@ -123,3 +123,6 @@ Reutilizar política existente sin reconstruirla; recurso y rol resueltos en ser
 
 ### B07 — BLOQUEADO
 Solo APROBADO habilita recursos privados; PENDIENTE, RECHAZADO, REVOCADO y desconocidos denegados. Revocación efectiva en cada solicitud; validar transición y evitar reactivación por registro repetido.
+
+### B08 — BLOQUEADO
+SDK actual solo inicializa Auth; mantener habilitada=false hasta verificación. Preparar después signInWithEmailAndPassword, signOut, sendPasswordResetEmail y persistencia SDK; no guardar tokens manualmente, no cachear privados, borrar estado al cerrar sesión, revalidar membresía y revocación en servidor. Sin alta desde app.
