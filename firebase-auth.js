@@ -1,4 +1,5 @@
 import { comprobarConfiguracionIntegracionUUC } from "./integracion-preflight.js";
+import { comprobarSaludPublicaUUC } from "./salud-publica.mjs";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -66,34 +67,5 @@ export async function verificarPuenteUUC() {
     throw new Error("La configuración de integración no superó la revisión local.");
   }
 
-  const respuesta = await fetch(
-    `${UUC_API_URL}/health`,
-    {
-      method: "GET",
-      cache: "no-store"
-    }
-  );
-
-  if (!respuesta.ok) {
-    throw new Error(
-      "No se pudo verificar el puente seguro."
-    );
-  }
-
-  const datos = await respuesta.json();
-
-  if (
-    datos.ok !== true ||
-    datos.datosPrivados !== "bloqueados"
-  ) {
-    throw new Error(
-      "El puente no está en modo seguro."
-    );
-  }
-
-  return {
-    conectado: true,
-    estado: datos.estado,
-    autenticacion: datos.autenticacion
-  };
+  return comprobarSaludPublicaUUC(UUC_API_URL);
 }
