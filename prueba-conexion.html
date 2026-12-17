@@ -1,80 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-  <title>Prueba de conexión UUC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de conexión UUC</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #07152c;
-      color: white;
-      padding: 24px;
-      line-height: 1.6;
-    }
-    .panel {
-      max-width: 450px;
-      margin: 40px auto;
-      padding: 24px;
-      background: #122849;
-      border-radius: 16px;
-    }
-    button {
-      padding: 14px;
-      border: 0;
-      border-radius: 8px;
-      background: #21b8e6;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-    #resultado {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      margin-top: 20px;
-    }
+    body { font-family: Arial, sans-serif; background:#07152c; color:white; padding:24px; line-height:1.6; }
+    .panel { max-width:450px; margin:40px auto; padding:24px; background:#122849; border-radius:16px; }
+    button { display:block; margin:12px 0; padding:14px; border:0; border-radius:8px; background:#21b8e6; font-weight:bold; cursor:pointer; width:100%; }
+    button:disabled { opacity:.6; cursor:wait; }
+    #resultado { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:20px; }
+    .nota { font-size:14px; color:#cbd5e1; }
   </style>
 </head>
 <body>
   <main class="panel">
     <h2>Universo de Unos y Ceros</h2>
-    <p>Prueba de conexión segura con Cloudflare.</p>
-
-    <button id="probar" type="button">
-      Verificar conexión
-    </button>
-
-    <div id="resultado" role="status" aria-live="polite">
-      Sin comprobar.
-    </div>
+    <p>Pruebas de conexión segura con Cloudflare.</p>
+    <button id="probar" type="button">Verificar conexión</button>
+    <button id="probar-sin-token" type="button">Probar acceso sin token</button>
+    <div id="resultado" role="status" aria-live="polite">Sin comprobar.</div>
+    <p class="nota">Esta prueba no solicita correos, contraseñas ni tokens. No habilita acceso privado.</p>
   </main>
-
   <script type="module">
-    import { verificarPuenteUUC }
-      from "./firebase-auth.js";
-
-    const boton = document.getElementById("probar");
+    import { verificarPuenteUUC } from "./firebase-auth.js";
+    const API = "https://uuc-puente-seguro.sulbaranr41.workers.dev";
     const resultado = document.getElementById("resultado");
-
-    boton.addEventListener("click", async () => {
-      boton.disabled = true;
-      resultado.textContent = "Comprobando conexión...";
-
-      try {
-        const datos = await verificarPuenteUUC();
-        resultado.textContent =
-          "CONEXIÓN CORRECTA\n" +
-          "Estado: " + datos.estado + "\n" +
-          "Autenticación: " + datos.autenticacion;
-      } catch (error) {
-        resultado.textContent =
-          "ERROR DE CONEXIÓN\n" + error.message;
-      } finally {
-        boton.disabled = false;
+    const probar = document.getElementById("probar");
+    const probarSinToken = document.getElementById("probar-sin-token");
+    async function ejecutar(boton, fn) {
+      probar.disabled = true;
+      probarSinToken.disabled = true;
+      resultado.textContent = "Comprobando...";
+      try { resultado.textContent = await fn(); }
+      catch (error) { resultado.textContent = "ERROR DE CONEXIÓN\n" + String(error.message || error); }
+      finally { probar.disabled = false; probarSinToken.disabled = false; }
+    }
+    probar.addEventListener("click", () => ejecutar(probar, async () => {
+      const datos = await verificarPuenteUUC();
+      return "CONEXIÓN CORRECTA\nEstado: " + datos.estado + "\nAutenticación: " + datos.autenticacion;
+    }));
+    probarSinToken.addEventListener("click", () => ejecutar(probarSinToken, async () => {
+      const respuesta = await fetch(API + "/auth/check", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: "{}"
+      });
+      let datos;
+      try { datos = await respuesta.json(); }
+      catch { throw new Error("El servidor no devolvió una respuesta JSON válida (HTTP " + respuesta.status + ")."); }
+      if (respuesta.status === 401 && datos.error === "TOKEN_REQUERIDO") {
+        return "PRUEBA SUPERADA\nHTTP: 401\nError esperado: TOKEN_REQUERIDO\nNo se permitió el acceso sin token.";
       }
-    });
+      return "RESULTADO A REVISAR\nHTTP: " + respuesta.status + "\nRespuesta: " + JSON.stringify(datos);
+    }));
   </script>
 </body>
 </html>
