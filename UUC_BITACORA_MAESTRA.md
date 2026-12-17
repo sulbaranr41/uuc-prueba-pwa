@@ -22,3 +22,31 @@
 ### Estado de cierre
 
 CHAT 2: **NO CERRADO TÉCNICAMENTE**. Handoff documental de bloqueo disponible en `UUC_TRASPASO_CHAT_2.md`. No proceder con CHAT 3 como si la integración estuviese validada.
+
+
+---
+
+## Registro retrospectivo y verificable — CHAT 1 — 2026-12-17
+Esta sección preserva íntegro el registro precedente de CHAT 2. Auditoría sin cambios en código ni sistemas productivos. Referencia histórica: commit 72108e0a8bea8a238548b7daf43379086c426760, PASO 187.
+
+| Paso | Estado | Evidencia | Resultados | Pendientes / riesgos |
+|---|---|---|---|---|
+| A01 GitHub | VERIFICADO, clasificación parcial | Árbol main, archivos leídos, run CI 50169309957 success | PWA shell, 9 tests, CI y simuladores presentes | CI exitoso no prueba integración real; obsolescencia no certificada |
+| A02 PWA | PARCIAL / navegador Android BLOQUEADO | index.html, app.js, manifest, sw.js | 5 vistas públicas; registro SW, caché pública v12, iconos | Instalación física, HTTP/TLS y caché en navegador pendientes; entorno no resolvió hosts |
+| A03 Firebase | PARCIAL / consola BLOQUEADA | firebase-auth.js | projectId club-de-los-mil-uuc, SDK inicializado, habilitada=false | Authentication, dominios, roles y usuarios no verificables; configurar SDK no es autenticación |
+| A04 Cloudflare | PARCIAL / despliegue BLOQUEADO | firebase-auth.js, salud-publica.mjs, prueba-conexion.html | URL Worker; cliente usa GET /health y POST /auth/check con token ausente o ficticio | Código, rutas totales, CORS y verificación token real no accesibles |
+| A05 Apps Script | BLOQUEADO | Nombre informado UUC_DESARROLLO_APP_MOVIL, v1.3.0 indicada; búsqueda Drive sin coincidencia | Sin fuente de código ni consola del script | Funciones, propiedades, despliegue y permisos sin auditar |
+| A06 Miembros | ESTRUCTURA VERIFICADA / LÓGICA PARCIAL | BASE_USUARIOS_BLOG, metadatos de Sheets y encabezados | MIEMBROS: ID, CREADO, NOMBRE, EMAIL, ESTADO, NOVEDADES, CORREO_CONFIRMADO, ACTUALIZADO, ADMINISTRADOR, ROL; además MIEMBROS_SESIONES, MIEMBROS_AUDITORIA, REGISTRO_VERIFICACIONES | Falta probar qué backend lee las tablas y dónde se autoriza por UID. No se leyeron datos personales |
+| A07 Arquitectura | PARCIAL / privadas BLOQUEADAS | Imports y rutas de archivos de PWA | index.html -> app.js (público); prueba-conexion.html -> firebase-auth.js -> Worker /health; Firebase SDK sin login en shell | Worker -> Apps Script -> hoja NO DEMOSTRADO |
+
+### Inventario conservado
+Interfaz: index.html, app.js, styles.css. PWA: sw.js, manifest.webmanifest, icons/icon-192.png e icon-512.png. Integración preparada: firebase-auth.js, integracion-preflight.js, salud-publica.mjs. Diagnóstico: prueba-conexion.html, prueba-identidad.html (deshabilitada). Simuladores: contrato-autorizacion.mjs, guardia-membresia-simulada.mjs, politicas-autorizacion.mjs, recorrido-integracion-simulado.mjs, sesion-temporal-simulada.mjs. Pruebas: tests/ (9 archivos), package.json y .github/workflows/pruebas-seguridad.yml. No eliminar ninguno por presunción.
+
+### Árbitro adversarial
+La ejecución verde de CI no prueba conexión productiva; la configuración SDK no prueba login; la URL Worker no prueba despliegue; la hoja MIEMBROS no prueba integración; el código SW no prueba instalación Android; /health nunca autoriza membresías.
+
+### Decisiones
+Presupuesto US$0; app Universo de Unos y Ceros; Android APK + PWA; correo y contraseña, sin token heredado de acceso; alta previa en Club, administración de membresías en web; Premium con candado, sin contratación ni pruebas de pago antes de 2027-01-01; no cachear datos privados; rol Administrador completo condicionado a validación confiable; nivel 0 examen final, niveles 1–3 evaluaciones, 4+ vídeos/recursos sin examen obligatorio.
+
+### Cambios y próxima actividad
+Cambios documentales únicamente: añadir esta sección sin eliminar historial y crear UUC_TRASPASO_CHAT_1.md. No se alteraron configuraciones, código de ejecución, cuentas ni datos. CHAT 2 debe reconciliar su bloqueo previo con este documento y auditar integraciones reales antes de implementar.
