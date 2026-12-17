@@ -1,51 +1,51 @@
-# UUC — Traspaso CHAT 2 / bloqueo de prerrequisitos
+# UUC — Traspaso CHAT 2 actualizado
+Fecha 2026-12-17. Sustituye el bloqueo documental inicial; historial preservado en Git y bitácora.
 
-Fecha: 2026-12-17. Repositorio: https://github.com/sulbaranr41/uuc-prueba-pwa, rama `main`.
+## Resultado
+CHAT 1 leído y reconciliado. B01 parcial, B02 diseño propuesto, B03–B10 bloqueados. Cierre documental por bloqueos, no cierre técnico ni autorización real.
 
-## Alcance realmente efectuado
 
-Comprobación por GitHub de la existencia de `UUC_BITACORA_MAESTRA.md` y `UUC_TRASPASO_CHAT_1.md`; ambas devolvieron 404. Se verificó que el repositorio es accesible y que `main` es su rama predeterminada. **No se ejecutó auditoría técnica general**, ni se modificó código ni se desplegaron cambios.
+- Leídos bitácora y traspaso CHAT 1; bloqueo documental RESUELTO. HEAD comprobado al reanudar: 8918b9ad9d363116301e41b2203f76eb5211ed27. Se conserva historial de chats 1–5.
+- B01 iniciado: pendiente obtener fuente y configuración efectiva de Worker, Firebase y Apps Script sin modificar producción.
 
-## Estado B01–B10
+### B01 — PARCIAL / BLOQUEADO
+Lectura dirigida firebase-auth.js, integracion-preflight.js, salud-publica.mjs: SDK 11.10.0, proyecto club-de-los-mil-uuc, GET /health, acceso privado y login deshabilitados. No hay acceso confirmado a fuentes/versiones desplegadas Worker/Apps Script ni consola Firebase. Búsqueda de conectores: Firebase disponible para conectar, no conectado; sin conector directo Worker/Apps Script identificado. No repetir auditoría A.
 
-| Código | Estado | Motivo |
-|---|---|---|
-| B01 | BLOQUEADO / NO VERIFICADO | Falta traspaso CHAT 1 para determinar interfaces pendientes sin reauditar. |
-| B02 | BLOQUEADO / NO VERIFICADO | Falta diseño/validación anterior y configuración autorizada. |
-| B03 | BLOQUEADO / NO VERIFICADO | No hay evidencia verificable de fuente autorizada de membresía ni permisos. |
-| B04 | BLOQUEADO / NO VERIFICADO | No se ha validado identidad criptográfica en CHAT 2. |
-| B05 | BLOQUEADO / NO VERIFICADO | Fuente confiable por verificar. |
-| B06 | BLOQUEADO / NO VERIFICADO | No se ha validado autorización real de roles y vigencia. |
-| B07 | BLOQUEADO / NO VERIFICADO | No se ha validado ciclo de estados de miembro. |
-| B08 | BLOQUEADO / NO VERIFICADO | No se ha validado flujo de cuenta/sesión. |
-| B09 | BLOQUEADO / NO VERIFICADO | No se han ejecutado pruebas negativas de seguridad. |
-| B10 | BLOQUEADO / NO VERIFICADO | No se han ejecutado pruebas de integración ni auditoría adversarial. |
+### B02 — DISEÑO DEFINIDO / NO IMPLEMENTADO
+Propuesta condicionada a revisión de código real: HTTPS, autenticación servidor-servidor HMAC-SHA256 con secreto exclusivo en Worker Secrets y Script Properties; firma de versión, operación, timestamp, nonce y hash de payload canónico. Comparación constante, ventana corta, nonce de uso único con almacenamiento atómico y rechazo si no disponible; rotación por identificador de clave. Apps Script doPost recibe sobre firmado en body (no asumir acceso a headers HTTP). Respuesta mínima ligada a nonce/UID, autenticada si atraviesa intermediarios. No enviar ID token al Apps Script ni roles suministrados por cliente. CORS solo origen PWA; CORS no es autorización. Evaluar alternativa existente antes de adoptar HMAC; sin costes ni despliegue.
 
-## Archivos modificados / creados
+### B03 — BLOQUEADO
+Obtener fuente Worker actual y Apps Script v1.3.0, configuración de despliegue y permisos de lectura; sin ello no se puede insertar integración sin reemplazar trabajo previo.
 
-- Creado: `UUC_BITACORA_MAESTRA.md` como registro **provisional**, no como recuperación de la bitácora original.
-- Creado: `UUC_TRASPASO_CHAT_2.md` como constancia del bloqueo.
-- Ningún archivo de código modificado.
+### B04 — BLOQUEADO
+Exigir verificación de firma RS256 con claves oficiales Firebase y rotación, iss=https://securetoken.google.com/club-de-los-mil-uuc, aud=club-de-los-mil-uuc, sub no vacío, exp/iat/auth_time válidos; comprobar cuenta deshabilitada y revocación mediante consulta autorizada a Firebase Auth (auth_time frente a validSince/tokensValidAfterTime); denegar ante fallo. No se probó ningún token real.
 
-## Estado de conexión
+### B05 — BLOQUEADO
+Consulta por UID Firebase verificado a fuente autorizada; asociación UID-miembro única, no asumir ID de hoja igual a UID ni usar email del cliente. Sin filas reales ni cambios de esquema; respuesta mínima y no-store.
 
-- GitHub: acceso al repositorio confirmado.
-- Firebase `club-de-los-mil-uuc`: conexión efectiva no verificada en CHAT 2.
-- Cloudflare `https://uuc-puente-seguro.sulbaranr41.workers.dev`: integración interna no verificada en CHAT 2.
-- Apps Script `UUC_DESARROLLO_APP_MOVIL`: conexión no verificada en CHAT 2.
-- PWA `https://sulbaranr41.github.io/uuc-prueba-pwa/`: no se realizaron pruebas de flujo en CHAT 2.
+### B06 — BLOQUEADO
+Reutilizar política existente sin reconstruirla; recurso y rol resueltos en servidor. Premium vigente por tiempo del servidor y regla de gracia existente confirmada por fuente; administrador aprobado sin candados; Premium vencido conserva acceso estándar si aprobado. No inferir vigencia de un campo no documentado.
 
-## Pruebas y resultados
+### B07 — BLOQUEADO
+Solo APROBADO habilita recursos privados; PENDIENTE, RECHAZADO, REVOCADO y desconocidos denegados. Revocación efectiva en cada solicitud; validar transición y evitar reactivación por registro repetido.
 
-- Lectura de documentos obligatorios en GitHub: **fallida**, 404 en ambos archivos.
-- Lectura metadatos del repositorio: **correcta**; predeterminada `main`.
-- B01–B10 y pruebas automatizadas: **no ejecutadas** por bloqueo documental.
-- No se utilizaron datos de miembros reales, secretos ni pagos.
+### B08 — BLOQUEADO
+SDK actual solo inicializa Auth; mantener habilitada=false hasta verificación. Preparar después signInWithEmailAndPassword, signOut, sendPasswordResetEmail y persistencia SDK; no guardar tokens manualmente, no cachear privados, borrar estado al cerrar sesión, revalidar membresía y revocación en servidor. Sin alta desde app.
 
-## Pendientes para desbloquear CHAT 2
+### B09 — BLOQUEADO / NO EJECUTADO
+Matriz de aceptación: token ausente, alterado, expirado, proyecto incorrecto, revocado o cuenta deshabilitada; UID cruzado, rol inyectado, miembro no aprobado, Premium vencido, nonce repetido, firma incorrecta, timeout, fallo fuente, CORS origen ajeno. Todos deben denegar acceso privado según corresponda; no declarar resultados sin ejecución.
 
-Obtener el cierre auténtico de CHAT 1 y sincronizarlo con GitHub; conciliar bitácora original con registro provisional; determinar la lista B01–B10 pendiente exacta; solo entonces implementar y verificar en entorno controlado sin habilitar producción.
+### B10 — BLOQUEADO / NO EJECUTADO
+Pruebas reales controladas y revisión adversarial pendientes de fuente/configuración y entorno autorizado. CI histórica no acredita integración. No activar pagos ni producción.
 
-## Indicaciones a CHAT 3
 
-**NO INICIAR CHAT 3 como continuación técnica aprobada:** CHAT 2 permanece bloqueado. Una vez recuperado CHAT 1, retomar CHAT 2, ejecutar/registrar B01–B10 según corresponda, y sustituir esta nota de bloqueo con evidencia técnica real. El texto 'CHAT 2 CERRADO' no es aplicable hasta ese momento.
+## Archivos, conexiones y pruebas
+Solo documentación: UUC_BITACORA_MAESTRA.md actualizada individualmente B01–B10 y este traspaso. Sin cambios de código o despliegue. GitHub conectado. Firebase club-de-los-mil-uuc configurado en cliente, consola no validada. Worker https://uuc-puente-seguro.sulbaranr41.workers.dev con rutas declaradas GET /health y POST /auth/check (según CHAT 1), despliegue no verificado. Apps Script UUC_DESARROLLO_APP_MOVIL v1.3.0 informado, endpoint efectivo y código no confirmados. PWA https://sulbaranr41.github.io/uuc-prueba-pwa/ conserva modo público. Pruebas: lectura documental y estática; sin nuevas pruebas automatizadas ni HTTP privado, credenciales o pagos.
+
+## Desbloqueo
+1. Obtener fuentes actuales Worker y Apps Script de consolas autorizadas, versiones, rutas, permisos y nombres de bindings/propiedades sin valores. No publicar secretos ni datos personales ni fuente privada sin autorización.
+2. Conectar Firebase o aportar configuración de solo lectura: proveedor email/password, dominios, controles revocación y cuenta deshabilitada.
+3. Retomar B01 con evidencia real, conciliar B02 con contratos existentes y ejecutar B03–B10 en entorno controlado con cuentas ficticias autorizadas.
+
+## CHAT 3
+Solo shell público y recursos ficticios, sin reconstruir simuladores. No habilitar academia privada hasta evidencia de B03–B10. Mantener restricciones educativas, US$0 y prohibición de contratación/pruebas operativas de pago antes del 2027-01-01. No iniciar CHAT 3 automáticamente. Cierre documental con bloqueos explícitos, no certificación técnica.
