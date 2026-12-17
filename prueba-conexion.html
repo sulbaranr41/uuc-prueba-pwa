@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Prueba de conexión UUC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #07152c;
+      color: white;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .panel {
+      max-width: 450px;
+      margin: 40px auto;
+      padding: 24px;
+      background: #122849;
+      border-radius: 16px;
+    }
+    button {
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #21b8e6;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    #resultado {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h2>Universo de Unos y Ceros</h2>
+    <p>Prueba de conexión segura con Cloudflare.</p>
+
+    <button id="probar" type="button">
+      Verificar conexión
+    </button>
+
+    <div id="resultado" role="status" aria-live="polite">
+      Sin comprobar.
+    </div>
+  </main>
+
+  <script type="module">
+    import { verificarPuenteUUC }
+      from "./firebase-auth.js";
+
+    const boton = document.getElementById("probar");
+    const resultado = document.getElementById("resultado");
+
+    boton.addEventListener("click", async () => {
+      boton.disabled = true;
+      resultado.textContent = "Comprobando conexión...";
+
+      try {
+        const datos = await verificarPuenteUUC();
+        resultado.textContent =
+          "CONEXIÓN CORRECTA\n" +
+          "Estado: " + datos.estado + "\n" +
+          "Autenticación: " + datos.autenticacion;
+      } catch (error) {
+        resultado.textContent =
+          "ERROR DE CONEXIÓN\n" + error.message;
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
