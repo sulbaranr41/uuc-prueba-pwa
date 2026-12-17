@@ -12,6 +12,8 @@
 const roles = new Set(['ESTANDAR', 'PREMIUM', 'ADMINISTRADOR']);
 const estados = new Set(['APROBADO', 'PENDIENTE', 'RECHAZADO', 'REVOCADO']);
 const visibilidades = new Set(['PUBLICO', 'ESTANDAR', 'PREMIUM', 'ADMINISTRADOR']);
+const own = (obj, key) => obj !== null && typeof obj === 'object' &&
+  !Array.isArray(obj) && Object.hasOwn(obj, key);
 
 function negar(codigo) {
   return Object.freeze({
@@ -34,7 +36,8 @@ export function evaluarPoliticaMiembroUUC(entrada) {
     return negar('SOLICITUD_INVALIDA');
   }
   const { identidad, miembro, recurso } = entrada;
-  if (!recurso || !visibilidades.has(recurso.visibilidad)) {
+  if (!own(entrada, 'recurso') || !own(recurso, 'visibilidad') ||
+      !visibilidades.has(recurso.visibilidad)) {
     return negar('RECURSO_NO_RECONOCIDO');
   }
   // La vista pública no requiere sesión; nunca devuelve contenido protegido.
@@ -44,11 +47,14 @@ export function evaluarPoliticaMiembroUUC(entrada) {
       datosPrivados: false, pagosHabilitados: false
     });
   }
-  if (!identidad || identidad.verificada !== true ||
+  if (!own(entrada, 'identidad') || !own(identidad, 'verificada') ||
+      !own(identidad, 'uid') || identidad.verificada !== true ||
       typeof identidad.uid !== 'string' || !identidad.uid.trim()) {
     return negar('IDENTIDAD_NO_VERIFICADA');
   }
-  if (!miembro || typeof miembro.uid !== 'string' ||
+  if (!own(entrada, 'miembro') ||
+      !['uid','rol','estado','premiumVigente'].every(key => own(miembro, key)) ||
+      typeof miembro.uid !== 'string' ||
       miembro.uid !== identidad.uid ||
       !roles.has(miembro.rol) || !estados.has(miembro.estado)) {
     return negar('MEMBRESIA_NO_VALIDA');
