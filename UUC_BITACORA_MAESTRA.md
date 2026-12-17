@@ -78,3 +78,20 @@ Cambios documentales únicamente: añadir esta sección sin eliminar historial y
 - Se creó `UUC_TRASPASO_CHAT_4.md` con matriz de estado, pruebas documentales, riesgos y condiciones de desbloqueo.
 - Sin modificaciones de código o infraestructura, sin operaciones sobre datos privados ni pagos.
 - **CHAT 4: TRASPASO DOCUMENTAL PROVISIONAL; NO CERRADO TÉCNICAMENTE. No iniciar CHAT 5.**
+
+
+---
+
+## Registro CHAT 5 — 2026-12-17 — control de lanzamiento
+
+- Se leyeron obligatoriamente esta bitácora y `UUC_TRASPASO_CHAT_4.md`, además de traspasos 1 y 2 y archivos principales del repositorio.
+- `UUC_TRASPASO_CHAT_3.md` no figuró en el inventario de raíz de `main`. El traspaso 4 declara **CHAT 4 BLOQUEADO — NO CERRADO TÉCNICAMENTE** y el traspaso 2 conserva B01–B10 sin validación real.
+- Código `app.js`: interfaz **demostrativa pública** (Inicio, Cursos, Biblioteca, Comunidad y Más); no implementa acceso privado, cursos, comunidad ni sincronización en vivo.
+- `firebase-auth.js`: Firebase configurado pero `habilitada:false`, `permiteRegistroDesdeApp:false`; no se certifica autenticación.
+- `sw.js`: `uuc-public-shell-v12`, recursos públicos limitados; manifest con modo standalone. No se acreditó prueba física Android ni instalación real.
+- Inventariados nueve archivos `tests/*.test.mjs` y workflow de seguridad. CHAT 1 documentó un run verde histórico 50169309957. Consulta en CHAT 5 detectó run reciente 50171758520 aún en cola y ejecuciones anteriores canceladas; no se infiere CI actual exitoso.
+- E01 parcial documental; E05/E07 parciales estáticos; E11 parcial documental. E02/E03/E12 bloqueados; E04/E06/E08/E09/E10 no ejecutados.
+- **Sin cambios de funcionalidad, sin despliegues, sin APK, sin pagos, sin credenciales de prueba y sin intervención sobre miembros reales.**
+- Restricciones conservadas: US$0, correo/contraseña, administración en web, contenido Premium protegido, sin compras in-app, no activar contratación antes de 2027-01-01.
+- Evidencia y procedimiento de desbloqueo: `UUC_INFORME_FINAL_IMPLEMENTACION.md`.
+- **Veredicto: NO APTO PARA LANZAMIENTO FINAL.** No se autoriza rotular la app como versión estable ni afirmar implementación finalizada. Se requiere cierre técnico comprobable de B, C y D y las pruebas E01–E12 pertinentes.
