@@ -9,6 +9,7 @@ on:
       - 'politicas-autorizacion.mjs'
       - 'guardia-membresia-simulada.mjs'
       - 'contrato-autorizacion.mjs'
+      - 'recorrido-integracion-simulado.mjs'
       - 'sw.js'
       - 'app.js'
       - 'index.html'
