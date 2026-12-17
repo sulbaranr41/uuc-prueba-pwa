@@ -10,6 +10,7 @@ on:
       - 'guardia-membresia-simulada.mjs'
       - 'contrato-autorizacion.mjs'
       - 'recorrido-integracion-simulado.mjs'
+      - 'sesion-temporal-simulada.mjs'
       - 'sw.js'
       - 'app.js'
       - 'index.html'
