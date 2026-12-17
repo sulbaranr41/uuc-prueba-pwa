@@ -19,8 +19,9 @@
     <p>Pruebas de conexión segura con Cloudflare.</p>
     <button id="probar" type="button">Verificar conexión</button>
     <button id="probar-sin-token" type="button">Probar acceso sin token</button>
+    <button id="probar-token-invalido" type="button">Probar token inválido</button>
     <div id="resultado" role="status" aria-live="polite">Sin comprobar.</div>
-    <p class="nota">Esta prueba no solicita correos, contraseñas ni tokens. No habilita acceso privado.</p>
+    <p class="nota">Estas pruebas no solicitan correos, contraseñas ni tokens reales. La prueba de token inválido usa un valor ficticio fijo. No habilitan acceso privado.</p>
   </main>
   <script type="module">
     import { verificarPuenteUUC } from "./firebase-auth.js";
@@ -28,13 +29,15 @@
     const resultado = document.getElementById("resultado");
     const probar = document.getElementById("probar");
     const probarSinToken = document.getElementById("probar-sin-token");
+    const probarTokenInvalido = document.getElementById("probar-token-invalido");
     async function ejecutar(boton, fn) {
       probar.disabled = true;
       probarSinToken.disabled = true;
+      probarTokenInvalido.disabled = true;
       resultado.textContent = "Comprobando...";
       try { resultado.textContent = await fn(); }
       catch (error) { resultado.textContent = "ERROR DE CONEXIÓN\n" + String(error.message || error); }
-      finally { probar.disabled = false; probarSinToken.disabled = false; }
+      finally { probar.disabled = false; probarSinToken.disabled = false; probarTokenInvalido.disabled = false; }
     }
     probar.addEventListener("click", () => ejecutar(probar, async () => {
       const datos = await verificarPuenteUUC();
@@ -52,6 +55,25 @@
       catch { throw new Error("El servidor no devolvió una respuesta JSON válida (HTTP " + respuesta.status + ")."); }
       if (respuesta.status === 401 && datos.error === "TOKEN_REQUERIDO") {
         return "PRUEBA SUPERADA\nHTTP: 401\nError esperado: TOKEN_REQUERIDO\nNo se permitió el acceso sin token.";
+      }
+      return "RESULTADO A REVISAR\nHTTP: " + respuesta.status + "\nRespuesta: " + JSON.stringify(datos);
+    }));
+    probarTokenInvalido.addEventListener("click", () => ejecutar(probarTokenInvalido, async () => {
+      // Valor fijo y ficticio; nunca se solicita ni transmite un token de una cuenta real.
+      const respuesta = await fetch(API + "/auth/check", {
+        method: "POST",
+        cache: "no-store",
+        headers: {
+          "Authorization": "Bearer uuc.prueba.invalida",
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      });
+      let datos;
+      try { datos = await respuesta.json(); }
+      catch { throw new Error("El servidor no devolvió JSON válido (HTTP " + respuesta.status + ")."); }
+      if (respuesta.status === 401 && datos.error === "TOKEN_INVALIDO") {
+        return "PRUEBA SUPERADA\nHTTP: 401\nError esperado: TOKEN_INVALIDO\nEl servidor rechazó el token ficticio.";
       }
       return "RESULTADO A REVISAR\nHTTP: " + respuesta.status + "\nRespuesta: " + JSON.stringify(datos);
     }));
