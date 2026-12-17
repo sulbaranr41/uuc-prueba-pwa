@@ -126,3 +126,6 @@ Solo APROBADO habilita recursos privados; PENDIENTE, RECHAZADO, REVOCADO y desco
 
 ### B08 — BLOQUEADO
 SDK actual solo inicializa Auth; mantener habilitada=false hasta verificación. Preparar después signInWithEmailAndPassword, signOut, sendPasswordResetEmail y persistencia SDK; no guardar tokens manualmente, no cachear privados, borrar estado al cerrar sesión, revalidar membresía y revocación en servidor. Sin alta desde app.
+
+### B09 — BLOQUEADO / NO EJECUTADO
+Matriz de aceptación: token ausente, alterado, expirado, proyecto incorrecto, revocado o cuenta deshabilitada; UID cruzado, rol inyectado, miembro no aprobado, Premium vencido, nonce repetido, firma incorrecta, timeout, fallo fuente, CORS origen ajeno. Todos deben denegar acceso privado según corresponda; no declarar resultados sin ejecución.
