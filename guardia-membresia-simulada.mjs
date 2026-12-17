@@ -11,6 +11,8 @@
 import { evaluarPoliticaMiembroUUC } from './politicas-autorizacion.mjs';
 
 const VISIBILIDADES = new Set(['ESTANDAR','PREMIUM','ADMINISTRADOR']);
+const own = (obj, key) => obj !== null && typeof obj === 'object' &&
+  !Array.isArray(obj) && Object.hasOwn(obj, key);
 
 const denegar = codigo => Object.freeze({
   autorizado: false, codigo, accesoPrivado: false, pagosHabilitados: false
@@ -33,15 +35,17 @@ export async function simularGuardiaServidorUUC({
     // El adaptador real debe verificar firma, issuer, audience, expiración,
     // revocación de token y pertenencia al proyecto Firebase esperado.
     const identidad = await verificarIdToken(token);
-    if (!identidad || identidad.verificada !== true ||
-        typeof identidad.uid !== 'string' || !identidad.uid.trim()) {
+    if (!own(identidad, 'verificada') || !own(identidad, 'uid') ||
+        identidad.verificada !== true || typeof identidad.uid !== 'string' ||
+        !identidad.uid.trim()) {
       return denegar('IDENTIDAD_NO_VERIFICADA');
     }
 
     // El registro se obtiene por uid verificado, no por correo ni por rol
     // declarado por el navegador.
     const registro = await consultarMiembroPorUid(identidad.uid);
-    if (!registro || registro.uid !== identidad.uid) {
+    if (!['uid','estado','rol','premiumVigente'].every(key => own(registro, key)) ||
+        registro.uid !== identidad.uid) {
       return denegar('MEMBRESIA_NO_VALIDA');
     }
     // Proyección cerrada de datos: no filtrar nombres, correos o información
