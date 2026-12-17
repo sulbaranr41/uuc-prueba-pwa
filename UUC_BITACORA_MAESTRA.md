@@ -120,3 +120,6 @@ Consulta por UID Firebase verificado a fuente autorizada; asociación UID-miembr
 
 ### B06 — BLOQUEADO
 Reutilizar política existente sin reconstruirla; recurso y rol resueltos en servidor. Premium vigente por tiempo del servidor y regla de gracia existente confirmada por fuente; administrador aprobado sin candados; Premium vencido conserva acceso estándar si aprobado. No inferir vigencia de un campo no documentado.
+
+### B07 — BLOQUEADO
+Solo APROBADO habilita recursos privados; PENDIENTE, RECHAZADO, REVOCADO y desconocidos denegados. Revocación efectiva en cada solicitud; validar transición y evitar reactivación por registro repetido.
