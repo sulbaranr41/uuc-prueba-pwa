@@ -50,3 +50,19 @@ Presupuesto US$0; app Universo de Unos y Ceros; Android APK + PWA; correo y cont
 
 ### Cambios y próxima actividad
 Cambios documentales únicamente: añadir esta sección sin eliminar historial y crear UUC_TRASPASO_CHAT_1.md. No se alteraron configuraciones, código de ejecución, cuentas ni datos. CHAT 2 debe reconciliar su bloqueo previo con este documento y auditar integraciones reales antes de implementar.
+
+
+---
+
+## CHAT 3 — 2026-12-17 — inspección conservadora de Academia Móvil
+- Documentos: se leyeron `UUC_BITACORA_MAESTRA.md` y `UUC_TRASPASO_CHAT_2.md`; durante CHAT 3 apareció `UUC_TRASPASO_CHAT_1.md` y se leyó sin borrar historia anterior.
+- Evidencia de código en `main`: `app.js`, `index.html`, `styles.css`, `firebase-auth.js`, `integracion-preflight.js`, `sw.js`, `package.json`.
+- C01: revisión estática parcial, sin cambio de diseño ni prueba física.
+- C02: navegación demo existente; acceso real deshabilitado expresamente en `firebase-auth.js`.
+- C03–C05 y C07–C11: sin integración académica real verificada; BLOQUEADAS por fuente/contratos backend y seguridad pendiente de B01–B10.
+- C06: reglas de nivel 0 examen final; 1–3 evaluaciones/exámenes; 4+ vídeos/recursos sin examen obligatorio, **registradas, no implementadas**.
+- C12: no ejecutadas pruebas académicas integradas. La CI previa mencionada por CHAT 1 no certifica academia real.
+- No se modificó código, no se publicaron contenidos, no se probaron pagos ni credenciales.
+- El traspaso CHAT 1 ya existe ahora, pero CHAT 2 sigue documentado como no cerrado; requiere reconciliación y ejecución segura de B01–B10.
+- Fuente de detalle: `UUC_TRASPASO_CHAT_3.md`.
+- **Estado CHAT 3: cierre documental por bloqueo, no C01–C12 técnicamente completados.**
