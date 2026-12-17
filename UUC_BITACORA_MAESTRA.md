@@ -129,3 +129,6 @@ SDK actual solo inicializa Auth; mantener habilitada=false hasta verificación. 
 
 ### B09 — BLOQUEADO / NO EJECUTADO
 Matriz de aceptación: token ausente, alterado, expirado, proyecto incorrecto, revocado o cuenta deshabilitada; UID cruzado, rol inyectado, miembro no aprobado, Premium vencido, nonce repetido, firma incorrecta, timeout, fallo fuente, CORS origen ajeno. Todos deben denegar acceso privado según corresponda; no declarar resultados sin ejecución.
+
+### B10 — BLOQUEADO / NO EJECUTADO
+Pruebas reales controladas y revisión adversarial pendientes de fuente/configuración y entorno autorizado. CI histórica no acredita integración. No activar pagos ni producción.
