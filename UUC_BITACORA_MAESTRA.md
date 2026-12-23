@@ -421,3 +421,6 @@ Captura de Cloud Shell confirma actualización de política IAM versión 3 sobre
 
 ### Paso 3.18 — Variante temporal Worker QA, 23-12-2026
 Captura del editor muestra variante temporal cargada, sin diagnósticos visibles (0 errores/advertencias); captura posterior de `/health` reporta versión `qa-identidad-1.1.0-temporal`, estado operativo, datos privados bloqueados. Se prepara secreto `UUC_QA_OAUTH_ACCESS_TOKEN` en Worker QA con token OAuth impersonado de 900 segundos, introducido por titular exclusivamente en panel Cloudflare, sin enviarlo al chat ni repositorio. Alcance IAM restringido al permiso de lectura QA; token de corta vida no es solución de producción. Retirar secreto y binding tras pruebas. Aún no se confirma lookup real ni permiso de emisión efectivo.
+
+### Pasos 3.19–3.20 — Credencial OAuth temporal QA configurada (reporte del titular), 23-12-2026
+Titular confirma generación de token mediante impersonación QA con duración solicitada 900 s y registro como secreto `UUC_QA_OAUTH_ACCESS_TOKEN` en Cloudflare QA. No se compartió valor ni captura del token. Emisión y almacenamiento reportados, no verificados independientemente; realizar prueba positiva de identidad de inmediato, retirar secreto/binding después y no tratar esta credencial efímera como integración de producción.
