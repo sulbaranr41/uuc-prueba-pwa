@@ -328,3 +328,6 @@ Captura de vista previa Cloudflare para GET /health devuelve ok:true, estado:ope
 
 ### Paso 1.4 — Plan Cloudflare verificado, 23-12-2026
 Captura del titular muestra plan actual Gratuito, 0 US$, 100.000 solicitudes/día y hasta 10 ms CPU/solicitud. No se cambió plan ni contrató servicio. Cuotas observadas no equivalen a prueba de rendimiento del candidato RSA/HMAC/OAuth. Mantener dentro de límites gratuitos, detener QA si no viable; producción intacta. Paso 1 de inventario y acceso recuperado. Siguiente: crear entorno QA independiente, comenzando por Firebase QA separado y plan Spark verificable; después Worker QA con proyecto y origen QA, Apps Script/Sheet ficticios y secreto S2S fuera de GitHub.
+
+### Paso 2.1 — Inventario Firebase, 23-12-2026
+Captura de consola del titular muestra dos proyectos separados: Club de los Mil UUC (`club-de-los-mil-uuc`) y UUC Registro Pruebas (`uuc-registro-pruebas`). Se prioriza evaluar reutilización del segundo antes de crear otro, sujeto a confirmar finalidad, plan gratuito, aislamiento de producción y ausencia de datos reales. No se modifica ningún proyecto. Próximo paso: revisar resumen del proyecto de pruebas, sin exponer usuarios ni secretos.
