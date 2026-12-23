@@ -295,3 +295,6 @@ Inspección de index.html/CSS: viewport, lang es-CL, estados y etiquetas, foco, 
 
 ### E07 — PARCIAL ESTÁTICO / INSTALACIÓN Y OFFLINE BLOQUEADOS
 Manifest parseable con nombre, scope, standalone y start_url; cabeceras PNG comprobadas 192×192 y 512×512; los archivos allowlist existen. SW versión uuc-public-shell-chat4-qa-v1; precaché pública y eliminación de versiones anteriores de su prefijo, rutas privadas excluidas. Prueba de ciclo real instalación/actualización/offline/reconexión pendiente; URL pública fija apunta a main, no demuestra esta rama. No publicar rama ni usar datos privados.
+
+### E08 — PLAN DE EMPAQUETADO PREPARADO / CONSTRUCCIÓN BLOQUEADA
+No existe proyecto Android/APK en árbol de rama. Java 21 disponible, SDK/Gradle/adb/apksigner/zipalign/emulador ausentes; no descargar herramientas desde red no autorizada ni gastar. Candidato solo para QA después de disponer de entorno seguro: Android SDK y herramientas gratuitas, empaque de shell o PWA QA por origen HTTPS controlado; definir identificador, mínimo Android y método tras prueba; no construir APK estable ni apuntar a main por error.
