@@ -132,3 +132,16 @@ Matriz de aceptación: token ausente, alterado, expirado, proyecto incorrecto, r
 
 ### B10 — BLOQUEADO / NO EJECUTADO
 Pruebas reales controladas y revisión adversarial pendientes de fuente/configuración y entorno autorizado. CI histórica no acredita integración. No activar pagos ni producción.
+
+
+---
+
+## CHAT 2 — Reanudación 2026-12-23 — B01.1/B01.2/B01.3
+Evidencia nueva directa en consolas autorizadas, sin modificar código, configuración, permisos ni producción.
+
+- **B01.1 Cloudflare: pendiente de autenticación.** El dashboard abrió correctamente, pero presentó formulario de inicio de sesión; no se obtuvo todavía fuente del Worker, versionado ni bindings. Próximo paso: acceso a consola por el método habitual del titular; no publicar credenciales ni secretos.
+- **B01.2 Firebase: configuración verificada en consola.** Proyecto club-de-los-mil-uuc, Authentication: único proveedor listado correo/contraseña habilitado; plan Spark (USD 0/mes). Dominios autorizados: sulbaranr41.github.io, script.google.com y los defaults localhost, club-de-los-mil-uuc.firebaseapp.com, club-de-los-mil-uuc.web.app. Protección contra enumeración de correo habilitada. Creación y eliminación de cuentas por usuarios habilitadas en Firebase: no equivalen a aprobación del Club. La autorización debe denegar cuentas no vinculadas/aprobadas incluso si obtienen ID token. No se consultaron usuarios ni se alteró configuración. Pendiente comprobar revocación/deshabilitación en el backend, no deducirlo de la consola.
+- **B01.3 Apps Script: fuente actual y despliegue identificados.** Proyecto UUC_DESARROLLO_APP_MOVIL, editor Código.gs (único archivo visible). doGet retorna diagnóstico v1.0.0 y membresías bloqueadas; doPost retorna incondicionalmente INTEGRACION_NO_HABILITADA v1.2.0, sin autenticación ni conexión a membresías, aun si la propiedad UUC_INTEGRACION_HABILITADA fuese true. Existen pruebas internas de bloqueo y diagnóstico ficticio; no se repitieron. La implementación activa más reciente es «UUC Diagnostico Seguro v1.3.0», versión 4 del 17/12/2026, 18:25, ejecuta como titular, acceso **Solo yo**; también figuran dos implementaciones activas anteriores. El endpoint efectivo se observó en consola, se omite del repositorio público por ser privado. La fuente del editor no se equipara automáticamente a la versión desplegada. El permiso Solo yo es un bloqueo de integración con Worker sin identidad/permiso autorizado; no ampliar acceso ni cambiar propiedad. No se accedió a filas de miembros.
+- **B02/B03/B05:** la propuesta previa de autenticación S2S sigue condicionada; no existe un receptor de membresía en el script móvil actual; falta contrastar con Worker y fuente autorizada del Club. No cambiar permisos de Apps Script ni conectar hoja real sin diseño y autorización.
+- **B04/B06–B10:** sin nueva prueba criptográfica, autorización, login real ni integración adversarial. Se mantiene bloqueo de datos privados. Sin pagos ni altas de miembros.
+- Próxima acción exacta: desbloquear consola Cloudflare, revisar fuente/versiones/bindings sin valores secretos, contrastar las rutas con Apps Script; después preparar integración aislada y pruebas ficticias antes de solicitar autorización de producción. No repetir B01.2 ni B01.3; solo verificar versión desplegada si se requiere.
