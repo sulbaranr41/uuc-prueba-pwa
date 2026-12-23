@@ -308,3 +308,6 @@ Voluntarios opcionales, sin mínimo. Solo invitar tras aprobar versión QA segur
 ### E11 — DOCUMENTACIÓN Y TRIAGE COMPLETADOS; FIX DE INTEGRACIÓN BLOQUEADO
 Informe actualizado incluye instalación limitada, protocolo QA, severidad, mantenimiento/rollback y soporte; se conservan bloqueos de app, no se abre acceso ni se cambia código solo para aparentar solución. Las correcciones de integración dependen de E02–E05. Sin defectos críticos nuevos confirmados, pero riesgo crítico de autorización no validada; no afirmar seguridad. No hay canal de soporte operativo nuevo.
 Informe actualizado en commit 37e9108cc76c82aa32b145bb82fe7dda9f343228, preserva evaluación histórica.
+
+### E12 — NO APTO / CIERRE LOCAL Y DOCUMENTAL
+No fusionar ni desplegar; no publicar APK ni activar pagos. Informe vigente y bitácora conservan historial. Lanzamiento condicionado a QA real aprobado, catálogo/comunidad sincronizados, Android/PWA instalados, seguridad, firma y autorización formal. US$0: no se contrató ni compró en este chat; cuotas/facturación de QA futuras requieren verificar. No declarar implementación finalizada.
