@@ -1,3 +1,115 @@
+# UUC — Informe final de implementación y decisión de lanzamiento
+
+**Actualización vigente: 23-12-2026 · Chat 5 de 5 · NO APTO PARA LANZAMIENTO PRODUCTIVO.**
+Alcance final de este ciclo: local/documental. No es certificación de la academia privada, ni aprobación de la distribución. La evaluación del 17-12 queda preservada al final como histórico; NO es el estado actual de los chats 2–4.
+
+## 1. Resumen del producto
+Universo de Unos y Ceros — academia móvil del Club de los Mil. La rama de UI dispone de navegación y estructura académica pública, comunidad y herramientas en estado explícitamente limitado, sin acceso a registros del Club. La rama de integración contiene candidatos de seguridad y membresía QA con datos ficticios. No se han integrado entre sí ni con producción. Se conservan todos los avances: CHAT 1 auditado, CHAT 2 cerrado local/documental 88/88, CHAT 3 36/36, CHAT 4 54/54. El Club web existente continúa independiente. La aplicación no debe publicitarse como academia funcional hasta resolver las condiciones de aceptación.
+
+## 2. Arquitectura y versiones
+- Repositorio: https://github.com/sulbaranr41/uuc-prueba-pwa
+- Rama de UI y documentación de este chat: `chat3-academia-aislada-20261223`, HEAD de auditoría 859b102b7122e21ba68e2e61d19b26a03584651a.
+- Rama independiente de seguridad: `chat2-integracion-aislada-20261223`, HEAD 211fc73146d172abb1347c1c67f6236d3c6a4278, candidatos `chat2/worker.mjs`, `chat2/qa/transport.mjs`, `chat2/qa/membership.gs`, fixture y pruebas. NO desplegados ni fusionados.
+- UI: `index.html` → `app.js` + `academia-publica.mjs` + `styles.css` → manifest y SW público. Autenticación y acceso privado deshabilitados. URL pública histórica apunta a main; no asumir equivalencia.
+- Arquitectura objetivo (no integración real acreditada): SDK Firebase correo/contraseña → Worker HTTPS (identidad y vigencia de cuenta; denegación por defecto) → transporte S2S con autorización y protección anti-replay → fuente de Club por vínculo UID inmutable e ID interno → autorización en servidor por recurso/operación y fuentes académicas y comunidad existentes. No utilizar token heredado web ni base de miembros paralela. QA ficticio separado.
+
+## 3. Entrega local implementada
+| Requisito | Estado |
+|---|---|
+| Navegación, inicio, opciones y ruta de niveles | Implementado en UI pública |
+| Nivel 0 examen final; 1–3 evaluaciones/examen; 4+ videos/recursos | Regla y presentación local; operaciones deshabilitadas |
+| Acceso, Premium con candado, biblioteca, progreso/favoritos | Vistas explícitas sin registros ni acceso privado |
+| Muro, foros, perfil, niveles/logros/clasificación | Vistas y reglas informativas; acciones privadas bloqueadas |
+| Búsqueda, calendario y recomendación | Índice de secciones, calendario local y sugerencia contextual; no datos del Club |
+| Temas claro/oscuro/automático, texto ampliado, ayuda, privacidad, avisos | Preferencias públicas locales; sin push |
+| Compartir | URL pública fija; sin datos de sesión; prueba de dispositivo pendiente |
+| Offline | Shell público por allowlist, validado en código y VM; instalación real pendiente |
+| Seguridad QA | Candidato separado con RSA, lookup de cuenta, HMAC, relación UID/ID ficticio, estados/roles y pruebas de denegación; no autorización real |
+
+## 4. Funcionalidades adaptadas/pospuestas
+- Pendientes obligatorios para MVP conectado: login y recuperación reales (solo email/contraseña), acceso exclusivo miembros aprobados, revocación, Estándar/Premium/Administrador, catálogo/recursos, biblioteca, evaluaciones y progreso en servidor, sincronización web/app, favoritos y comunidad/foros/puntos/roles reales.
+- Mantener reglas: altas previas en web; administración centralizada web; Premium solo desde la fuente vigente y Admin aprobado sin candados; no compras dentro de app; no probar contratación/pagos antes del 01/01/2027.
+- Recomendación personal, agenda/novedades reales, push, compartir físico, valoración/sugerencias, sesión persistente segura/biometría opcional y accesibilidad física requieren implementación/verificación según sus alcances; no confundir opción UI con servicio conectado.
+- Offline privado no autorizado; no guardar credenciales manualmente, contenido protegido, resultados o respuestas de API. Certificados e iPhone posteriores al MVP. No comprometer fechas sin evidencia.
+
+## 5. Evidencias y pruebas
+- B: 88/88 heredadas, Node v24.24.0, `node --test chat2/tests/*.test.mjs` (37 + 51). Criptografía efectiva local, servicios emulados. Comparación desde commit Worker f54f82522a8fbe28810c123deb5e812552a7d419 al HEAD de seguridad: solo README; el cierre B declara cotejo de los archivos probados. No se repite.
+- C: 36/36, incluidas regresiones públicas; D: 54/54 (18 nuevas + 36 regresiones justificadas). Comando `node --test tests/academia*.test.mjs tests/aislamiento-publico.test.mjs`. DOM/VM simuladas, no navegador real. Comparación desde ef776a3585060d540c311d74e782e105a4dc8279 a HEAD de UI inicial: solo bitácora y traspaso CHAT 4 modificados. Se conservan 54/54 vigentes y 36/36 históricas, NO se suman ambas como casos únicos.
+- Chat 5: lectura directa de ambas ramas, documentos y comparación de commits; inspección focalizada de fuente, manifest, cabeceras PNG e inventario. No se reejecutaron suites anteriores, no se modificó código. Verificación de cabeceras PNG: 192×192 y 512×512.
+- No se realizaron pruebas reales de login, autorización por recurso, backend, sincronización, dispositivo, Lighthouse, lector de pantalla, build APK, firma, instalación o voluntarios. El workflow existente se dispara por push a main en rutas de código y manualmente; no se activó CI por estos registros documentales ni se alteró configuración.
+
+## 6. Seguridad, privacidad y protocolo de aceptación real
+Se mantiene denegación por diseño en UI pública. El SW excluye rutas no listadas, queries, Authorization, POST y otros orígenes. Las únicas preferencias locales son no sensibles. No se certifica seguridad productiva hasta comprobar:
+| Prueba | Resultado exigido | Estado |
+|---|---|---|
+| Login email/clave con identidad ficticia válida; cuenta inexistente, no vinculada, pendiente/rechazada/revocada | Solo figura aprobada y vinculada habilita recursos QA; denegación por defecto | Pendiente real |
+| Token vencido, alterado, issuer/audience erróneo, cuenta deshabilitada/revocada | Denegar, cerrar sesión, no filtrar datos | Pendiente real |
+| Roles Estándar/Premium/Admin y vigencia, acceso directo por ID, roles/UID inyectados, sesión cruzada | Autorización por recurso y vigencia server-side; admin aprobado sin candados | Pendiente real |
+| S2S autenticado, nonce repetido, concurrencia real, firma manipulada, fallo de fuente/lock/cuota | Rechazo atómico, fail-closed, no secretos en logs | Pendiente real |
+| CORS, HTTP/TLS, no-store, caché y cierre de sesión, offline y cambio de cuenta | Sin respuestas privadas cacheadas ni permisos offline nuevos | Pendiente real |
+| Catálogo, examenes, favoritos, puntos, comunidad y sincronización bidireccional | IDs y autorizaciones de la fuente Club, conflicto/deduplicación y corrección servidor, sin dobles puntos | Pendiente real |
+Aplicar reglas del Club sin alterarlas: publicar nivel 5 (secciones Recursos y herramientas/Actualidad admin), comentar/like desde nivel 0, +1 al autor por like válido como máximo 1 por mes y par emisor-receptor; no puntos por comentar sin like. Verificar excepciones y atomicidad/tiempo del servidor con fuente vigente. Premium productivo no puede derivarse del sandbox.
+
+## 7. Estado PWA
+Manifest JSON y archivos verificados en GitHub: nombre correcto, `display:standalone`, scope y start_url relativos, iconos PNG correctos. SW `uuc-public-shell-chat4-qa-v1`; solo archivos públicos. Ocho archivos del shell incluyendo SW suman 49.575 bytes según árbol Git sin compresión: no es medición de tiempos. Chromium wrapper falla por binario ausente; ADB/emulador ausentes. Pendiente Chrome Android/instalación real en origen QA controlado, contraste/lector/pantalla pequeña, carga fría y caliente, red lenta, modo avión y reapertura, actualización con nueva versión y rollback sin acceso privado. No probar la URL main como si fuera rama actual.
+
+## 8. Estado APK y plan gratuito
+No hay proyecto nativo ni APK en árbol; Java 21 existe, pero Android SDK/Gradle, ADB, zipalign, apksigner y emulador no disponibles. No se descargaron herramientas externas ni se creó APK. Opción técnica por decidir tras QA browser: herramientas gratuitas Android SDK/Gradle, empaquetado del shell local o PWA alojada en origen QA HTTPS aprobado, evaluando navegación, aislamiento, actualizaciones y compatibilidad; no usar URL main como si fuera QA.
+Secuencia: confirmar origen/identificador de paquete/minSdk/targetSdk y dependencias; compilar variante QA sin secretos; revisar permisos mínimos (solo los necesarios), desactivar debug para distribución; firmar con clave QA del titular separada de clave de distribución, guardar fuera del repositorio; verificar APK (apksigner verify --verbose --print-certs y SHA-256), instalar en dispositivo autorizado, comprobar arranque, navegación, actualización y desinstalación. Liberación únicamente tras integración segura, firma de release y revisión. No existe descarga aprobada ni publicación.
+
+## 9. Manual preliminar de instalación y soporte
+**Demo pública histórica, NO rama QA:** si el titular desea revisar la demo existente, abrir https://sulbaranr41.github.io/uuc-prueba-pwa/ desde Chrome Android. Menú → Instalar app/Añadir a pantalla inicial si disponible. No introducir credenciales ni buscar acceso real. Para validar rama actual se requiere servir el mismo commit en un origen QA autorizado; abrir con Chrome, instalar si disponible, revisar versión y Más → diagnóstico; activar modo avión, reiniciar vista, reconectar y confirmar estado. En caso de error registrar versión, sistema, navegador, captura sin información personal y paso reproducible, usar canal privado existente del titular. No desactivar protecciones ni instalar APK no firmado. Instrucciones definitivas de APK quedan pendientes de E09; publicar solo hash y firma públicos, nunca clave o credenciales. No se dispone de canal nuevo de soporte dentro de la app.
+
+## 10. Mantenimiento, reversión y piloto
+- Congelar hash aprobado, registrar alcance, evidencias y entorno. Cambios pequeños y revisión de regresión únicamente cuando cambie un componente; no mezclar rama B y UI sin autorización. Validar versión de backend y SW antes de promoción.
+- Clasificar incidentes: P0 fuga/permiso indebido/alteración graves (bloqueo inmediato, detener distribución, revocar acceso y preservar evidencia sin secretos); P1 fallos de login/sincronización/instalación (bloquear lanzamiento); P2 experiencia no crítica con plan de resolución.
+- Mantener un artefacto firmado anterior y última versión aprobada; rollback documentado por titular, restaurar backend compatible y nueva versión de caché pública que invalide la defectuosa; verificar que rollback no reintroduzca vulnerabilidad. Jamás forzar una versión defectuosa.
+- Piloto voluntario sin mínimo: pruebas con cuentas ficticias y consentimiento, matriz de dispositivos/navegador, reporte de paso/error y resultados anonimizados. No invitar mientras acceso privado o QA real no estén aprobados. Después de aprobación, liberar en etapas y vigilar incidencias/costos.
+- No activar contratación en app; no exponer datos personales, endpoints privados, credenciales, tokens ni filas en GitHub.
+
+## 11. Riesgos residuales y bloqueos
+| ID | Bloqueo | Severidad de impacto | Criterio de desbloqueo |
+|---|---|---|---|
+| R1 | Cloudflare consola/versionado/bindings no contrastados | Crítica de lanzamiento | Acceso autorizado y comparación de fuente/despliegue; QA aislado |
+| R2 | Firebase QA/IAM, Apps Script QA y transporte remoto ausentes | Crítica de lanzamiento | Entorno y permisos mínimos con cuenta/hoja ficticias, prueba end-to-end y cuotas |
+| R3 | Vinculación UID-ID real, vigencia Premium y autorización por recurso no aprobadas | Crítica de lanzamiento | Contratos de fuente real aprobados, sin confiar en correo cliente; pruebas de revocación y roles |
+| R4 | Contratos de academia y comunidad inexistentes en app | Alta | APIs existentes documentadas; pruebas sincronizadas lectura/escritura y puntos |
+| R5 | Android/PWA real no probadas e infraestructura Android ausente | Alta | Dispositivo/navegador y SDK disponibles; instalación, offline, accesibilidad, rendimiento y APK firmado |
+| R6 | Ramas no integradas; URL pública histórica es main | Alta | Revisión de integración en entorno separado, autorización previa y aceptación formal |
+| R7 | Cuotas, concurrencia y soporte reales no medidos | Alta | Medición QA y procedimiento de soporte; no activar servicios de pago |
+No se identificó una nueva vulnerabilidad crítica confirmada mediante pruebas reales; la falta de verificación de autorización sí bloquea lanzamiento. No presentar esta matriz como auditoría de vulnerabilidades concluida.
+
+## 12. Presupuesto
+US$0 estricto. Ninguna compra, contratación o cambio de plan en este chat; se reutilizó GitHub y entorno existente. Chat 2 documentó Firebase Spark; no se certifica coste de todos los servicios externos ni se habilita facturación. Verificar cuotas y condiciones antes de aprovisionar QA, detener o adaptar cualquier acción que genere gastos.
+
+## 13. Condiciones para autorizar lanzamiento y próximo paso exacto
+1. **Primera puerta: QA real separado.** Obtener acceso autorizado a Cloudflare (sin eludir verificador). Confirmar versión y configuración; autorizar entorno Firebase QA separado con proyecto/issuer/audience ajustados al QA, cuenta ficticia con UID compatible con fixture `qa-` (no asumir UID generado cumple), permisos IAM mínimos de lectura y cuota US$0; preparar Apps Script y hoja QA ficticios, sin ampliar permisos del script productivo. Aprobar mecanismo de acceso al receptor QA y secretos exclusivamente en almacenes seguros. CORS/origen QA separado; revisar candidato antes del despliegue aislado. No ejecutar pagos. Ejecutar aceptación de E02/E05 y registrar evidencia real. Si una dependencia requiere facturación, detener.
+2. **Segunda puerta:** aprobar mapeo autoritativo UID ↔ ID de miembro, fuente Premium real y recursos autorizados; implementar y validar la conexión académica/comunidad reutilizando ambos candidatos, solo con autorización y sin fusionar a main antes de aceptación. E03/E04/E05.
+3. **Tercera puerta:** probar rama UI real en Chrome Android y verificar instalación, offline, actualización, rendimiento, accesibilidad y seguridad; resolver E06/E07. Preparar/firmar APK QA con herramientas gratuitas y probar E08/E09.
+4. **Cuarta puerta:** voluntarios opcionales, correcciones críticas, manual final, revisión de métricas, privacidad y presupuesto; E10/E11. Autorizar expresamente la promoción gradual E12 con un hash aprobado y plan de reversión. Sin pagos en app.
+5. Solo declarar implementación finalizada cuando estén acreditados todos los criterios: autenticación y autorización, miembros permitidos, tres roles, sincronización académica, contenidos protegidos, PWA instalable funcional, APK firmado e instalable, pruebas reales de seguridad, instrucciones y US$0.
+
+## Matriz E01–E12
+| Código | Resultado actual | Evidencia / límite |
+|---|---|---|
+| E01 | REVISIÓN DOCUMENTAL COMPLETADA; aceptación funcional pendiente | Leídos traspasos B/C/D y bitácora en chat3-academia-aislada-20261223. HEAD inicial 859b102b7122e21ba68e2e61d19b26a03584651a. Comparación desde ef776a3585060d540c311d74e782e105a4dc8279 solo cambia bitácora y traspaso D. Rama B independiente HEAD 211fc73146d172abb1347c1c67f6236d3c6a4278; desde commit Worker f54f82522a8fbe28810c123deb5e812552a7d419 solo README. Se aceptan evidencias locales 88/88, 36/36 y 54/54 (36 regresiones incluidos en 54; no sumar como casos distintos). Cierre documental/local, no integración real. Requisitos aprobados cotejados: navegación/estructura y preferencias locales implementadas; acceso, catálogo, biblioteca, progreso, evaluaciones, comunidad, puntos, perfil, favoritos y agenda reales pendientes; APK y pruebas físicas pendientes. Sin nueva suite. |
+| E02 | PARCIAL LOCAL / BLOQUEADO REAL | En rama UI firebase-auth.js conserva habilitada:false y sin registro/pagos/acceso privado; app.js no importa SDK ni ofrece inicio de sesión operativo. Candidato B separado con RSA/lookup/HMAC/roles ficticios probados. Faltan Cloudflare autorizado, equivalencia de versión/bindings, Firebase QA aislado e IAM mínimo, Apps Script QA y fuente UID-miembro/rol/vigencia Premium real. Apps Script móvil real Solo yo, doPost de bloqueo. Prueba real de autenticación y revocación no ejecutada. No cambiar permisos ni usar cuentas reales. |
+| E03 | BLOQUEADO REAL | Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. UI no sincroniza ni inventa estado. Para aprobar: IDs fuente, autorización por UID/recurso, comparar cambios web→app y app→web con fixtures, invalidación al revocar, conflicto/deduplicación de mutaciones y reconciliación. No crear segunda base de datos. |
+| E04 | PARCIAL LOCAL HEREDADO / E2E BLOQUEADO | 54/54 suite vigente C/D (incluye las 36 previas) respaldada por traspaso y comparación sin cambios de ejecución; reglas de niveles y recorrido público/local, acciones privadas deshabilitadas. No repetir pruebas. Cursos reales, videos, ebooks, exámenes, muro, foros, likes/puntos y perfiles necesitan backend y cuentas QA. No hay resultados de integración reales. |
+| E05 | PARCIAL LOCAL HEREDADO / BLOQUEADO REAL | 88/88 QA B con criptografía efímera y servicios emulados; 54/54 UI/aislamiento. Revisión dirigida: SW rechaza origen externo, query, Authorization y métodos no GET; cache allowlist; módulo público privateAccess=false; preferencias locales no sensibles. Pendiente validar autorización server-side, revocación, operaciones cruzadas, concurrentes y replay remoto, privacidad tras cerrar sesión/cambio de cuenta, no-store y cuotas. No acceder a cuentas reales ni intentar eludir controles. No se certifica ausencia de vulnerabilidades. |
+| E06 | PARCIAL ESTÁTICO / DISPOSITIVO BLOQUEADO | Inspección de index.html/CSS: viewport, lang es-CL, estados y etiquetas, foco, salto al contenido, navegación, tamaño ampliado y movimiento reducido. Inventario de ocho archivos de shell+SW total 49.575 bytes sin comprimir según árbol Git (no es tiempo de carga ni transferencia). Chromium wrapper /usr/bin/chromium falla por binario real ausente; no hay ADB/emulador. No se ejecutó Lighthouse, TalkBack, interacción real o prueba física. Requiere dispositivo Android o navegador QA con revisión de foco, contraste, zoom, orientación, ancho, red lenta y métricas. |
+| E07 | PARCIAL ESTÁTICO / INSTALACIÓN Y OFFLINE BLOQUEADOS | Manifest parseable con nombre, scope, standalone y start_url; cabeceras PNG comprobadas 192×192 y 512×512; los archivos allowlist existen. SW versión uuc-public-shell-chat4-qa-v1; precaché pública y eliminación de versiones anteriores de su prefijo, rutas privadas excluidas. Prueba de ciclo real instalación/actualización/offline/reconexión pendiente; URL pública fija apunta a main, no demuestra esta rama. No publicar rama ni usar datos privados. |
+| E08 | PLAN DE EMPAQUETADO PREPARADO / CONSTRUCCIÓN BLOQUEADA | No existe proyecto Android/APK en árbol de rama. Java 21 disponible, SDK/Gradle/adb/apksigner/zipalign/emulador ausentes; no descargar herramientas desde red no autorizada ni gastar. Candidato solo para QA después de disponer de entorno seguro: Android SDK y herramientas gratuitas, empaque de shell o PWA QA por origen HTTPS controlado; definir identificador, mínimo Android y método tras prueba; no construir APK estable ni apuntar a main por error. |
+| E09 | BLOQUEADO | Sin APK verificable ni dispositivo/SDK. Tras E08 firmar localmente con clave QA fuera de GitHub; comprobar apksigner verify, certificado y SHA-256; instalar en dispositivo autorizado, probar permisos, arranque, actualización, offline y cierre. Clave de liberación del titular separada y protegida, no compartir claves ni contraseñas. No hay firma o instalación ejecutadas. |
+| E10 | BLOQUEADO / SIN CONVOCATORIA | Voluntarios opcionales, sin mínimo. Solo invitar tras aprobar versión QA segura; guion de navegación, instalación, offline, cierre y errores con cuentas ficticias, consentimiento y reporte sin datos personales. No contactar voluntarios ni usar acceso real con seguridad sin validar. No hay pruebas de participantes. |
+| E11 | DOCUMENTACIÓN Y TRIAGE COMPLETADOS; FIX DE INTEGRACIÓN BLOQUEADO | Informe actualizado incluye instalación limitada, protocolo QA, severidad, mantenimiento/rollback y soporte; se conservan bloqueos de app, no se abre acceso ni se cambia código solo para aparentar solución. Las correcciones de integración dependen de E02–E05. Sin defectos críticos nuevos confirmados, pero riesgo crítico de autorización no validada; no afirmar seguridad. No hay canal de soporte operativo nuevo. |
+| E12 | NO APTO / CIERRE LOCAL Y DOCUMENTAL | No fusionar ni desplegar; no publicar APK ni activar pagos. Informe vigente y bitácora conservan historial. Lanzamiento condicionado a QA real aprobado, catálogo/comunidad sincronizados, Android/PWA instalados, seguridad, firma y autorización formal. US$0: no se contrató ni compró en este chat; cuotas/facturación de QA futuras requieren verificar. No declarar implementación finalizada. |
+
+**CHAT 5 — CIERRE LOCAL Y DOCUMENTAL CON BLOQUEOS REALES. IMPLEMENTACIÓN FINAL NO CERTIFICADA.** No está autorizado fusionar ramas, desplegar producción, activar acceso privado o distribuir APK estable.
+
+---
+
+## Histórico preservado — evaluación del 17-12-2026 (no vigente)
 # UUC — Informe final de implementación (evaluación de lanzamiento, NO certificado)
 
 Fecha: 2026-12-17. Proyecto: Universo de Unos y Ceros — App Móvil. Rama auditada: `main`.
@@ -84,3 +196,4 @@ APK: no hay descarga distribuible ni instrucciones de sideload aprobadas hasta e
 
 ### Regla de cierre
 No pronunciar **“PROYECTO UNIVERSO DE UNOS Y CEROS — IMPLEMENTACIÓN FINALIZADA”** hasta comprobar todos los criterios de aceptación con evidencias verificables. Prohibido publicar con vulnerabilidades críticas conocidas.
+
