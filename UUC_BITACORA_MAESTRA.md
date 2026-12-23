@@ -181,3 +181,47 @@ Alcance: entorno de prueba con datos ficticios; no producción, no pagos, US$0. 
 
 **Cierre de alcance CHAT 2 (documental + QA local):** B01 interfaz conocida; versión Worker real pendiente; B02 implementado QA, B03/B05–B07 candidatos probados QA, B04 criptografía local, B08 preparado sin activación, B09/B10 pruebas locales y bloqueos reales documentados. No se certifica integración real ni autorización de miembros. Próxima acción técnica: acceso a Cloudflare, proyecto Firebase QA independiente y cuenta de servicio de lectura, Apps Script/Sheet QA privados y permisos de endpoint, comprobar cuotas y concurrencia, prueba real con ficticios. Requiere revisar alcance y autorización antes de producción. CHAT 3 puede avanzar únicamente en shell público, catálogo público autorizado y datos ficticios, sin integrar contenido privado o pagos ni reutilizar QA como membresía real. No iniciar CHAT 3 desde este chat.
 **CHAT 2 CERRADO — CONTINUAR CON CHAT 3.** Cierre por criterios de tareas ejecutadas o bloqueos documentados; no cierre técnico de producción.
+
+
+---
+## CHAT 3 — Reanudación 23-12-2026 (alcance público/local)
+Cierre CHAT 2 local/documental y 88/88 pruebas reconocidos. Rama aislada `chat3-academia-aislada-20261223` desde main; no merge, no despliegue. Sin datos privados, pagos ni cambios de identidad. Se mantienen los bloqueos de autorización real.
+
+### C01 — Implementado en shell público / prueba de navegador pendiente
+Cambios mínimos index.html y styles.css: jerarquía, etiquetas, salto al contenido, foco visible, blancos táctiles, responsive y movimiento reducido; conserva paleta y estructura. Commits 1d2895d y dd2dea7. Verificación estática y posteriormente harness DOM. Chromium del entorno no tiene ejecutable real (/usr/lib/chromium/chromium ausente); no se certifica diseño físico ni accesibilidad visual. No se alteró main.
+
+### C02 — PARCIAL — navegación pública implementada
+Inicio, enlaces internos, botones táctiles, rutas hash validadas, foco y retroceso mediante hashchange; pantallas acceso/progreso/favoritos/Premium. Acciones sesión y recuperación deshabilitadas, sin formulario ni SDK conectado. Código e3e6c93, a7493df; pruebas DOM 8, incluido foco/historial. Pendiente prueba de navegador y login autorizado.
+
+### C03 — BLOQUEADO — catálogo real
+No existe contrato académico público autorizado y verificado en CHAT 2. Vista estado vacío explícito; eliminada afirmación no verificada de 20 niveles. No se añadió curso alguno; no leer datos privados.
+
+### C04 — PARCIAL — ruta navegable
+Módulo academia-publica.mjs a592ec6 y app.js e3e6c93: 0, 1, 2, 3 y grupo 4+, detalles por tipo académico y regreso; no IDs ni páginas de cursos reales. 5 recorridos comprobados en DOM. Catálogo/IDs/registro fuente bloqueados.
+
+### C05 — BLOQUEADO — videos y recursos
+No se conoce listado de lecciones ni URLs públicas autorizadas; no se incrusta ni descarga material. Se mantiene descripción del tipo de contenido, sin vídeos de ejemplo.
+
+### C06 — IMPLEMENTADO EN UI LOCAL — estructura aprobada
+academicStructure aplica nivel 0 examen final, 1–3 evaluaciones/examen, >=4 videos/recursos; niveles inválidos rechazados. En la UI el grupo 4+ no presenta examen obligatorio y las acciones de evaluación 0–3 están deshabilitadas. Pruebas unitarias y DOM superadas; requisitos backend y excepciones reales pendientes.
+
+### C07 — BLOQUEADO — progreso real
+Pantalla Mi progreso sin porcentajes, datos ni escritura; no hay progreso paralelo ni sincronización falsa. Requiere fuente académica y autorización por UID/recurso con revocación.
+
+### C08 — BLOQUEADO — evaluaciones reales
+Solo muestra tipo de actividad y botones deshabilitados. No envía intentos, ni contiene respuestas, cálculos, notas o resultados. Requiere evaluación/corrección en servidor y reglas verificadas.
+
+### C09 — BLOQUEADO — Biblioteca real
+Vista Biblioteca con estado explícito y acceso informativo, sin títulos, portadas, URLs o archivos protegidos. No se dispone de catálogo público autorizado.
+
+### C10 — PARCIAL — presentación protegida
+Pantalla Premium con candado informativo genérico; no obtiene rol de cliente, ni ofrece suscripción/pagos. Ningún contenido autorizado real disponible. Regla ADMIN aprobado sin candados sigue requisito del servidor; no es aplicable aún a la pantalla pública. B06 real pendiente.
+
+### C11 — BLOQUEADO — favoritos sincronizados
+Pantalla Favoritos informa no sincronización, no almacena listas locales. Se mantiene únicamente preferencia de tema pública preexistente. Pendiente API de favoritos del Club.
+
+### C12 — PARCIAL — pruebas locales superadas
+Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.test.mjs, exit 0, 36/36 (20 estructura/seguridad, 8 DOM simulado, 8 regresión justificada por modificación de shell). Se actualizó allowlist para módulo público y SW excluye query, Authorization, POST, origen ajeno y rutas no listadas; test VM de interceptación. Prueba Chromium no pudo iniciar por ausencia del binario real, por lo que no se certifican pantalla, dispositivo, lector de pantalla ni offline real. No se repitieron 88 pruebas CHAT 2. Archivos releídos y equivalentes. Sin red real, membresías, pagos o despliegues.
+
+### Cierre CHAT 3 — 23-12-2026
+36/36 pruebas locales (28 nuevas y 8 regresión pública), rama aislada, 8 archivos cotejados. No se repitieron las 88 de CHAT 2. C01/C02/C04/C06/C10 cuentan con entregas UI locales; C03/C05/C07/C08/C09/C11 y funciones reales restantes bloqueadas; C12 local exitoso, prueba visual/E2E real pendiente. Traspaso actualizado: UUC_TRASPASO_CHAT_3.md. No se fusionó código a main ni se desplegó. Para CHAT 4, leer el cierre más reciente y usar rama aislada de UI, mantener bloqueos de CHAT 2, no alterar membresías ni pagos. **CHAT 3 CERRADO — CONTINUAR CON CHAT 4.** Cierre local/documental, no certificación de academia conectada.
