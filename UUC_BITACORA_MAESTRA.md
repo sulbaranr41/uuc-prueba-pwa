@@ -394,3 +394,6 @@ Nueva captura presenta JSON esperado de qa-identidad-1.0.0 con estado operativo 
 
 ### Paso 3.10 — Observabilidad QA, 23-12-2026
 Captura inicial sin variables ni vinculaciones; Workers Logs activos, Traces desactivados. Titular ejecutó cambio de configuración en Worker QA y la pantalla muestra recomendación de sincronizar Wrangler con `observability.enabled:false`. Pendiente confirmar interruptores efectivos al cerrar aviso y antes de enviar token. No se usa Wrangler para la implementación manual actual; no modificar producción. Siguiente: variable de UID de cuenta ficticia y mecanismo de credencial de servicio, sin publicar secretos.
+
+### Paso 3.10 — Observabilidad QA confirmada, 23-12-2026
+Captura posterior confirma Workers Logs, Workers Traces y Problemas desactivados; sin destinos de exportación disponibles. Reducción de telemetría durante diagnóstico, no garantía de ausencia de registros en toda la infraestructura. No se altera Worker de producción. Próximo: configurar `UUC_QA_ALLOWED_UID` como secreto de runtime de Worker QA con UID ficticio previamente obtenido, sin reproducir valor en repositorio. Todavía sin clave privada ni login real.
