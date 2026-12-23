@@ -266,3 +266,6 @@ Tema claro/oscuro/automático con preferencia local, texto ampliado, avisos opt-
 
 ### D12 — PARCIAL — auditoría local superada
 Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.test.mjs, 54/54, 18 nuevas + 36 regresiones justificadas por cambios en shell, módulo compartido y SW. Roles/puntos falsificados y hash alterado no confieren permisos, sin operaciones privadas. No repetir 88 pruebas CHAT 2: no se alteró su candidato. No se prueba sincronización real, concurrencia, revocación ni dispositivo. Se releen 6 archivos modificados y coinciden byte a byte.
+
+### Cierre CHAT 4 — 23-12-2026
+54/54 pruebas locales aprobadas. 18 nuevas y 36 regresión justificada; no repetidas 88 CHAT 2. Cierre por entrega local de UI y documentación de pendientes D01–D12. Se conserva estado histórico, sin producción ni merge. `UUC_TRASPASO_CHAT_4.md` actualizado en esta rama (commit b3e6a513c49ffec5f7f5ea649f9a2ea3136d3483). CHAT 5 puede continuar solo en alcance local/documental y sin lanzamiento hasta resolver B/C/D reales y pruebas físicas. **CHAT 4 CERRADO — CONTINUAR CON CHAT 5.** No iniciar CHAT 5 aquí.
