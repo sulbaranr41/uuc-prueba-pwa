@@ -391,3 +391,6 @@ Captura confirma corrección de `ignoreBOM:false` sin subrayado visible en esa l
 
 ### Paso 3.9 — Seguimiento de respuesta QA, 23-12-2026
 Nueva captura presenta JSON esperado de qa-identidad-1.0.0 con estado operativo y datos privados bloqueados; no incluye URL ni indicador de versión activa, por lo que se registra respuesta esperada reportada sin confirmar independientemente despliegue o tráfico. Próximo: verificar pantalla de configuración de Worker QA (observabilidad, variables y secretos), desactivar registros de invocación antes de utilizar tokens y configurar UID ficticio permitido. Verificar URL pública y versión activa antes de inicio de sesión real.
+
+### Paso 3.10 — Observabilidad QA, 23-12-2026
+Captura inicial sin variables ni vinculaciones; Workers Logs activos, Traces desactivados. Titular ejecutó cambio de configuración en Worker QA y la pantalla muestra recomendación de sincronizar Wrangler con `observability.enabled:false`. Pendiente confirmar interruptores efectivos al cerrar aviso y antes de enviar token. No se usa Wrangler para la implementación manual actual; no modificar producción. Siguiente: variable de UID de cuenta ficticia y mecanismo de credencial de servicio, sin publicar secretos.
