@@ -210,3 +210,6 @@ Pantalla Mi progreso sin porcentajes, datos ni escritura; no hay progreso parale
 
 ### C08 — BLOQUEADO — evaluaciones reales
 Solo muestra tipo de actividad y botones deshabilitados. No envía intentos, ni contiene respuestas, cálculos, notas o resultados. Requiere evaluación/corrección en servidor y reglas verificadas.
+
+### C09 — BLOQUEADO — Biblioteca real
+Vista Biblioteca con estado explícito y acceso informativo, sin títulos, portadas, URLs o archivos protegidos. No se dispone de catálogo público autorizado.
