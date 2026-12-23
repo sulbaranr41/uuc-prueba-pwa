@@ -145,3 +145,7 @@ Evidencia nueva directa en consolas autorizadas, sin modificar código, configur
 - **B02/B03/B05:** la propuesta previa de autenticación S2S sigue condicionada; no existe un receptor de membresía en el script móvil actual; falta contrastar con Worker y fuente autorizada del Club. No cambiar permisos de Apps Script ni conectar hoja real sin diseño y autorización.
 - **B04/B06–B10:** sin nueva prueba criptográfica, autorización, login real ni integración adversarial. Se mantiene bloqueo de datos privados. Sin pagos ni altas de miembros.
 - Próxima acción exacta: desbloquear consola Cloudflare, revisar fuente/versiones/bindings sin valores secretos, contrastar las rutas con Apps Script; después preparar integración aislada y pruebas ficticias antes de solicitar autorización de producción. No repetir B01.2 ni B01.3; solo verificar versión desplegada si se requiere.
+
+
+### B01.1 — Seguimiento de acceso Cloudflare (23-12-2026)
+El titular confirmó que usa Google para acceder a Cloudflare. La consola mostró el error de verificación «There was a problem with verification. Please reload and try again.»; una recarga permitida devolvió el mismo error. No se inició sesión ni se recuperó la fuente. No se intentó eludir el control. Continúa pendiente obtener una copia privada y saneada del Worker y la identificación de su versión/bindings (sin valores secretos), o acceso autorizado cuando el verificador funcione. No hubo cambios de configuración ni despliegues. B01.2 y B01.3 no se repiten.
