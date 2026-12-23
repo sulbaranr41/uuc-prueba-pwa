@@ -370,3 +370,6 @@ Capturas del titular confirman creación mediante plantilla Hello World y panel 
 
 ### Paso 3.2 — Respuesta inicial Worker QA, 23-12-2026
 Titular aportó captura del texto `Hello World!` tras abrir la URL HTTPS indicada del nuevo Worker QA. Evidencia de acceso inicial reportado, no de autenticación, integración o latencia. Sin modificaciones de producción. Siguiente: inspeccionar el código existente de Chat 2, adaptar proyecto/origen y configuración QA, mantener rechazo por defecto y realizar regresión de componentes modificados antes de habilitar acceso privado. No compartir claves ni activar facturación.
+
+### Paso 3.3 — Aplicación web Firebase QA confirmada, 23-12-2026
+Captura de configuración general confirma aplicación web registrada `Registro UUC prueba web`, configuración SDK correspondiente a `uuc-registro-pruebas`, sin necesidad de registrar otra app. No se reproducen valores de configuración en la bitácora. Se plantea página de diagnóstico de acceso QA aislada en el propio Worker QA, con origen HTTPS independiente; autorizar únicamente ese hostname en Firebase QA antes de probar. No habilitar Hosting, pagos ni servicios adicionales. No se ha iniciado sesión ni realizado prueba de seguridad real.
