@@ -382,3 +382,6 @@ Se deriva `chat2/qa-real/worker.mjs` del candidato anterior, sin modificar el Wo
 
 ### Pasos 3.6–3.7 — Código cargado y diagnóstico de vista previa QA, 23-12-2026
 Capturas del titular muestran código del candidato QA en editor de `uuc-puente-qa` y respuesta `/health` en vista previa: `ok:true`, estado operativo, autenticación verificación preparada, datos privados bloqueados, versión qa-identidad-1.0.0. No confirma despliegue activo ni ejecución de verificación JWT. Editor indica un diagnóstico en la línea de `TextDecoder` (opción `fatal:true`); solicitar mensaje exacto y no retirar validación estricta sin prueba. Pendiente confirmar compatibilidad y despliegue solo QA.
+
+### Paso 3.8 — Diagnóstico de tipado y corrección local, 23-12-2026
+Captura confirma TS2345 del editor: `TextDecoderConstructorOptions` exige `ignoreBOM`. Se conserva `fatal:true` y se explicita `ignoreBOM:false` (valor predeterminado), sin relajar rechazo UTF-8. Cambio guardado en rama de integración QA: 3bf541060ed92a9c7fdfb16e46c387a001ce482e y prueba nueva 712624f17e3f80bc168ea150f5f6e5b6623645e5. `node --check` correcto; 15/15 pruebas locales del componente modificado, incluida entrada UTF-8 malformada con rechazo 401 antes de red. Pendiente corroborar desaparición de diagnóstico en editor y despliegue QA; no se ha modificado producción ni probado autenticación real.
