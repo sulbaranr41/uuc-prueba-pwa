@@ -424,3 +424,6 @@ Captura del editor muestra variante temporal cargada, sin diagnósticos visibles
 
 ### Pasos 3.19–3.20 — Credencial OAuth temporal QA configurada (reporte del titular), 23-12-2026
 Titular confirma generación de token mediante impersonación QA con duración solicitada 900 s y registro como secreto `UUC_QA_OAUTH_ACCESS_TOKEN` en Cloudflare QA. No se compartió valor ni captura del token. Emisión y almacenamiento reportados, no verificados independientemente; realizar prueba positiva de identidad de inmediato, retirar secreto/binding después y no tratar esta credencial efímera como integración de producción.
+
+### Paso 3.21 — Prueba positiva no superada, 23-12-2026
+Captura del titular tras configurar token temporal: Firebase inicia sesión, puente no validado (HTTP 503), acceso privado bloqueado. No se considera verificación positiva de identidad ni lookup. Posibles causas pendientes de diagnóstico: credencial vencida o incompleta, secreto incorrecto, permisos/API, respuesta de lookup inesperada, error de red/runtime Worker. Siguiente: consulta directa mediante impersonación QA desde Cloud Shell con credencial efímera, filtrando salida a estados y tipos sin revelar datos/token. No habilitar membresías; mantener bloqueo. Retirar credenciales temporales al terminar.
