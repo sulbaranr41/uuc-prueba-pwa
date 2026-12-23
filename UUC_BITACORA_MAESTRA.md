@@ -331,3 +331,6 @@ Captura del titular muestra plan actual Gratuito, 0 US$, 100.000 solicitudes/dí
 
 ### Paso 2.1 — Inventario Firebase, 23-12-2026
 Captura de consola del titular muestra dos proyectos separados: Club de los Mil UUC (`club-de-los-mil-uuc`) y UUC Registro Pruebas (`uuc-registro-pruebas`). Se prioriza evaluar reutilización del segundo antes de crear otro, sujeto a confirmar finalidad, plan gratuito, aislamiento de producción y ausencia de datos reales. No se modifica ningún proyecto. Próximo paso: revisar resumen del proyecto de pruebas, sin exponer usuarios ni secretos.
+
+### Paso 2.2 — Plan Firebase QA verificado, 23-12-2026
+Captura de resumen del proyecto `uuc-registro-pruebas` muestra plan Spark sin costo y 1 aplicación registrada. El ID difiere del proyecto productivo. No se presume que la app o sus usuarios sean exclusivamente ficticios; verificar finalidad y estado de Authentication antes de reutilizar. Sin cambios de configuración. Próximo: comprobar si existen usuarios y si son ficticios sin divulgar identificadores/correos, luego revisar proveedor de acceso.
