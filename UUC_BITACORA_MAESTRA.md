@@ -242,3 +242,6 @@ Vista Foros por curso, sin IDs ni hilos inventados, escritura deshabilitada; enl
 
 ### D04 — BLOQUEADO — sincronización real; regla informativa
 Regla existente mostrada: +1 por like válido al autor, un punto mensual por par emisor-receptor, comentar sin like no puntúa. Sin cálculo, cola offline ni mutaciones cliente. Pendientes atomicidad/idempotencia del ledger real, reversión y calendario del servidor, no inventar reglas adicionales. DOM: texto y bloqueo.
+
+### D05 — PARCIAL — vista de clasificación y logros
+No muestra nivel, puntos ni clasificación de nadie; fuente de verdad Club. Pendiente obtener reglas/versiones reales y autorización. DOM: estado sin datos.
