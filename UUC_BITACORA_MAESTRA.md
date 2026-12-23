@@ -373,3 +373,6 @@ Titular aportó captura del texto `Hello World!` tras abrir la URL HTTPS indicad
 
 ### Paso 3.3 — Aplicación web Firebase QA confirmada, 23-12-2026
 Captura de configuración general confirma aplicación web registrada `Registro UUC prueba web`, configuración SDK correspondiente a `uuc-registro-pruebas`, sin necesidad de registrar otra app. No se reproducen valores de configuración en la bitácora. Se plantea página de diagnóstico de acceso QA aislada en el propio Worker QA, con origen HTTPS independiente; autorizar únicamente ese hostname en Firebase QA antes de probar. No habilitar Hosting, pagos ni servicios adicionales. No se ha iniciado sesión ni realizado prueba de seguridad real.
+
+### Paso 3.4 — Origen QA autorizado, 23-12-2026
+Captura de Firebase Authentication muestra nuevo dominio `uuc-puente-qa.sulbaranr41.workers.dev` junto a los cuatro dominios preexistentes; sin eliminaciones visibles. La lista de dominios no sustituye autenticación/autorización y no comprueba acceso. Próximo: adaptación de candidato Worker Chat 2 al proyecto y origen QA, manteniendo acceso privado bloqueado. Sin tocar producción ni habilitar facturación.
