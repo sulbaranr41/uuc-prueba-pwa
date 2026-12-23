@@ -346,3 +346,6 @@ Captura de Authentication > Configuración > Dominios autorizados en `uuc-regist
 
 ### Paso 2.6 — Aislamiento funcional confirmado por titular, 23-12-2026
 El titular confirma explícitamente que UUC Registro Pruebas (`uuc-registro-pruebas`) es exclusivamente de pruebas y no interviene en producción. Se reutilizará en plan Spark; cuenta administrador existente preservada. Próximo: crear únicamente una identidad ficticia inicial por consola, sin compartir contraseña; UID asignado por Firebase se cotejará para ajustar fixture/validación QA de manera explícita (el prefijo qa- existente no se presume), con regresión pertinente si se cambia código. No otorgar rol por correo, no usar cuentas reales ni tocar producción.
+
+### Paso 2.7 — Identidad ficticia inicial, 23-12-2026
+Titular confirma creación manual de `qa-estandar@example.com` en Firebase QA. Sin contraseña, token ni UID compartidos; creación reportada, no login verificado. Cuenta administrador existente no intervenida. No se ha concedido rol ni permisos de Club; siguiente paso identificar UID de la cuenta ficticia para asociación explícita en fuente QA, sin inferir permisos por email.
