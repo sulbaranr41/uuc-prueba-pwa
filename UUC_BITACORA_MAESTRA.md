@@ -298,3 +298,6 @@ Manifest parseable con nombre, scope, standalone y start_url; cabeceras PNG comp
 
 ### E08 — PLAN DE EMPAQUETADO PREPARADO / CONSTRUCCIÓN BLOQUEADA
 No existe proyecto Android/APK en árbol de rama. Java 21 disponible, SDK/Gradle/adb/apksigner/zipalign/emulador ausentes; no descargar herramientas desde red no autorizada ni gastar. Candidato solo para QA después de disponer de entorno seguro: Android SDK y herramientas gratuitas, empaque de shell o PWA QA por origen HTTPS controlado; definir identificador, mínimo Android y método tras prueba; no construir APK estable ni apuntar a main por error.
+
+### E09 — BLOQUEADO
+Sin APK verificable ni dispositivo/SDK. Tras E08 firmar localmente con clave QA fuera de GitHub; comprobar apksigner verify, certificado y SHA-256; instalar en dispositivo autorizado, probar permisos, arranque, actualización, offline y cierre. Clave de liberación del titular separada y protegida, no compartir claves ni contraseñas. No hay firma o instalación ejecutadas.
