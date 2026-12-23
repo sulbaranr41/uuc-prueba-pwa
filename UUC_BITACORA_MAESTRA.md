@@ -301,3 +301,6 @@ No existe proyecto Android/APK en árbol de rama. Java 21 disponible, SDK/Gradle
 
 ### E09 — BLOQUEADO
 Sin APK verificable ni dispositivo/SDK. Tras E08 firmar localmente con clave QA fuera de GitHub; comprobar apksigner verify, certificado y SHA-256; instalar en dispositivo autorizado, probar permisos, arranque, actualización, offline y cierre. Clave de liberación del titular separada y protegida, no compartir claves ni contraseñas. No hay firma o instalación ejecutadas.
+
+### E10 — BLOQUEADO / SIN CONVOCATORIA
+Voluntarios opcionales, sin mínimo. Solo invitar tras aprobar versión QA segura; guion de navegación, instalación, offline, cierre y errores con cuentas ficticias, consentimiento y reporte sin datos personales. No contactar voluntarios ni usar acceso real con seguridad sin validar. No hay pruebas de participantes.
