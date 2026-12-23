@@ -15,7 +15,7 @@ const identity = read('prueba-identidad.html');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 
 const allowed = [
-  './','./index.html','./styles.css','./app.js','./manifest.webmanifest',
+  './','./index.html','./styles.css','./app.js','./academia-publica.mjs','./manifest.webmanifest',
   './icons/icon-192.png','./icons/icon-512.png'
 ];
 const assetsMatch = sw.match(/const ASSETS = (\[[^;]+\]);/);
