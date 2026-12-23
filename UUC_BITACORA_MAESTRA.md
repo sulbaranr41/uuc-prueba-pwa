@@ -216,3 +216,6 @@ Vista Biblioteca con estado explícito y acceso informativo, sin títulos, porta
 
 ### C10 — PARCIAL — presentación protegida
 Pantalla Premium con candado informativo genérico; no obtiene rol de cliente, ni ofrece suscripción/pagos. Ningún contenido autorizado real disponible. Regla ADMIN aprobado sin candados sigue requisito del servidor; no es aplicable aún a la pantalla pública. B06 real pendiente.
+
+### C11 — BLOQUEADO — favoritos sincronizados
+Pantalla Favoritos informa no sincronización, no almacena listas locales. Se mantiene únicamente preferencia de tema pública preexistente. Pendiente API de favoritos del Club.
