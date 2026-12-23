@@ -479,3 +479,6 @@ Captura previa del titular mostraba dos secretos cifrados, UID y OAuth temporal.
 
 ### CHAT 6 — Paso 3.28.2 — Inventario posterior a retirada (23-12-2026)
 Captura aportada muestra en Variables y secretos de runtime únicamente UUC_QA_ALLOWED_UID cifrado; UUC_QA_OAUTH_ACCESS_TOKEN ya no figura. Junto con confirmación de Eliminar e implementar, se acredita retirada visible reportada en QA; la captura es parcial y no incluye nombre de Worker ni distribución de tráfico. Pendiente prueba de rechazo sin token, confirmación de archivo temporal eliminado y retirada del binding condicional QA. Próximo: Cloud Shell en proyecto uuc-registro-pruebas, inspeccionar política del recurso cuenta de servicio QA sin modificar otros permisos. Sin datos/tokens expuestos ni gasto nuevo reportado.
+
+### CHAT 6 — Paso 3.28.3 — Consulta IAM no superada (23-12-2026)
+Cloud Shell en proyecto QA: consulta de solo lectura get-iam-policy de la cuenta QA devolvió UNAUTHENTICATED, motivo ACCESS_TOKEN_TYPE_UNSUPPORTED. No se obtuvo política ni se modificó permiso. No inferir que el binding esté ausente. Priorizar consola gráfica IAM de la cuenta de servicio específica, sin emitir nuevos tokens ni cambiar otros permisos. Captura no reproducida en repositorio. Archivo temporal continúa pendiente de confirmación. Sin producción ni nuevos gastos reportados.
