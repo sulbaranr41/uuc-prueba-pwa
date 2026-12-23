@@ -364,3 +364,6 @@ Capturas del titular confirman configuración de un único permiso compatible `f
 
 ### Paso 2.12 — Asignación IAM QA confirmada, 23-12-2026
 Captura del titular muestra actualización exitosa de política IAM en UUC Registro Pruebas y asignación visible de un único rol `UUC QA Lectura Firebase` a la cuenta `uuc-puente-qa`. Otras entidades conservan sus roles visibles; no se publican datos personales. Propagación de política y permisos efectivos aún requieren prueba. Sin claves generadas en este paso ni cambios productivos. Próximo: preparar Worker QA independiente y determinar mecanismo de autenticación servidor-servidor compatible con el presupuesto cero; no introducir credenciales en chat ni repositorio.
+
+### Paso 3.1 — Worker Cloudflare QA independiente creado, 23-12-2026
+Capturas del titular confirman creación mediante plantilla Hello World y panel activo de `uuc-puente-qa` con dominio `https://uuc-puente-qa.sulbaranr41.workers.dev`, sin vinculaciones de servicios visibles, 0 invocaciones en la captura. No se modificó `uuc-puente-seguro`. El Worker QA aún no contiene integración privada ni credenciales; verificar respuesta pública inicial antes de adaptar el candidato de Chat 2. Seguimiento en plan gratuito sin activar facturación.
