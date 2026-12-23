@@ -219,3 +219,6 @@ Pantalla Premium con candado informativo genérico; no obtiene rol de cliente, n
 
 ### C11 — BLOQUEADO — favoritos sincronizados
 Pantalla Favoritos informa no sincronización, no almacena listas locales. Se mantiene únicamente preferencia de tema pública preexistente. Pendiente API de favoritos del Club.
+
+### C12 — PARCIAL — pruebas locales superadas
+Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.test.mjs, exit 0, 36/36 (20 estructura/seguridad, 8 DOM simulado, 8 regresión justificada por modificación de shell). Se actualizó allowlist para módulo público y SW excluye query, Authorization, POST, origen ajeno y rutas no listadas; test VM de interceptación. Prueba Chromium no pudo iniciar por ausencia del binario real, por lo que no se certifican pantalla, dispositivo, lector de pantalla ni offline real. No se repitieron 88 pruebas CHAT 2. Archivos releídos y equivalentes. Sin red real, membresías, pagos o despliegues.
