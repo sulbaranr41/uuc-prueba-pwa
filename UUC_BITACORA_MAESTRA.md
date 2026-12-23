@@ -500,3 +500,6 @@ Según Firebase Auth REST API (https://firebase.google.com/docs/reference/rest/a
 
 ### CHAT 6 — Pasos 3.29.1–3.29.2 — Configuración web QA (23-12-2026)
 Titular confirma que añadió UUC_QA_FIREBASE_API_KEY como secreto de runtime e implementó en Worker QA, utilizando configuración web del proyecto QA; no se recibió ni reprodujo valor. Configuración reportada, no verificada todavía por captura ni respuesta operativa. Próximo: cargar código candidato worker-self-lookup.mjs desde rama técnica, verificar edición y luego implementar solo Worker QA. Datos privados bloqueados, sin producción ni nuevos cargos reportados.
+
+### CHAT 6 — Pasos 3.29.3–3.29.4 — Nueva variante QA cargada y salud reportada (23-12-2026)
+Captura del editor uuc-puente-qa muestra proyecto uuc-registro-pruebas y endpoint de autoconsulta, coherentes con candidato. Tras instrucción de implementar solo QA, captura de respuesta /health reporta ok:true, estado operativo, datosPrivados bloqueados y versión qa-identidad-1.3.0-autoconsulta. No verifica login, lookup ni revocación; captura parcial sin URL, no equivale a cotejo completo de fuente. Siguiente: prueba positiva real con cuenta ficticia y sin OAuth administrativo, luego pruebas de revocación y deshabilitación. Sin producción ni cargos nuevos reportados.
