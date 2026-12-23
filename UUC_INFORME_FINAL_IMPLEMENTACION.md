@@ -1,3 +1,12 @@
+# Actualización CHAT 7 — dictamen QA — 23-12-2026
+
+
+---
+## CHAT 7 — QA funcional y seguridad — 23-12-2026
+**NO APROBADO PARA EMPAQUETADO ANDROID.** G01–G12 revisados según UUC_INFORME_QA_SEGURIDAD.md; UUC_TRASPASO_CHAT_6.md devuelve 404 en ambas ramas. Último CHAT 6 indica 3.28 iniciado pendiente, identidad QA sólo verificada temporalmente; no se presume membresía. UI entrada c9bd98640b5ed13be4be710e146d31ef23f283ff, código/pruebas final ccc0c9389d2706774ea34c350f5c1c95906cc559; rama técnica 5c972e933ffae9ddd27e780cfdd54e4181df6c54 sin cambios. G02–G08 conservan evidencia local heredada y bloqueos reales. G09/G11: 17/18 contrastes previos, corrección acento claro #087d80 a #087476; 18/18 después. G10/G11: SW nuevo uuc-public-shell-chat7-qa-v2 por actualización CSS, 3/3 pruebas VM correspondientes. Total final 21/21 pruebas focalizadas locales, Node v24.24.0; blobs cotejados con GitHub. Chromium sigue sin binario (exit 127); sin QA en dispositivo, rendimiento, accesibilidad integral ni instalación PWA real. Sin repetir suites heredadas ajenas a cambios, sin pruebas de pagos, merge, producción, APK, ni nuevos gastos. G12 bloqueado; retornar a CHAT 6 paso 3.28, luego integración real y aceptación G02–G10 pendientes. Se crearon UUC_INFORME_QA_SEGURIDAD.md (03fb34312d74917169e705c680e80ec1c5181b56) y UUC_TRASPASO_CHAT_7.md (440ce6d89b31742e97ea28ae6c8e86e82d906d6f). Se preserva anotación concurrente de CHAT 8: cuando H01 fue revisado no existían estos documentos; ahora sí existen con dictamen NO APROBADO, por tanto H01 sigue bloqueado. No sobrescribir avances de otro chat.
+
+---
+
 # Actualización CHAT 8 — control H01 del lanzamiento — 23-12-2026
 
 **Veredicto vigente: NO APTO PARA LANZAMIENTO DEFINITIVO; H01 revisado, aceptación bloqueada.** La rama de desarrollo consultada tenía HEAD c9bd98640b5ed13be4be710e146d31ef23f283ff y la técnica 5c972e933ffae9ddd27e780cfdd54e4181df6c54. No se identifica candidato aprobado por CHAT 7: `UUC_INFORME_QA_SEGURIDAD.md`, `UUC_TRASPASO_CHAT_7.md` y `UUC_TRASPASO_CHAT_6.md` no encontrados (404 en main y ambas ramas aisladas). La bitácora registra como último paso de CHAT 6 el 3.28 iniciado, sin evidencia de retirada de credenciales temporales y prueba posterior de denegación. Se preserva la evidencia positiva de identidad QA temporal de 3.27; no equivale a autorización de membresía.
