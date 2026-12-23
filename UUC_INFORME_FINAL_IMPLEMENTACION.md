@@ -1,3 +1,32 @@
+# Actualización CHAT 8 — control H01 del lanzamiento — 23-12-2026
+
+**Veredicto vigente: NO APTO PARA LANZAMIENTO DEFINITIVO; H01 revisado, aceptación bloqueada.** La rama de desarrollo consultada tenía HEAD c9bd98640b5ed13be4be710e146d31ef23f283ff y la técnica 5c972e933ffae9ddd27e780cfdd54e4181df6c54. No se identifica candidato aprobado por CHAT 7: `UUC_INFORME_QA_SEGURIDAD.md`, `UUC_TRASPASO_CHAT_7.md` y `UUC_TRASPASO_CHAT_6.md` no encontrados (404 en main y ambas ramas aisladas). La bitácora registra como último paso de CHAT 6 el 3.28 iniciado, sin evidencia de retirada de credenciales temporales y prueba posterior de denegación. Se preserva la evidencia positiva de identidad QA temporal de 3.27; no equivale a autorización de membresía.
+
+## Matriz H01–H12
+| Actividad | Estado |
+|---|---|
+| H01 revisión del candidato | Revisado documentalmente; bloqueado por ausencia de aceptación QA, hash aprobado y respaldo/reversión verificados |
+| H02 método de empaquetado | Pendiente; no seleccionar definitivo antes de H01 |
+| H03 herramientas Android | Pendiente; no nuevas instalaciones |
+| H04 identidad, versión, iconos y permisos | Pendiente para Android; PWA existente no equivale a APK |
+| H05 construcción APK | No ejecutada |
+| H06 firma e integridad SHA-256 | No ejecutada; no crear clave ni hash ficticio |
+| H07 Android físico | No ejecutada |
+| H08 PWA dispositivo/offline/reconexión | No ejecutada en CHAT 8 |
+| H09 voluntarios | No convocados |
+| H10 corrección y regresiones | No ejecutadas; se conservan pruebas previas |
+| H11 manuales/actas finales | Pendientes de candidato y aceptación real; no emitir documentos como certificados |
+| H12 autorización y distribución | Bloqueada; no solicitar promoción todavía |
+
+### Alcance y próximo paso
+- Implementadas localmente: vistas públicas, estructura de academia/comunidad, preferencias y shell offline; candidatos técnicos separados con pruebas locales documentadas.
+- Adaptadas: acceso privado denegado por defecto; identidad QA comprobada solo en ejecución temporal; administración web, sin compras in-app.
+- Pendientes/pospuestas: membresías, roles, revocación, contenidos protegidos, sincronización real, PWA en dispositivo, APK firmado/instalado, manuales finales y distribución.
+- Verificado en CHAT 8: consulta de GitHub y control documental; no se repitieron pruebas previas ni se hicieron pruebas nuevas. No se certifica seguridad funcional ni ausencia de vulnerabilidades. Presupuesto: US$0 gasto nuevo en CHAT 8; no se han contratado servicios ni licencias.
+- Retomar 3.28 del CHAT 6; finalizar integración y QA real del CHAT 7 con traspasos y hash aceptado. Después reanudar H01. No autorizar producción ni publicar APK hasta satisfacer criterios del titular. No declarar proyecto finalizado.
+
+---
+
 # Actualización de integración real QA — 23-12-2026
 
 **Veredicto vigente: LANZAMIENTO NO AUTORIZADO.** Evidencia posterior al cierre documental de CHAT 5: la comprobación positiva de identidad Firebase–Cloudflare en entorno QA con credencial temporal fue superada (resultado del titular: `Identidad QA verificada. Membresía no validada. Acceso privado bloqueado.`). Consulta directa de estado de cuenta QA también superada. E02 avanza parcialmente: JWT, UID explícito y lookup real de una cuenta ficticia comprobados; falta mecanismo seguro renovable, autorización de membresías y roles, revocación real y regresión de seguridad. E03–E12 conservan bloqueos de integración, dispositivos y publicación. Suite de la variante QA diagnóstica: 20/20 locales; no sumar suites sucesivas como casos independientes. No hay APK firmado/instalado ni despliegue productivo autorizado. Presupuesto US$0 sin cargos nuevos reportados. Pendiente limpieza de secreto OAuth y binding temporal, paso 3.28. Continuidad en `UUC_TRASPASO_INTEGRACION_REAL_01.md`, bitácora y rama técnica Chat 2. No declarar implementación finalizada.
