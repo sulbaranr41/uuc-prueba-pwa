@@ -1,5 +1,5 @@
 /* Offline cache for public app-shell only. Never intercept or store private API responses. */
-const VERSION = 'uuc-public-shell-chat3-qa-v1';
+const VERSION = 'uuc-public-shell-chat4-qa-v1';
 const ASSETS = ['./','./index.html','./styles.css','./app.js','./academia-publica.mjs','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -15,3 +15,4 @@ self.addEventListener('fetch',event => {
   if (!ASSETS.some(path => new URL(path,self.registration.scope).pathname === url.pathname)) return;
   event.respondWith(caches.open(VERSION).then(cache=>cache.match(req)).then(cached => cached || fetch(req)));
 });
+
