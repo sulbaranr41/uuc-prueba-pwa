@@ -260,3 +260,6 @@ Versión caché chat4-qa-v1 para invalidar shell anterior, misma allowlist; sin 
 
 ### D10 — IMPLEMENTADO LOCALMENTE — compartir público y recomendación contextual
 Web Share si disponible, portapapeles alternativo, texto URL si falla; URL fija pública sin atributos de sesión/hash/query. Recomendaciones por sección (Inicio→Cursos, Cursos→Biblioteca, Comunidad→Ayuda), no por identidad. DOM adaptado con share/clipboard ficticios; prueba en teléfono pendiente. Recomendaciones personales bloqueadas.
+
+### D11 — PARCIAL — ajustes y ayuda/privacidad
+Tema claro/oscuro/automático con preferencia local, texto ampliado, avisos opt-in, ayuda y privacidad navegables. Sugerencias y valoración explícitamente inhabilitadas sin canal autorizado; no se guardan mensajes. DOM: preferencias y privacidad. Pruebas visuales, lector de pantalla y dispositivos pendientes.
