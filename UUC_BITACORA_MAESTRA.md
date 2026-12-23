@@ -186,3 +186,6 @@ Alcance: entorno de prueba con datos ficticios; no producción, no pagos, US$0. 
 ---
 ## CHAT 3 — Reanudación 23-12-2026 (alcance público/local)
 Cierre CHAT 2 local/documental y 88/88 pruebas reconocidos. Rama aislada `chat3-academia-aislada-20261223` desde main; no merge, no despliegue. Sin datos privados, pagos ni cambios de identidad. Se mantienen los bloqueos de autorización real.
+
+### C01 — Implementado en shell público / prueba de navegador pendiente
+Cambios mínimos index.html y styles.css: jerarquía, etiquetas, salto al contenido, foco visible, blancos táctiles, responsive y movimiento reducido; conserva paleta y estructura. Commits 1d2895d y dd2dea7. Verificación estática y posteriormente harness DOM. Chromium del entorno no tiene ejecutable real (/usr/lib/chromium/chromium ausente); no se certifica diseño físico ni accesibilidad visual. No se alteró main.
