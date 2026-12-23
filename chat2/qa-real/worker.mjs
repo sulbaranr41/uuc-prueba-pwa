@@ -28,7 +28,7 @@ function b64(bytes) {
 }
 function encodePart(value) { return b64(encoder.encode(JSON.stringify(value))); }
 function decodePart(segment) {
-  const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(base64urlBytes(segment)));
+  const value = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(base64urlBytes(segment)));
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw invalid();
   return value;
 }
