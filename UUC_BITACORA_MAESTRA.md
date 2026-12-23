@@ -280,3 +280,6 @@ Leídos traspasos B/C/D y bitácora en chat3-academia-aislada-20261223. HEAD ini
 
 ### E02 — PARCIAL LOCAL / BLOQUEADO REAL
 En rama UI firebase-auth.js conserva habilitada:false y sin registro/pagos/acceso privado; app.js no importa SDK ni ofrece inicio de sesión operativo. Candidato B separado con RSA/lookup/HMAC/roles ficticios probados. Faltan Cloudflare autorizado, equivalencia de versión/bindings, Firebase QA aislado e IAM mínimo, Apps Script QA y fuente UID-miembro/rol/vigencia Premium real. Apps Script móvil real Solo yo, doPost de bloqueo. Prueba real de autenticación y revocación no ejecutada. No cambiar permisos ni usar cuentas reales.
+
+### E03 — BLOQUEADO REAL
+Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. UI no sincroniza ni inventa estado. Para aprobar: IDs fuente, autorización por UID/recurso, comparar cambios web→app y app→web con fixtures, invalidación al revocar, conflicto/deduplicación de mutaciones y reconciliación. No crear segunda base de datos.
