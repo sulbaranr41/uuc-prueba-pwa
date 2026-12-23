@@ -445,3 +445,11 @@ Titular confirma nombre exacto del secreto, completó generación/copia con form
 
 ### Traspaso de integración real 01 — 23-12-2026
 Por extensión de la integración real, se propone continuar en un chat dedicado sin reiniciar el proyecto. Documento `UUC_TRASPASO_INTEGRACION_REAL_01.md` creado en rama de desarrollo, commit c09e21bd1eaebb3900b70a75b74846c7a35550ea. Punto exacto: 3.28, retirada del secreto OAuth temporal y binding condicional, pendiente de confirmación; luego credencial permanente y membresías. Identidad QA verificada en ejecución real positiva; no es aprobación de lanzamiento. No merge, no despliegue productivo, US$0 sin gasto nuevo reportado.
+
+
+---
+## CHAT 6 — Integración real de membresías — 23-12-2026
+Continuidad recuperada mediante lectura de los tres documentos obligatorios en `chat3-academia-aislada-20261223`: bitácora (blob 28cc5fac275cacd717fe9e0eedd2efc18f6eead1), traspaso integración real 01 (blob b44c0171c0bd27e95124eecde98dea49624cdb47) e informe final (blob 3d4c7793f2ede2be4751800ade33f72de850c57d). Se conserva el resultado positivo real de identidad QA de 3.27, sin repetirlo. Membresías no validadas y acceso privado bloqueado; lanzamiento no autorizado.
+
+### Paso 3.28 — Limpieza de credenciales temporales (INICIADO / PENDIENTE)
+Primera acción solicitada al titular: eliminar exclusivamente el secreto `UUC_QA_OAUTH_ACCESS_TOKEN` del Worker QA `uuc-puente-qa`, confirmar implementación activa y conservar `UUC_QA_ALLOWED_UID`. A continuación, confirmar eliminación del archivo temporal en Cloud Shell y retirar solamente binding condicional `UUC_QA_TEMPORAL` de `roles/iam.serviceAccountTokenCreator` sobre la cuenta de servicio QA si sigue presente; verificar denegación sin token. No confundir eliminación de binding con revocación inmediata de tokens emitidos. No deshabilitar IAM Credentials API, no modificar producción, no renovar token ni generar claves. Ninguna limpieza ha sido verificada todavía. US$0; sin cambios de código, despliegues, permisos ni pruebas nuevas en esta apertura. Continuar paso a paso tras evidencia del titular, antes de evaluar autenticación permanente y receptor QA Apps Script.
