@@ -340,3 +340,6 @@ Titular reporta un único correo (Administrador) en Authentication de `uuc-regis
 
 ### Paso 2.4 — Proveedor de autenticación QA, 23-12-2026
 Captura en Authentication > Método de acceso del proyecto `uuc-registro-pruebas`: único proveedor listado correo electrónico/contraseña habilitado. No se activaron Google, MFA/SMS, ni servicios adicionales. Falta confirmación explícita del titular sobre uso exclusivamente de pruebas; no modificar el proyecto ni crear usuarios/credenciales hasta confirmarla. Próxima inspección: dominios autorizados en Configuración de Authentication.
+
+### Paso 2.5 — Dominios autorizados Firebase QA, 23-12-2026
+Captura de Authentication > Configuración > Dominios autorizados en `uuc-registro-pruebas`: localhost, uuc-registro-pruebas.firebaseapp.com y uuc-registro-pruebas.web.app (predeterminados), script.google.com (personalizado). No se modificaron dominios. La presencia de script.google.com y una app registrada no prueba uso exclusivo de QA; confirmar con titular que ningún registro de producción utiliza el proyecto antes de crear cuentas o configurar servicios. Mantener origen QA separado y no agregar dominios productivos por ahora.
