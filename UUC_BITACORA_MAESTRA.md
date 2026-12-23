@@ -195,3 +195,6 @@ Inicio, enlaces internos, botones táctiles, rutas hash validadas, foco y retroc
 
 ### C03 — BLOQUEADO — catálogo real
 No existe contrato académico público autorizado y verificado en CHAT 2. Vista estado vacío explícito; eliminada afirmación no verificada de 20 niveles. No se añadió curso alguno; no leer datos privados.
+
+### C04 — PARCIAL — ruta navegable
+Módulo academia-publica.mjs a592ec6 y app.js e3e6c93: 0, 1, 2, 3 y grupo 4+, detalles por tipo académico y regreso; no IDs ni páginas de cursos reales. 5 recorridos comprobados en DOM. Catálogo/IDs/registro fuente bloqueados.
