@@ -286,3 +286,6 @@ Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. U
 
 ### E04 — PARCIAL LOCAL HEREDADO / E2E BLOQUEADO
 54/54 suite vigente C/D (incluye las 36 previas) respaldada por traspaso y comparación sin cambios de ejecución; reglas de niveles y recorrido público/local, acciones privadas deshabilitadas. No repetir pruebas. Cursos reales, videos, ebooks, exámenes, muro, foros, likes/puntos y perfiles necesitan backend y cuentas QA. No hay resultados de integración reales.
+
+### E05 — PARCIAL LOCAL HEREDADO / BLOQUEADO REAL
+88/88 QA B con criptografía efímera y servicios emulados; 54/54 UI/aislamiento. Revisión dirigida: SW rechaza origen externo, query, Authorization y métodos no GET; cache allowlist; módulo público privateAccess=false; preferencias locales no sensibles. Pendiente validar autorización server-side, revocación, operaciones cruzadas, concurrentes y replay remoto, privacidad tras cerrar sesión/cambio de cuenta, no-store y cuotas. No acceder a cuentas reales ni intentar eludir controles. No se certifica ausencia de vulnerabilidades.
