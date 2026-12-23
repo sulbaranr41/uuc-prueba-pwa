@@ -1,5 +1,5 @@
 /* Offline cache for public app-shell only. Never intercept or store private API responses. */
-const VERSION = 'uuc-public-shell-chat4-qa-v1';
+const VERSION = 'uuc-public-shell-chat7-qa-v2';
 const ASSETS = ['./','./index.html','./styles.css','./app.js','./academia-publica.mjs','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
