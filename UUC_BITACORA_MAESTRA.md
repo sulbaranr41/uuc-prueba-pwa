@@ -201,3 +201,6 @@ Módulo academia-publica.mjs a592ec6 y app.js e3e6c93: 0, 1, 2, 3 y grupo 4+, de
 
 ### C05 — BLOQUEADO — videos y recursos
 No se conoce listado de lecciones ni URLs públicas autorizadas; no se incrusta ni descarga material. Se mantiene descripción del tipo de contenido, sin vídeos de ejemplo.
+
+### C06 — IMPLEMENTADO EN UI LOCAL — estructura aprobada
+academicStructure aplica nivel 0 examen final, 1–3 evaluaciones/examen, >=4 videos/recursos; niveles inválidos rechazados. En la UI el grupo 4+ no presenta examen obligatorio y las acciones de evaluación 0–3 están deshabilitadas. Pruebas unitarias y DOM superadas; requisitos backend y excepciones reales pendientes.
