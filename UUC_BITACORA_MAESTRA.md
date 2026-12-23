@@ -337,3 +337,6 @@ Captura de resumen del proyecto `uuc-registro-pruebas` muestra plan Spark sin co
 
 ### Paso 2.3 — Usuarios Firebase QA, 23-12-2026
 Titular reporta un único correo (Administrador) en Authentication de `uuc-registro-pruebas`. No se obtuvo ni registró correo, UID ni credenciales. Falta confirmar que proyecto se usa exclusivamente para pruebas y que esa cuenta no pertenece a un flujo productivo; preservar usuario existente, no usarlo en fixtures y crear únicamente identidades QA cuando se autorice. Sin modificaciones.
+
+### Paso 2.4 — Proveedor de autenticación QA, 23-12-2026
+Captura en Authentication > Método de acceso del proyecto `uuc-registro-pruebas`: único proveedor listado correo electrónico/contraseña habilitado. No se activaron Google, MFA/SMS, ni servicios adicionales. Falta confirmación explícita del titular sobre uso exclusivamente de pruebas; no modificar el proyecto ni crear usuarios/credenciales hasta confirmarla. Próxima inspección: dominios autorizados en Configuración de Authentication.
