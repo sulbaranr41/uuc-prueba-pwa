@@ -349,3 +349,6 @@ El titular confirma explícitamente que UUC Registro Pruebas (`uuc-registro-prue
 
 ### Paso 2.7 — Identidad ficticia inicial, 23-12-2026
 Titular confirma creación manual de `qa-estandar@example.com` en Firebase QA. Sin contraseña, token ni UID compartidos; creación reportada, no login verificado. Cuenta administrador existente no intervenida. No se ha concedido rol ni permisos de Club; siguiente paso identificar UID de la cuenta ficticia para asociación explícita en fuente QA, sin inferir permisos por email.
+
+### Paso 2.8 — UID ficticio recibido, 23-12-2026
+El titular proporcionó el UID de la cuenta QA creada en `uuc-registro-pruebas`. Se utilizará para una vinculación explícita con ID interno ficticio; no se reproduce en la bitácora pública ni se confunde con credencial, token o autorización. El UID no tiene el prefijo qa- del fixture local, por lo que se requiere adaptar el candidato a UID real de QA mediante lista y fuente autorizadas, sin relajar el aislamiento; ejecutar regresión pertinente tras cambios. No se ha probado login. Siguiente: preparar cuenta de servicio IAM únicamente en proyecto QA, permiso mínimo de lectura de usuario; no crear claves ni compartir secretos hasta verificar configuración.
