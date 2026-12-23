@@ -245,3 +245,6 @@ Regla existente mostrada: +1 por like válido al autor, un punto mensual por par
 
 ### D05 — PARCIAL — vista de clasificación y logros
 No muestra nivel, puntos ni clasificación de nadie; fuente de verdad Club. Pendiente obtener reglas/versiones reales y autorización. DOM: estado sin datos.
+
+### D06 — PARCIAL — perfil educativo
+Vista perfil con accesos a progreso/favoritos/acceso existentes; sin datos de usuario ni edición, conserva B/C. DOM: sin inputs de datos personales. Pendiente perfil autorizado.
