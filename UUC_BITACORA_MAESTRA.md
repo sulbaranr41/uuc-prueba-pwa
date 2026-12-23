@@ -204,3 +204,6 @@ No se conoce listado de lecciones ni URLs públicas autorizadas; no se incrusta 
 
 ### C06 — IMPLEMENTADO EN UI LOCAL — estructura aprobada
 academicStructure aplica nivel 0 examen final, 1–3 evaluaciones/examen, >=4 videos/recursos; niveles inválidos rechazados. En la UI el grupo 4+ no presenta examen obligatorio y las acciones de evaluación 0–3 están deshabilitadas. Pruebas unitarias y DOM superadas; requisitos backend y excepciones reales pendientes.
+
+### C07 — BLOQUEADO — progreso real
+Pantalla Mi progreso sin porcentajes, datos ni escritura; no hay progreso paralelo ni sincronización falsa. Requiere fuente académica y autorización por UID/recurso con revocación.
