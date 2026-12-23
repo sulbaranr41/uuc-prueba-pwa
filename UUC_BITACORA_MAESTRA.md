@@ -236,3 +236,6 @@ Muro navegable con estado de conexión pendiente, sin consultas ni registros; co
 
 ### D02 — PARCIAL — permisos visibles, acciones bloqueadas
 Publicar, comentar y Me gusta deshabilitados. Reglas informativas confirmadas: publicar desde nivel 5, comentarios/likes desde 0 y secciones Recursos y herramientas/Actualidad exclusivas admin. No conceden permisos; validar reglas y excepciones en servidor y secciones reales. DOM: botones deshabilitados antes/después de offline.
+
+### D03 — PARCIAL — navegación a foros
+Vista Foros por curso, sin IDs ni hilos inventados, escritura deshabilitada; enlace a ruta C. DOM: navegación y acciones bloqueadas. Pendiente catálogo y contrato de foro.
