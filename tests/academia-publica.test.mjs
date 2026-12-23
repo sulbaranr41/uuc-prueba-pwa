@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { RUTA, resolvePage, parentPage, academicStructure, privateAccess } from '../academia-publica.mjs';
+import { RUTA, resolvePage, parentPage, academicStructure, privateAccess, PUBLIC_PAGES, searchPublicPages, publicRecommendation, validTheme, monthInfo, PUBLIC_SHARE_URL } from '../academia-publica.mjs';
 
 test('nivel 0: solo examen final',()=>assert.equal(academicStructure(0),'examen-final'));
 for(const n of [1,2,3]) test('nivel '+n+': evaluaciones y examen',()=>assert.equal(academicStructure(n),'evaluaciones-y-examen'));
@@ -35,3 +35,10 @@ test('caché solo shell, sin query, auth, otros orígenes, POST o rutas privadas
  assert.deepEqual(fromCache,['https://local.test/uuc/academia-publica.mjs']);
  });
 });
+
+
+
+test('D07: índice público con acentos, sin rutas desconocidas',()=>{assert.equal(searchPublicPages('clasificacion')[0][0],'clasificacion');assert.equal(searchPublicPages('NO_EXISTE').length,0);assert.equal(searchPublicPages('x'.repeat(121)).length,0);for(const [id] of PUBLIC_PAGES)assert.equal(resolvePage(id),id);});
+test('D07: febrero bisiesto, calendario empieza lunes, límites',()=>{assert.equal(monthInfo(2024,1).days,29);assert.equal(monthInfo(2026,1).days,28);assert.equal(monthInfo(2026,11).leading,1);for(const [y,m] of [[2026,12],[1899,0],[2101,0],[2026,NaN]])assert.equal(monthInfo(y,m),null);});
+test('D10: recomendaciones por ruta, nunca por roles o puntos',()=>{assert.equal(publicRecommendation('cursos'),'biblioteca');assert.equal(publicRecommendation('foros'),'ayuda');assert.equal(publicRecommendation({rol:'ADMIN',points:9999}),'cursos');assert.equal(new URL(PUBLIC_SHARE_URL).search,'');assert.equal(new URL(PUBLIC_SHARE_URL).hash,'');});
+test('D11: tema inválido no persiste como opción ejecutable',()=>{assert.equal(validTheme('auto'),'auto');assert.equal(validTheme('__proto__'),'dark');assert.equal(validTheme({}),'dark');});
