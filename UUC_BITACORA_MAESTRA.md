@@ -189,3 +189,6 @@ Cierre CHAT 2 local/documental y 88/88 pruebas reconocidos. Rama aislada `chat3-
 
 ### C01 — Implementado en shell público / prueba de navegador pendiente
 Cambios mínimos index.html y styles.css: jerarquía, etiquetas, salto al contenido, foco visible, blancos táctiles, responsive y movimiento reducido; conserva paleta y estructura. Commits 1d2895d y dd2dea7. Verificación estática y posteriormente harness DOM. Chromium del entorno no tiene ejecutable real (/usr/lib/chromium/chromium ausente); no se certifica diseño físico ni accesibilidad visual. No se alteró main.
+
+### C02 — PARCIAL — navegación pública implementada
+Inicio, enlaces internos, botones táctiles, rutas hash validadas, foco y retroceso mediante hashchange; pantallas acceso/progreso/favoritos/Premium. Acciones sesión y recuperación deshabilitadas, sin formulario ni SDK conectado. Código e3e6c93, a7493df; pruebas DOM 8, incluido foco/historial. Pendiente prueba de navegador y login autorizado.
