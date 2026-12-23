@@ -181,3 +181,8 @@ Alcance: entorno de prueba con datos ficticios; no producción, no pagos, US$0. 
 
 **Cierre de alcance CHAT 2 (documental + QA local):** B01 interfaz conocida; versión Worker real pendiente; B02 implementado QA, B03/B05–B07 candidatos probados QA, B04 criptografía local, B08 preparado sin activación, B09/B10 pruebas locales y bloqueos reales documentados. No se certifica integración real ni autorización de miembros. Próxima acción técnica: acceso a Cloudflare, proyecto Firebase QA independiente y cuenta de servicio de lectura, Apps Script/Sheet QA privados y permisos de endpoint, comprobar cuotas y concurrencia, prueba real con ficticios. Requiere revisar alcance y autorización antes de producción. CHAT 3 puede avanzar únicamente en shell público, catálogo público autorizado y datos ficticios, sin integrar contenido privado o pagos ni reutilizar QA como membresía real. No iniciar CHAT 3 desde este chat.
 **CHAT 2 CERRADO — CONTINUAR CON CHAT 3.** Cierre por criterios de tareas ejecutadas o bloqueos documentados; no cierre técnico de producción.
+
+
+---
+## CHAT 3 — Reanudación 23-12-2026 (alcance público/local)
+Cierre CHAT 2 local/documental y 88/88 pruebas reconocidos. Rama aislada `chat3-academia-aislada-20261223` desde main; no merge, no despliegue. Sin datos privados, pagos ni cambios de identidad. Se mantienen los bloqueos de autorización real.
