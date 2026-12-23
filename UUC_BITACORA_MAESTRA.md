@@ -225,3 +225,11 @@ Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.te
 
 ### Cierre CHAT 3 — 23-12-2026
 36/36 pruebas locales (28 nuevas y 8 regresión pública), rama aislada, 8 archivos cotejados. No se repitieron las 88 de CHAT 2. C01/C02/C04/C06/C10 cuentan con entregas UI locales; C03/C05/C07/C08/C09/C11 y funciones reales restantes bloqueadas; C12 local exitoso, prueba visual/E2E real pendiente. Traspaso actualizado: UUC_TRASPASO_CHAT_3.md. No se fusionó código a main ni se desplegó. Para CHAT 4, leer el cierre más reciente y usar rama aislada de UI, mantener bloqueos de CHAT 2, no alterar membresías ni pagos. **CHAT 3 CERRADO — CONTINUAR CON CHAT 4.** Cierre local/documental, no certificación de academia conectada.
+
+
+---
+## CHAT 4 — 23-12-2026 — Reanudación local/documental
+Se leyeron bitácora y traspaso CHAT 3 en la rama chat3-academia-aislada-20261223. Reconocidos cierres locales CHAT 2 (88) y CHAT 3 (36). Se conserva bloqueo de acceso privado y pagos, no se fusionan ramas. Cambios en módulo público, shell, CSS, SW y pruebas; commits aeb97d5, 82fce10, 7b57bc4, 2d0afd7, 4bebaa9, ef776a3. Coste US$0.
+
+### D01 — PARCIAL — interfaz pública del muro
+Muro navegable con estado de conexión pendiente, sin consultas ni registros; comparte shell C. Requiere contrato real del Club y autorización B. DOM: muro sin registros.
