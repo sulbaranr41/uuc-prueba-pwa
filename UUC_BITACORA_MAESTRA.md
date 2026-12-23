@@ -397,3 +397,6 @@ Captura inicial sin variables ni vinculaciones; Workers Logs activos, Traces des
 
 ### Paso 3.10 — Observabilidad QA confirmada, 23-12-2026
 Captura posterior confirma Workers Logs, Workers Traces y Problemas desactivados; sin destinos de exportación disponibles. Reducción de telemetría durante diagnóstico, no garantía de ausencia de registros en toda la infraestructura. No se altera Worker de producción. Próximo: configurar `UUC_QA_ALLOWED_UID` como secreto de runtime de Worker QA con UID ficticio previamente obtenido, sin reproducir valor en repositorio. Todavía sin clave privada ni login real.
+
+### Paso 3.11 — UID permitido en Worker QA, 23-12-2026
+Captura confirma `UUC_QA_ALLOWED_UID` de tipo Secreto y valor cifrado en entorno activo del Worker QA. El valor no es visible y no se reproduce en GitHub; correspondencia efectiva requiere prueba. Sin clave privada de cuenta de servicio aún. Próximo: prueba negativa de acceso con Firebase QA real y ausencia de credencial de servicio (esperar 503 tras login y rechazo de acceso privado); usar solo cuenta ficticia y clave API web QA introducida localmente, nunca copiar contraseña o token al chat. No se declara autenticación integrada hasta completar lookup real.
