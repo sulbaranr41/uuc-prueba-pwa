@@ -406,3 +406,6 @@ Captura del formulario QA tras introducir localmente credencial ficticia muestra
 
 ### Paso 3.13 — Cloud Shell QA disponible, 23-12-2026
 Capturas confirman aviso de gratuidad de Cloud Shell y terminal con proyecto `uuc-registro-pruebas`. Titular confirma autorización de Cloud Shell. No se ejecutaron comandos ni emitieron credenciales todavía. Próximo: consulta de solo lectura del proyecto y del estado de IAM Service Account Credentials API antes de evaluar impersonación temporal restringida a la cuenta QA (no roles de proyecto), sin activar facturación.
+
+### Paso 3.14 — Consulta de API de credenciales, 23-12-2026
+Captura de Cloud Shell en proyecto QA confirma ejecución de consulta de servicios habilitados filtrada por `iamcredentials.googleapis.com`, sin coincidencia visible ni error. Se interpreta que la API no está habilitada. Próximo: habilitar exclusivamente IAM Service Account Credentials API en QA, servicio IAM sin cargo según https://cloud.google.com/iam/pricing; detener si se solicita facturación. No emitir token ni cambiar roles todavía. Advertencia: deshabilitar esta API también deshabilita IAM API según documentación oficial, no hacerlo como limpieza automática.
