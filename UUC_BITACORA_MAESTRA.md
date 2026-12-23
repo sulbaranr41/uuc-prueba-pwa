@@ -289,3 +289,6 @@ Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. U
 
 ### E05 — PARCIAL LOCAL HEREDADO / BLOQUEADO REAL
 88/88 QA B con criptografía efímera y servicios emulados; 54/54 UI/aislamiento. Revisión dirigida: SW rechaza origen externo, query, Authorization y métodos no GET; cache allowlist; módulo público privateAccess=false; preferencias locales no sensibles. Pendiente validar autorización server-side, revocación, operaciones cruzadas, concurrentes y replay remoto, privacidad tras cerrar sesión/cambio de cuenta, no-store y cuotas. No acceder a cuentas reales ni intentar eludir controles. No se certifica ausencia de vulnerabilidades.
+
+### E06 — PARCIAL ESTÁTICO / DISPOSITIVO BLOQUEADO
+Inspección de index.html/CSS: viewport, lang es-CL, estados y etiquetas, foco, salto al contenido, navegación, tamaño ampliado y movimiento reducido. Inventario de ocho archivos de shell+SW total 49.575 bytes sin comprimir según árbol Git (no es tiempo de carga ni transferencia). Chromium wrapper /usr/bin/chromium falla por binario real ausente; no hay ADB/emulador. No se ejecutó Lighthouse, TalkBack, interacción real o prueba física. Requiere dispositivo Android o navegador QA con revisión de foco, contraste, zoom, orientación, ancho, red lenta y métricas.
