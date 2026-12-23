@@ -453,3 +453,18 @@ Continuidad recuperada mediante lectura de los tres documentos obligatorios en `
 
 ### Paso 3.28 — Limpieza de credenciales temporales (INICIADO / PENDIENTE)
 Primera acción solicitada al titular: eliminar exclusivamente el secreto `UUC_QA_OAUTH_ACCESS_TOKEN` del Worker QA `uuc-puente-qa`, confirmar implementación activa y conservar `UUC_QA_ALLOWED_UID`. A continuación, confirmar eliminación del archivo temporal en Cloud Shell y retirar solamente binding condicional `UUC_QA_TEMPORAL` de `roles/iam.serviceAccountTokenCreator` sobre la cuenta de servicio QA si sigue presente; verificar denegación sin token. No confundir eliminación de binding con revocación inmediata de tokens emitidos. No deshabilitar IAM Credentials API, no modificar producción, no renovar token ni generar claves. Ninguna limpieza ha sido verificada todavía. US$0; sin cambios de código, despliegues, permisos ni pruebas nuevas en esta apertura. Continuar paso a paso tras evidencia del titular, antes de evaluar autenticación permanente y receptor QA Apps Script.
+
+
+---
+
+## CHAT 8 — H01: puerta de lanzamiento — 23-12-2026
+
+**H01: revisión documental realizada; aceptación BLOQUEADA.** No se ha identificado una versión candidata aprobada por CHAT 7. Consulta GitHub: ramas `main` (HEAD c80e8ddc1deedb62c6237337c328b241fbf243ff), `chat3-academia-aislada-20261223` (HEAD c9bd98640b5ed13be4be710e146d31ef23f283ff, «CHAT 6: reanudar integración real en paso 3.28 sin modificar producción») y `chat2-integracion-aislada-20261223` (HEAD 5c972e933ffae9ddd27e780cfdd54e4181df6c54). Estos hashes identifican estado consultado, no candidatos aprobados ni restauraciones certificadas.
+- Bitácora (blob 41f97cdc875be97269cba363bc5d95c8651447b4) e informe final (blob 3d4c7793f2ede2be4751800ade33f72de850c57d) recuperados. Los archivos obligatorios `UUC_TRASPASO_CHAT_7.md` y `UUC_INFORME_QA_SEGURIDAD.md` devuelven 404 en las tres ramas; también `UUC_TRASPASO_CHAT_6.md`. No se presume que no existan fuera del repositorio ni se sustituye su evidencia.
+- Último estado: paso 3.27, identidad QA real positiva mediante credencial temporal, membresía no validada y acceso privado bloqueado; paso 3.28 iniciado, retirada de secreto OAuth temporal, archivo temporal, binding IAM y prueba de denegación aún sin confirmación documental. Pendientes: mecanismo renovable seguro, autorización real, roles, revocación, sincronización académica/comunidad y QA real. Los resultados locales previos se conservan; no se repitieron pruebas.
+- Reversión: commits anteriores identificados; respaldo y recuperación efectiva para lanzamiento no acreditados. US$0: ninguna contratación, descarga de herramientas ni compra en este chat.
+- H02–H10: no ejecutados por puerta H01; ni selección definitiva de empaquetado, ni SDK, configuración, APK, clave, SHA-256, instalación, QA PWA, voluntarios o regresiones.
+- H11: documentación final pendiente de una versión y pruebas efectivas; no emitir manual aprobado, informe de pruebas como si se hubieran ejecutado ni acta de cierre conforme.
+- H12: NO APTO para solicitar autorización de lanzamiento; no fusionar, desplegar ni distribuir. No habilitar pagos.
+- Próxima acción exacta: reanudar CHAT 6 en 3.28, obtener evidencia de limpieza y denegación, completar integración real y traspaso 6; después finalizar CHAT 7 con informe QA, traspaso y hash candidato aprobado. Retomar H01 únicamente con esos documentos y criterios verificados. No reiniciar proyecto.
+- Cambios de este chat exclusivamente documentales en rama aislada; ningún cambio a producción, código ejecutable, servicios, secretos o miembros.
