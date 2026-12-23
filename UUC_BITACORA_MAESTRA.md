@@ -304,3 +304,7 @@ Sin APK verificable ni dispositivo/SDK. Tras E08 firmar localmente con clave QA 
 
 ### E10 — BLOQUEADO / SIN CONVOCATORIA
 Voluntarios opcionales, sin mínimo. Solo invitar tras aprobar versión QA segura; guion de navegación, instalación, offline, cierre y errores con cuentas ficticias, consentimiento y reporte sin datos personales. No contactar voluntarios ni usar acceso real con seguridad sin validar. No hay pruebas de participantes.
+
+### E11 — DOCUMENTACIÓN Y TRIAGE COMPLETADOS; FIX DE INTEGRACIÓN BLOQUEADO
+Informe actualizado incluye instalación limitada, protocolo QA, severidad, mantenimiento/rollback y soporte; se conservan bloqueos de app, no se abre acceso ni se cambia código solo para aparentar solución. Las correcciones de integración dependen de E02–E05. Sin defectos críticos nuevos confirmados, pero riesgo crítico de autorización no validada; no afirmar seguridad. No hay canal de soporte operativo nuevo.
+Informe actualizado en commit 37e9108cc76c82aa32b145bb82fe7dda9f343228, preserva evaluación histórica.
