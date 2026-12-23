@@ -213,3 +213,6 @@ Solo muestra tipo de actividad y botones deshabilitados. No envía intentos, ni 
 
 ### C09 — BLOQUEADO — Biblioteca real
 Vista Biblioteca con estado explícito y acceso informativo, sin títulos, portadas, URLs o archivos protegidos. No se dispone de catálogo público autorizado.
+
+### C10 — PARCIAL — presentación protegida
+Pantalla Premium con candado informativo genérico; no obtiene rol de cliente, ni ofrece suscripción/pagos. Ningún contenido autorizado real disponible. Regla ADMIN aprobado sin candados sigue requisito del servidor; no es aplicable aún a la pantalla pública. B06 real pendiente.
