@@ -251,3 +251,6 @@ Vista perfil con accesos a progreso/favoritos/acceso existentes; sin datos de us
 
 ### D07 — PARCIAL — búsqueda pública, novedades y calendario
 Buscador por secciones reales de la interfaz (acentos, longitud limitada, sin persistencia), estado de novedades sin eventos ficticios, calendario local navegable por mes y día actual; sin eventos privados. Pruebas de búsqueda, bisiesto, límites, navegación y estado vacío. Pendiente índice de catálogo autorizado, novedades y agenda del Club.
+
+### D08 — PARCIAL — avisos informativos locales
+Preferencia opt-in en Inicio, no oculta estado de conexión; sin suscripción push, servidor, temporizador de fondo ni permiso de notificaciones. DOM: activar/desactivar. Push/avisos reales requieren backend y evaluación de cuota/compatibilidad bajo US$0.
