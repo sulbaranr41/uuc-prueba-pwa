@@ -283,3 +283,6 @@ En rama UI firebase-auth.js conserva habilitada:false y sin registro/pagos/acces
 
 ### E03 — BLOQUEADO REAL
 Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. UI no sincroniza ni inventa estado. Para aprobar: IDs fuente, autorización por UID/recurso, comparar cambios web→app y app→web con fixtures, invalidación al revocar, conflicto/deduplicación de mutaciones y reconciliación. No crear segunda base de datos.
+
+### E04 — PARCIAL LOCAL HEREDADO / E2E BLOQUEADO
+54/54 suite vigente C/D (incluye las 36 previas) respaldada por traspaso y comparación sin cambios de ejecución; reglas de niveles y recorrido público/local, acciones privadas deshabilitadas. No repetir pruebas. Cursos reales, videos, ebooks, exámenes, muro, foros, likes/puntos y perfiles necesitan backend y cuentas QA. No hay resultados de integración reales.
