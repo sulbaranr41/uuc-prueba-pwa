@@ -343,3 +343,6 @@ Captura en Authentication > Método de acceso del proyecto `uuc-registro-pruebas
 
 ### Paso 2.5 — Dominios autorizados Firebase QA, 23-12-2026
 Captura de Authentication > Configuración > Dominios autorizados en `uuc-registro-pruebas`: localhost, uuc-registro-pruebas.firebaseapp.com y uuc-registro-pruebas.web.app (predeterminados), script.google.com (personalizado). No se modificaron dominios. La presencia de script.google.com y una app registrada no prueba uso exclusivo de QA; confirmar con titular que ningún registro de producción utiliza el proyecto antes de crear cuentas o configurar servicios. Mantener origen QA separado y no agregar dominios productivos por ahora.
+
+### Paso 2.6 — Aislamiento funcional confirmado por titular, 23-12-2026
+El titular confirma explícitamente que UUC Registro Pruebas (`uuc-registro-pruebas`) es exclusivamente de pruebas y no interviene en producción. Se reutilizará en plan Spark; cuenta administrador existente preservada. Próximo: crear únicamente una identidad ficticia inicial por consola, sin compartir contraseña; UID asignado por Firebase se cotejará para ajustar fixture/validación QA de manera explícita (el prefijo qa- existente no se presume), con regresión pertinente si se cambia código. No otorgar rol por correo, no usar cuentas reales ni tocar producción.
