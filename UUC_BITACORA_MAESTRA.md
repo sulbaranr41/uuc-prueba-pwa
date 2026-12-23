@@ -292,3 +292,6 @@ Sin contrato autorizado ni endpoint de lectura/escritura académica/comunidad. U
 
 ### E06 — PARCIAL ESTÁTICO / DISPOSITIVO BLOQUEADO
 Inspección de index.html/CSS: viewport, lang es-CL, estados y etiquetas, foco, salto al contenido, navegación, tamaño ampliado y movimiento reducido. Inventario de ocho archivos de shell+SW total 49.575 bytes sin comprimir según árbol Git (no es tiempo de carga ni transferencia). Chromium wrapper /usr/bin/chromium falla por binario real ausente; no hay ADB/emulador. No se ejecutó Lighthouse, TalkBack, interacción real o prueba física. Requiere dispositivo Android o navegador QA con revisión de foco, contraste, zoom, orientación, ancho, red lenta y métricas.
+
+### E07 — PARCIAL ESTÁTICO / INSTALACIÓN Y OFFLINE BLOQUEADOS
+Manifest parseable con nombre, scope, standalone y start_url; cabeceras PNG comprobadas 192×192 y 512×512; los archivos allowlist existen. SW versión uuc-public-shell-chat4-qa-v1; precaché pública y eliminación de versiones anteriores de su prefijo, rutas privadas excluidas. Prueba de ciclo real instalación/actualización/offline/reconexión pendiente; URL pública fija apunta a main, no demuestra esta rama. No publicar rama ni usar datos privados.
