@@ -325,3 +325,6 @@ Captura del editor Cloudflare confirma versión activa más reciente `10ae0695`,
 
 ### Paso 1.3 — Diagnóstico /health verificado, 23-12-2026
 Captura de vista previa Cloudflare para GET /health devuelve ok:true, estado:operativo, autenticacion:verificacion_preparada, datosPrivados:bloqueados, version:1.1.0. Coincide con versión de diagnóstico documentada del Worker aportado en CHAT 2. Se confirma respuesta del puente desde consola; no certifica igualdad byte a byte del código ni login, roles o membresías. No se cambió ni desplegó producción. Acceso al panel y diagnóstico recuperados. Siguiente: verificar plan/cuotas Cloudflare antes de crear Worker QA independiente; mantener US$0 y separar proyecto Firebase y fuente ficticia Apps Script.
+
+### Paso 1.4 — Plan Cloudflare verificado, 23-12-2026
+Captura del titular muestra plan actual Gratuito, 0 US$, 100.000 solicitudes/día y hasta 10 ms CPU/solicitud. No se cambió plan ni contrató servicio. Cuotas observadas no equivalen a prueba de rendimiento del candidato RSA/HMAC/OAuth. Mantener dentro de límites gratuitos, detener QA si no viable; producción intacta. Paso 1 de inventario y acceso recuperado. Siguiente: crear entorno QA independiente, comenzando por Firebase QA separado y plan Spark verificable; después Worker QA con proyecto y origen QA, Apps Script/Sheet ficticios y secreto S2S fuera de GitHub.
