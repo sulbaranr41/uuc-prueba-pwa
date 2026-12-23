@@ -1,3 +1,4 @@
+import {queryQaMembership} from './qa/transport.mjs';
 // UUC — candidato de integración aislado, derivado del Worker entregado por el titular.
 // No desplegar; no autoriza membresías ni entrega datos privados.
 const ORIGIN = 'https://sulbaranr41.github.io';
@@ -112,12 +113,23 @@ export default {
     const url = new URL(request.url), origin = request.headers.get('Origin') || '';
     if (origin && origin !== ORIGIN) return json({ok:false,error:'ORIGEN_NO_PERMITIDO'},403);
     if (request.method === 'OPTIONS') {
-      if (origin !== ORIGIN || !['/auth/check','/health'].includes(url.pathname)) return json({ok:false,error:'ACCESO_NO_HABILITADO'},403,origin);
+      if (origin !== ORIGIN || (!['/auth/check','/health'].includes(url.pathname) && !(url.pathname==='/qa/membership/status' && env?.UUC_QA_MEMBERSHIP_ENABLED==='true'))) return json({ok:false,error:'ACCESO_NO_HABILITADO'},403,origin);
       return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
         'Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Max-Age':'600','Vary':'Origin','Cache-Control':'no-store'}});
     }
     if (request.method === 'GET' && url.pathname === '/integracion/diagnostico') return json({ok:false,error:'INTEGRACION_NO_HABILITADA',componente:'Diagnostico de integracion',datos:'ficticios',integracionHabilitada:false,membresias:'bloqueadas',version:'1.0.0'},403,origin);
     if (request.method === 'GET' && url.pathname === '/health') return json({ok:true,servicio:'Universo de Unos y Ceros',componente:'Puente HTTPS',estado:'operativo',autenticacion:'verificacion_preparada',datosPrivados:'bloqueados',version:'1.1.0'},200,origin);
+    if (request.method === 'POST' && url.pathname === '/qa/membership/status' && env?.UUC_QA_MEMBERSHIP_ENABLED === 'true') {
+      const match = /^Bearer ([A-Za-z0-9._-]+)$/.exec(request.headers.get('Authorization') || '');
+      if (!match) return json({ok:false,error:'TOKEN_REQUERIDO',accesoPrivado:false},401,origin);
+      let identity;
+      try {identity=await verifyFirebaseIdToken(match[1]);await checkAccount(identity,env);}
+      catch(e){const transient=e?.message==='VERIFICACION_NO_DISPONIBLE';return json({ok:false,error:transient?'VERIFICACION_NO_DISPONIBLE':'TOKEN_INVALIDO',accesoPrivado:false},transient?503:401,origin);}
+      try {
+        const result=await queryQaMembership(identity,env);
+        return json({ok:true,modo:'QA_FICTICIO',...result,accesoPrivado:false},result.permisoQA?200:403,origin);
+      } catch {return json({ok:false,error:'QA_NO_DISPONIBLE',accesoPrivado:false},503,origin);}
+    }
     if (request.method === 'POST' && url.pathname === '/auth/check') {
       const match = /^Bearer ([A-Za-z0-9._-]+)$/.exec(request.headers.get('Authorization') || '');
       if (!match) return json({ok:false,error:'TOKEN_REQUERIDO'},401,origin);
