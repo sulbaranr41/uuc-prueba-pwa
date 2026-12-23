@@ -367,3 +367,6 @@ Captura del titular muestra actualización exitosa de política IAM en UUC Regis
 
 ### Paso 3.1 — Worker Cloudflare QA independiente creado, 23-12-2026
 Capturas del titular confirman creación mediante plantilla Hello World y panel activo de `uuc-puente-qa` con dominio `https://uuc-puente-qa.sulbaranr41.workers.dev`, sin vinculaciones de servicios visibles, 0 invocaciones en la captura. No se modificó `uuc-puente-seguro`. El Worker QA aún no contiene integración privada ni credenciales; verificar respuesta pública inicial antes de adaptar el candidato de Chat 2. Seguimiento en plan gratuito sin activar facturación.
+
+### Paso 3.2 — Respuesta inicial Worker QA, 23-12-2026
+Titular aportó captura del texto `Hello World!` tras abrir la URL HTTPS indicada del nuevo Worker QA. Evidencia de acceso inicial reportado, no de autenticación, integración o latencia. Sin modificaciones de producción. Siguiente: inspeccionar el código existente de Chat 2, adaptar proyecto/origen y configuración QA, mantener rechazo por defecto y realizar regresión de componentes modificados antes de habilitar acceso privado. No compartir claves ni activar facturación.
