@@ -257,3 +257,6 @@ Preferencia opt-in en Inicio, no oculta estado de conexión; sin suscripción pu
 
 ### D09 — PARCIAL — shell público offline
 Versión caché chat4-qa-v1 para invalidar shell anterior, misma allowlist; sin query, Authorization, POST, origen externo o rutas ajenas. Pruebas VM y estáticas dirigidas a caché pública. Chromium wrapper sin binario, no prueba offline físico; sin datos privados, cola de operaciones ni permisos offline.
+
+### D10 — IMPLEMENTADO LOCALMENTE — compartir público y recomendación contextual
+Web Share si disponible, portapapeles alternativo, texto URL si falla; URL fija pública sin atributos de sesión/hash/query. Recomendaciones por sección (Inicio→Cursos, Cursos→Biblioteca, Comunidad→Ayuda), no por identidad. DOM adaptado con share/clipboard ficticios; prueba en teléfono pendiente. Recomendaciones personales bloqueadas.
