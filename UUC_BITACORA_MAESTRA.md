@@ -311,3 +311,8 @@ Informe actualizado en commit 37e9108cc76c82aa32b145bb82fe7dda9f343228, preserva
 
 ### E12 — NO APTO / CIERRE LOCAL Y DOCUMENTAL
 No fusionar ni desplegar; no publicar APK ni activar pagos. Informe vigente y bitácora conservan historial. Lanzamiento condicionado a QA real aprobado, catálogo/comunidad sincronizados, Android/PWA instalados, seguridad, firma y autorización formal. US$0: no se contrató ni compró en este chat; cuotas/facturación de QA futuras requieren verificar. No declarar implementación finalizada.
+
+
+---
+## Integración real — paso 1.1 — 23-12-2026
+El titular confirma acceso a Cloudflare y aporta captura del panel del Worker `uuc-puente-seguro`, entorno Producción, dominio workers.dev esperado. Panel muestra 0 enlaces de servicio, registros habilitados, trazas deshabilitadas; implementación más reciente visible `10ae0695`, manual, lista. Métricas visibles últimas 24 h: 4 invocaciones, 0 errores; no prueban autenticación ni membresía. Acceso a consola recuperado por el titular; versión de código activa y variables/bindings aún pendientes de contrastar. Solo inspección, sin cambios ni despliegues. Próximo paso: revisar Configuración y Variables y secretos sin revelar valores.
