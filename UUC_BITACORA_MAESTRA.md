@@ -334,3 +334,6 @@ Captura de consola del titular muestra dos proyectos separados: Club de los Mil 
 
 ### Paso 2.2 — Plan Firebase QA verificado, 23-12-2026
 Captura de resumen del proyecto `uuc-registro-pruebas` muestra plan Spark sin costo y 1 aplicación registrada. El ID difiere del proyecto productivo. No se presume que la app o sus usuarios sean exclusivamente ficticios; verificar finalidad y estado de Authentication antes de reutilizar. Sin cambios de configuración. Próximo: comprobar si existen usuarios y si son ficticios sin divulgar identificadores/correos, luego revisar proveedor de acceso.
+
+### Paso 2.3 — Usuarios Firebase QA, 23-12-2026
+Titular reporta un único correo (Administrador) en Authentication de `uuc-registro-pruebas`. No se obtuvo ni registró correo, UID ni credenciales. Falta confirmar que proyecto se usa exclusivamente para pruebas y que esa cuenta no pertenece a un flujo productivo; preservar usuario existente, no usarlo en fixtures y crear únicamente identidades QA cuando se autorice. Sin modificaciones.
