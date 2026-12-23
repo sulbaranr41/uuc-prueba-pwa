@@ -1,3 +1,9 @@
+# Actualización CHAT 6 — 23-12-2026
+
+**Lanzamiento sigue NO AUTORIZADO.** Paso 3.28 completado en alcance de limpieza: OAuth temporal retirado del Worker QA, binding condicional directo eliminado, archivo no presente en ubicación original y prueba negativa real HTTP 503 OAUTH_CONFIG con acceso privado bloqueado. Paso 3.29: variante autoconsulta Firebase con ID token del usuario y clave web fija QA, sin OAuth administrativo, preparada en rama técnica (25/25 pruebas locales; criptografía real y red simulada). No desplegada. Debe comprobarse estado de cuenta y revocación reales antes de integración de membresías; Apps Script, autorización, sincronización, Android y lanzamiento pendientes. No se modificó producción ni se generaron cargos reportados. Consultar bitácora para evidencia y siguiente paso.
+
+---
+
 # Actualización CHAT 7 — dictamen QA — 23-12-2026
 
 
