@@ -233,3 +233,6 @@ Se leyeron bitácora y traspaso CHAT 3 en la rama chat3-academia-aislada-2026122
 
 ### D01 — PARCIAL — interfaz pública del muro
 Muro navegable con estado de conexión pendiente, sin consultas ni registros; comparte shell C. Requiere contrato real del Club y autorización B. DOM: muro sin registros.
+
+### D02 — PARCIAL — permisos visibles, acciones bloqueadas
+Publicar, comentar y Me gusta deshabilitados. Reglas informativas confirmadas: publicar desde nivel 5, comentarios/likes desde 0 y secciones Recursos y herramientas/Actualidad exclusivas admin. No conceden permisos; validar reglas y excepciones en servidor y secciones reales. DOM: botones deshabilitados antes/después de offline.
