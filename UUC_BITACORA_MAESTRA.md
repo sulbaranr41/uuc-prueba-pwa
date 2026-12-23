@@ -482,3 +482,6 @@ Captura aportada muestra en Variables y secretos de runtime únicamente UUC_QA_A
 
 ### CHAT 6 — Paso 3.28.3 — Consulta IAM no superada (23-12-2026)
 Cloud Shell en proyecto QA: consulta de solo lectura get-iam-policy de la cuenta QA devolvió UNAUTHENTICATED, motivo ACCESS_TOKEN_TYPE_UNSUPPORTED. No se obtuvo política ni se modificó permiso. No inferir que el binding esté ausente. Priorizar consola gráfica IAM de la cuenta de servicio específica, sin emitir nuevos tokens ni cambiar otros permisos. Captura no reproducida en repositorio. Archivo temporal continúa pendiente de confirmación. Sin producción ni nuevos gastos reportados.
+
+### CHAT 6 — Paso 3.28.3 — Retirada del binding temporal verificada visualmente (23-12-2026)
+Secuencia de capturas de la cuenta de servicio uuc-puente-qa (proyecto QA) muestra binding directo Creador de tokens de cuenta de servicio con condición UUC_QA_TEMPORAL, edición de ese único rol y tabla posterior sin dicho binding. Se preservan los roles heredados preexistentes del operador y Firebase Admin SDK; no se deshabilitó cuenta de servicio ni API. La retirada de binding no revoca tokens ya emitidos. Sin credenciales ni PII reproducidas. Pendientes: confirmar eliminación de archivo temporal Cloud Shell y prueba negativa real de diagnóstico QA sin secreto OAuth. Sin producción ni gastos nuevos reportados.
