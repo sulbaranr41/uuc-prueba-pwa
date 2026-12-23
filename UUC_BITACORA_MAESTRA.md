@@ -385,3 +385,6 @@ Capturas del titular muestran código del candidato QA en editor de `uuc-puente-
 
 ### Paso 3.8 — Diagnóstico de tipado y corrección local, 23-12-2026
 Captura confirma TS2345 del editor: `TextDecoderConstructorOptions` exige `ignoreBOM`. Se conserva `fatal:true` y se explicita `ignoreBOM:false` (valor predeterminado), sin relajar rechazo UTF-8. Cambio guardado en rama de integración QA: 3bf541060ed92a9c7fdfb16e46c387a001ce482e y prueba nueva 712624f17e3f80bc168ea150f5f6e5b6623645e5. `node --check` correcto; 15/15 pruebas locales del componente modificado, incluida entrada UTF-8 malformada con rechazo 401 antes de red. Pendiente corroborar desaparición de diagnóstico en editor y despliegue QA; no se ha modificado producción ni probado autenticación real.
+
+### Paso 3.9 — Verificación posterior a intento de implementación QA, 23-12-2026
+Captura confirma corrección de `ignoreBOM:false` sin subrayado visible en esa línea. Posterior acceso externo HTTPS a `/health` devuelve `Hello World!`, no la respuesta de qa-identidad-1.0.0. Despliegue nuevo no confirmado; revisar Implementaciones/versiones y tráfico activo en `uuc-puente-qa`, sin agregar credenciales ni tocar producción. No confundir la vista previa anterior con versión publicada.
