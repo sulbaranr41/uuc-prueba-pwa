@@ -485,3 +485,6 @@ Cloud Shell en proyecto QA: consulta de solo lectura get-iam-policy de la cuenta
 
 ### CHAT 6 — Paso 3.28.3 — Retirada del binding temporal verificada visualmente (23-12-2026)
 Secuencia de capturas de la cuenta de servicio uuc-puente-qa (proyecto QA) muestra binding directo Creador de tokens de cuenta de servicio con condición UUC_QA_TEMPORAL, edición de ese único rol y tabla posterior sin dicho binding. Se preservan los roles heredados preexistentes del operador y Firebase Admin SDK; no se deshabilitó cuenta de servicio ni API. La retirada de binding no revoca tokens ya emitidos. Sin credenciales ni PII reproducidas. Pendientes: confirmar eliminación de archivo temporal Cloud Shell y prueba negativa real de diagnóstico QA sin secreto OAuth. Sin producción ni gastos nuevos reportados.
+
+### CHAT 6 — Paso 3.28.4 — Archivo temporal pendiente confirmado (23-12-2026)
+El titular confirma que la eliminación del archivo temporal del token OAuth se pospuso al abrir los chats 6, 7 y 8. No se conoce su ruta exacta en los documentos de continuidad. Antes de eliminar, localizar por nombre y propietario en Cloud Shell sin visualizar contenido; eliminar exclusivamente el archivo identificado y verificar ausencia. No emitir nuevo token. Pendiente prueba negativa QA. Sin producción ni gastos nuevos reportados.
