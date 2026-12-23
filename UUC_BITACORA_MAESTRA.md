@@ -488,3 +488,6 @@ Secuencia de capturas de la cuenta de servicio uuc-puente-qa (proyecto QA) muest
 
 ### CHAT 6 — Paso 3.28.4 — Archivo temporal pendiente confirmado (23-12-2026)
 El titular confirma que la eliminación del archivo temporal del token OAuth se pospuso al abrir los chats 6, 7 y 8. No se conoce su ruta exacta en los documentos de continuidad. Antes de eliminar, localizar por nombre y propietario en Cloud Shell sin visualizar contenido; eliminar exclusivamente el archivo identificado y verificar ausencia. No emitir nuevo token. Pendiente prueba negativa QA. Sin producción ni gastos nuevos reportados.
+
+### CHAT 6 — Paso 3.28.4 — Archivo temporal no localizado en ruta original (23-12-2026)
+Se recuperó instrucción original del CHAT 5: mktemp bajo HOME con patrón .uuc-qa-token.XXXXXX. Captura de búsqueda dirigida por nombre, propietario y ruta, con eliminación solo de coincidencias, no muestra archivos ni errores. Archivo ausente en ruta original en Cloud Shell actual; no se acredita retrospectivamente cuándo desapareció. No se tocaron bases o credenciales de otras aplicaciones halladas en búsqueda previa. No se emitieron tokens. Pendiente prueba negativa real de /qa/login con cuenta ficticia existente tras retirada del secreto. Sin producción ni gastos nuevos reportados.
