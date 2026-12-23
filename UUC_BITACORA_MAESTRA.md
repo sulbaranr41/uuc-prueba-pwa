@@ -248,3 +248,6 @@ No muestra nivel, puntos ni clasificación de nadie; fuente de verdad Club. Pend
 
 ### D06 — PARCIAL — perfil educativo
 Vista perfil con accesos a progreso/favoritos/acceso existentes; sin datos de usuario ni edición, conserva B/C. DOM: sin inputs de datos personales. Pendiente perfil autorizado.
+
+### D07 — PARCIAL — búsqueda pública, novedades y calendario
+Buscador por secciones reales de la interfaz (acentos, longitud limitada, sin persistencia), estado de novedades sin eventos ficticios, calendario local navegable por mes y día actual; sin eventos privados. Pruebas de búsqueda, bisiesto, límites, navegación y estado vacío. Pendiente índice de catálogo autorizado, novedades y agenda del Club.
