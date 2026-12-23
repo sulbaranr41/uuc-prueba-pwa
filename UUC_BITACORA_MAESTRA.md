@@ -239,3 +239,6 @@ Publicar, comentar y Me gusta deshabilitados. Reglas informativas confirmadas: p
 
 ### D03 — PARCIAL — navegación a foros
 Vista Foros por curso, sin IDs ni hilos inventados, escritura deshabilitada; enlace a ruta C. DOM: navegación y acciones bloqueadas. Pendiente catálogo y contrato de foro.
+
+### D04 — BLOQUEADO — sincronización real; regla informativa
+Regla existente mostrada: +1 por like válido al autor, un punto mensual por par emisor-receptor, comentar sin like no puntúa. Sin cálculo, cola offline ni mutaciones cliente. Pendientes atomicidad/idempotencia del ledger real, reversión y calendario del servidor, no inventar reglas adicionales. DOM: texto y bloqueo.
