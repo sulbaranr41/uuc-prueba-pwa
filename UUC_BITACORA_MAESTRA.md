@@ -192,3 +192,6 @@ Cambios mínimos index.html y styles.css: jerarquía, etiquetas, salto al conten
 
 ### C02 — PARCIAL — navegación pública implementada
 Inicio, enlaces internos, botones táctiles, rutas hash validadas, foco y retroceso mediante hashchange; pantallas acceso/progreso/favoritos/Premium. Acciones sesión y recuperación deshabilitadas, sin formulario ni SDK conectado. Código e3e6c93, a7493df; pruebas DOM 8, incluido foco/historial. Pendiente prueba de navegador y login autorizado.
+
+### C03 — BLOQUEADO — catálogo real
+No existe contrato académico público autorizado y verificado en CHAT 2. Vista estado vacío explícito; eliminada afirmación no verificada de 20 niveles. No se añadió curso alguno; no leer datos privados.
