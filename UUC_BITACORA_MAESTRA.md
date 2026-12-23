@@ -263,3 +263,6 @@ Web Share si disponible, portapapeles alternativo, texto URL si falla; URL fija 
 
 ### D11 — PARCIAL — ajustes y ayuda/privacidad
 Tema claro/oscuro/automático con preferencia local, texto ampliado, avisos opt-in, ayuda y privacidad navegables. Sugerencias y valoración explícitamente inhabilitadas sin canal autorizado; no se guardan mensajes. DOM: preferencias y privacidad. Pruebas visuales, lector de pantalla y dispositivos pendientes.
+
+### D12 — PARCIAL — auditoría local superada
+Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.test.mjs, 54/54, 18 nuevas + 36 regresiones justificadas por cambios en shell, módulo compartido y SW. Roles/puntos falsificados y hash alterado no confieren permisos, sin operaciones privadas. No repetir 88 pruebas CHAT 2: no se alteró su candidato. No se prueba sincronización real, concurrencia, revocación ni dispositivo. Se releen 6 archivos modificados y coinciden byte a byte.
