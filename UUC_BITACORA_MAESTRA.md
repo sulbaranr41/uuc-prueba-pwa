@@ -254,3 +254,6 @@ Buscador por secciones reales de la interfaz (acentos, longitud limitada, sin pe
 
 ### D08 — PARCIAL — avisos informativos locales
 Preferencia opt-in en Inicio, no oculta estado de conexión; sin suscripción push, servidor, temporizador de fondo ni permiso de notificaciones. DOM: activar/desactivar. Push/avisos reales requieren backend y evaluación de cuota/compatibilidad bajo US$0.
+
+### D09 — PARCIAL — shell público offline
+Versión caché chat4-qa-v1 para invalidar shell anterior, misma allowlist; sin query, Authorization, POST, origen externo o rutas ajenas. Pruebas VM y estáticas dirigidas a caché pública. Chromium wrapper sin binario, no prueba offline físico; sin datos privados, cola de operaciones ni permisos offline.
