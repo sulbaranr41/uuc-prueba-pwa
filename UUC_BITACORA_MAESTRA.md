@@ -207,3 +207,6 @@ academicStructure aplica nivel 0 examen final, 1–3 evaluaciones/examen, >=4 vi
 
 ### C07 — BLOQUEADO — progreso real
 Pantalla Mi progreso sin porcentajes, datos ni escritura; no hay progreso paralelo ni sincronización falsa. Requiere fuente académica y autorización por UID/recurso con revocación.
+
+### C08 — BLOQUEADO — evaluaciones reales
+Solo muestra tipo de actividad y botones deshabilitados. No envía intentos, ni contiene respuestas, cálculos, notas o resultados. Requiere evaluación/corrección en servidor y reglas verificadas.
