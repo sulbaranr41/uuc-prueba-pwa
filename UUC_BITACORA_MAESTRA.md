@@ -269,3 +269,11 @@ Node v24.24.0: node --test tests/academia*.test.mjs tests/aislamiento-publico.te
 
 ### Cierre CHAT 4 — 23-12-2026
 54/54 pruebas locales aprobadas. 18 nuevas y 36 regresión justificada; no repetidas 88 CHAT 2. Cierre por entrega local de UI y documentación de pendientes D01–D12. Se conserva estado histórico, sin producción ni merge. `UUC_TRASPASO_CHAT_4.md` actualizado en esta rama (commit b3e6a513c49ffec5f7f5ea649f9a2ea3136d3483). CHAT 5 puede continuar solo en alcance local/documental y sin lanzamiento hasta resolver B/C/D reales y pruebas físicas. **CHAT 4 CERRADO — CONTINUAR CON CHAT 5.** No iniciar CHAT 5 aquí.
+
+
+---
+## CHAT 5 — Reanudación 23-12-2026, validación final local/documental
+Se sustituye como estado vigente la evaluación histórica del 17-12; se preserva íntegra. No se fusionan ramas, no se despliega ni se repiten suites sin cambio. Presupuesto US$0.
+
+### E01 — REVISIÓN DOCUMENTAL COMPLETADA; aceptación funcional pendiente
+Leídos traspasos B/C/D y bitácora en chat3-academia-aislada-20261223. HEAD inicial 859b102b7122e21ba68e2e61d19b26a03584651a. Comparación desde ef776a3585060d540c311d74e782e105a4dc8279 solo cambia bitácora y traspaso D. Rama B independiente HEAD 211fc73146d172abb1347c1c67f6236d3c6a4278; desde commit Worker f54f82522a8fbe28810c123deb5e812552a7d419 solo README. Se aceptan evidencias locales 88/88, 36/36 y 54/54 (36 regresiones incluidos en 54; no sumar como casos distintos). Cierre documental/local, no integración real. Requisitos aprobados cotejados: navegación/estructura y preferencias locales implementadas; acceso, catálogo, biblioteca, progreso, evaluaciones, comunidad, puntos, perfil, favoritos y agenda reales pendientes; APK y pruebas físicas pendientes. Sin nueva suite.
