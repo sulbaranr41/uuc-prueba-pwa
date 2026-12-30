@@ -1,3 +1,9 @@
+# Actualización CHAT 6 — candidato de membresías QA — 30-12-2026
+
+**No autorizado lanzamiento.** Candidato aislado `qa-membresias-2.0.0` y matriz de permisos ficticios preparados en rama técnica, 55/55 pruebas locales con servicios simulados y auditoría independiente 97/100 local tras ciclo de corrección; sin críticos detectados en alcance local. Código, pruebas y dictamen en `chat2/qa-real/`, commits en bitácora. Sin despliegue; falta confirmación del paso 4.06 (clave común HMAC), ejecución real Apps Script, roles/membresías/denegaciones y sincronización app/web. No equiparar puntaje a aprobación de lanzamiento. No gastos nuevos reportados, sin cambios en producción.
+
+---
+
 # Actualización CHAT 6 — 30-12-2026
 
 **Lanzamiento NO AUTORIZADO.** Pasos 3.28 y 3.29 cerrados en alcance de identidad QA: retirada de OAuth temporal y permiso IAM directo, autoconsulta Firebase sin OAuth administrativo permanente, bloqueo de cuenta deshabilitada, rechazo real de token previo tras revocación administrativa explícita y aceptación de sesión nueva. Candidato estable qa-identidad-1.3.0-autoconsulta restaurado y salud comprobada. El cambio de contraseña autoservicio no se validó; el acceso privado sigue bloqueado. Pendientes: receptor QA Apps Script real con datos ficticios, membresías y roles, revocación de autorización, sincronización, aceptación CHAT 7, APK y lanzamiento. Sin producción ni gastos nuevos reportados. Evidencia detallada en bitácora, pasos 3.28–3.29.19.
