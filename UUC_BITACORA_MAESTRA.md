@@ -577,3 +577,7 @@ Titular confirma creación de proyecto nuevo UUC_QA_INTEGRACION_MEMBRESIAS, por 
 
 ### CHAT 6 — Paso 4.04 — Receptor de membresía QA instalado en editor (30-12-2026)
 Titular confirma copia y guardado de chat2/qa/membership.gs en proyecto nuevo QA UUC_QA_INTEGRACION_MEMBRESIAS, sin ejecución ni implementación reportadas. No se inspecciona editor directamente y no se considera validación de ejecución. Próximo 4.05 configurar propiedades UUC_QA_SPREADSHEET_ID (ID del libro ficticio, no registrar en repositorio), UUC_QA_ENABLED=false y UUC_QA_S2S_KID=qa-chat6-v1. Secreto HMAC se aprovisionará por separado, sin exponerlo. Mantener receptor deshabilitado. Sin producción ni gastos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.05 — Propiedades iniciales de receptor QA (30-12-2026)
+Titular confirma guardado de UUC_QA_ENABLED=false, UUC_QA_S2S_KID=qa-chat6-v1 y UUC_QA_SPREADSHEET_ID del libro ficticio. Confirmación por mensaje, no inspección directa de valores. Próximo 4.06: aprovisionar misma clave HMAC aleatoria de 32 bytes codificada base64url sin padding (43 caracteres) en propiedades del Apps Script QA y secreto runtime Worker QA; generar localmente sin imprimir, no enviar valor al chat ni GitHub, limpiar portapapeles. Mantener receptor apagado y sin implementación Apps Script; sólo Worker QA puede guardar cambio de configuración. Sin producción ni cargos.
