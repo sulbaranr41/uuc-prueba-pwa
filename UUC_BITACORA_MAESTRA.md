@@ -548,3 +548,6 @@ Captura de arnés QA muestra Firebase no confirmó el cambio (HTTP 400), acceso 
 
 ### CHAT 6 — Paso 3.29.15 — Token previo aún válido tras intento fallido (30-12-2026)
 Captura de revalidación muestra identidad QA nuevamente verificada, sección de cambio habilitada, sin nuevo login reportado. No se acredita revocación por cambio fallido. Se utilizará mecanismo administrativo documentado projects.accounts.update de validSince (timestamp actual UTC) para revocación explícita de la única cuenta ficticia, sin contraseña ni modificaciones IAM. Verificar lectura posterior validSince y luego revalidar mismo token, seguido de login nuevo con contraseña vigente. No tocar otras cuentas. Sin producción ni cargos.
+
+### CHAT 6 — Paso 3.29.16 — Revocación administrativa QA confirmada (30-12-2026)
+Captura de Cloud Shell muestra REVOCACION QA CONFIRMADA tras lookup por correo exacto en QA, update de validSince en UID obtenido y consulta posterior que confirma timestamp igual o posterior al corte. No se cambió contraseña ni se otorgaron permisos. Prueba de invalidación en puente aún pendiente: en pestaña existente sin recargar ni reautenticar, pulsar Revalidar identidad anterior, verificar rechazo; después comprobar nueva sesión. No se muestran tokens, UID ni PII. Sin producción ni gastos nuevos reportados.
