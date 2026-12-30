@@ -605,3 +605,7 @@ Titular confirma ejecución de instrucción PowerShell de generación criptográ
 
 ### CHAT 6 — Pasos 4.06.2–4.06.3 — Clave HMAC aprovisionada según titular (30-12-2026)
 Titular confirma guardado de la misma clave generada localmente en secreto runtime UUC_QA_S2S_KEY del Worker uuc-puente-qa y propiedad homónima de Apps Script UUC_QA_INTEGRACION_MEMBRESIAS. No se reciben valores ni capturas sensibles; confirmación operativa de igualdad pendiente por intercambio HMAC. Instruir limpieza inmediata de portapapeles y configuración no secreta Worker QA: UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_S2S_KID=qa-chat6-v1, conservar bindings existentes. No habilitar ni desplegar receptor aún. Sin producción ni cargos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.07 — Variables de control QA verificadas (30-12-2026)
+Captura del titular en Worker uuc-puente-qa confirma cinco bindings: UID y API key QA cifrados, UUC_QA_S2S_KEY cifrado, UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_S2S_KID=qa-chat6-v1; variables no confidenciales exactas visibles en bloque Wrangler. No se muestra secreto ni se modifica producción real. Próximo 4.08 desplegar candidato auditado qa-membresias-2.0.0 en Worker QA exclusivamente con flag false, confirmar /health y que datos privados y membresías permanecen bloqueados. Receptor Apps Script no implementado aún; URL no configurada. Sin gastos nuevos reportados.
