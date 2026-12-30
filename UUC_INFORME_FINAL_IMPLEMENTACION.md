@@ -1,3 +1,22 @@
+# CHAT 6 · Evidencia remota de permisos Estándar · 30 de diciembre de 2026
+
+**Estándar aprobado en QA. Lanzamiento bloqueado.** En la versión `qa-membresias-2.0.4-matriz` del Worker de pruebas, la cuenta ficticia completó estas cuatro consultas independientes con una sola autenticación.
+
+| Comprobación | Resultado observado | Evaluación |
+| --- | --- | --- |
+| Membresía | APROBADO, ESTANDAR, permiso QA válido | Cumple |
+| Recurso común | Permitido | Cumple |
+| Recurso Premium | Denegado | Cumple |
+| Recurso de administrador | Denegado | Cumple |
+
+El formulario confirmó el bloqueo de datos privados en las cuatro respuestas. La prueba ejercitó Firebase, Cloudflare, Apps Script y la hoja ficticia. La consulta anterior con HTTP 503 no volvió a fallar en esta ejecución. La causa inicial sigue abierta. Esta evidencia cubre únicamente al perfil Estándar y los recursos ficticios indicados.
+
+El diagnóstico 2.0.4 obtuvo 109/109 pruebas locales y 98/100 en la revisión independiente. Esa puntuación mide el candidato local. Quedan pendientes las matrices remotas con perfiles Premium y Administrador, la denegación a cuentas sin autorización, la revocación de membresía y la sincronización entre aplicación y web. Seguimos sin autorizar producción, pagos o empaquetado estable.
+
+Consúltese el [registro de la prueba 4.17.10](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/5c1b88e82a4f00dd78fd53158be97bff80d8c3d6), el [Worker auditado](https://github.com/sulbaranr41/uuc-prueba-pwa/blob/c2b75f0f944c9196414019c41c5a75cebed06dba/chat2/qa-real/worker-membership-matrix-v204.mjs) y sus [pruebas](https://github.com/sulbaranr41/uuc-prueba-pwa/blob/d1974fc00d8aa57b573322722e49dc8e5f496f2a/chat2/qa-real/worker-membership-matrix-v204.test.mjs).
+
+---
+
 # Actualización CHAT 6 — primera integración real de membresías QA — 30-12-2026
 
 **Lanzamiento NO AUTORIZADO.** Worker qa-membresias-2.0.1 activo, auditoría adversarial 97/100 y 60/60 pruebas locales. Se valida primera consulta autorizada real Firebase–Cloudflare–Apps Script–Google Sheets QA: identidad verificada, SIN_VINCULO, rol NINGUNO, permiso ficticio NO, acceso privado bloqueado. POST anónimo sin firma rechazado; la respuesta HMAC positiva del caso sin vínculo acredita aprovisionamiento y conectividad. Aún sin prueba de membresía activa, roles y revocación de autorización ni sincronización app/web. No producción ni nuevos gastos reportados. Evidencia en bitácora, paso 4.14.2.
