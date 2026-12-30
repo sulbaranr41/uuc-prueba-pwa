@@ -649,3 +649,7 @@ Titular confirma cambio de clave HMAC en ambos destinos QA y limpieza solicitada
 
 ### CHAT 6 — Paso 4.12 — Receptor habilitado según titular (30-12-2026)
 Titular confirma UUC_QA_ENABLED=true en proyecto QA. Worker debe permanecer UUC_QA_MEMBERSHIP_ENABLED=false. Próximo 4.13 comprobar POST directo anónimo sin firma con cuerpo vacío JSON {} desde PowerShell/curl, sin credenciales ni cookies; esperar QA_DENEGADO y accesoPrivado:false. No se acredita todavía conexión HMAC legítima. Sin producción.
+
+
+### CHAT 6 — Paso 4.13 — POST anónimo sin firma denegado (30-12-2026)
+Titular reporta respuesta exacta {ok:false,error:QA_DENEGADO,accesoPrivado:false} al ejecutar curl directo POST JSON {} a /exec de Apps Script QA, sin OAuth/credenciales. Evidencia real de denegación de solicitud no autenticada; no prueba por sí sola habilitación correcta, firma válida, igualdad HMAC ni acceso Sheet. Próximo 4.14 habilitar UUC_QA_MEMBERSHIP_ENABLED=true en Worker QA, utilizar UI /qa/membership con la cuenta ficticia existente y clave web QA; esperar SIN_VINCULO (tablas vacías) y acceso privado bloqueado, primera consulta positiva firmada. Si falla, no exponer datos ni probar producción. Sin cargos nuevos reportados.
