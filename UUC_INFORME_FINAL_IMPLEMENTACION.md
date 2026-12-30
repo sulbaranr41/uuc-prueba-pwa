@@ -1,3 +1,9 @@
+# Actualización CHAT 6 — primera integración real de membresías QA — 30-12-2026
+
+**Lanzamiento NO AUTORIZADO.** Worker qa-membresias-2.0.1 activo, auditoría adversarial 97/100 y 60/60 pruebas locales. Se valida primera consulta autorizada real Firebase–Cloudflare–Apps Script–Google Sheets QA: identidad verificada, SIN_VINCULO, rol NINGUNO, permiso ficticio NO, acceso privado bloqueado. POST anónimo sin firma rechazado; la respuesta HMAC positiva del caso sin vínculo acredita aprovisionamiento y conectividad. Aún sin prueba de membresía activa, roles y revocación de autorización ni sincronización app/web. No producción ni nuevos gastos reportados. Evidencia en bitácora, paso 4.14.2.
+
+---
+
 # Actualización CHAT 6 — candidato de membresías QA — 30-12-2026
 
 **No autorizado lanzamiento.** Candidato aislado `qa-membresias-2.0.0` y matriz de permisos ficticios preparados en rama técnica, 55/55 pruebas locales con servicios simulados y auditoría independiente 97/100 local tras ciclo de corrección; sin críticos detectados en alcance local. Código, pruebas y dictamen en `chat2/qa-real/`, commits en bitácora. Sin despliegue; falta confirmación del paso 4.06 (clave común HMAC), ejecución real Apps Script, roles/membresías/denegaciones y sincronización app/web. No equiparar puntaje a aprobación de lanzamiento. No gastos nuevos reportados, sin cambios en producción.
