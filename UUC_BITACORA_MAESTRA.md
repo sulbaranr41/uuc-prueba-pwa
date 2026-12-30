@@ -621,3 +621,7 @@ Captura titular de URL /health con query única confirma ok=true, estado operati
 
 ### CHAT 6 — Paso 4.09 — Pausa de autorización y rotación preventiva HMAC (30-12-2026)
 Captura del titular muestra solicitud de autorización de la aplicación web UUC_QA_INTEGRACION_MEMBRESIAS; en el fondo aparece visible información del valor de la clave HMAC. No reproducir ni almacenar ningún valor. Tratar secreto como expuesto, cancelar autorización pendiente, mantener ambos flags false y rotar con una nueva generación local en Apps Script y Cloudflare QA antes de proseguir. No se acredita implementación del receptor ni consentimiento. La siguiente captura de consentimiento debe tomarse desde editor sin propiedades visibles o recortarse exclusivamente a diálogo. No producción.
+
+
+### CHAT 6 — Paso 4.09.1 — Rotación preventiva de clave confirmada por titular (30-12-2026)
+Titular confirma sustitución de UUC_QA_S2S_KEY en Apps Script QA y Cloudflare QA con nueva clave local. Igualdad y anulación efectiva de la anterior se comprobarán por comunicación posterior, no se inspeccionan valores. Se solicitó limpiar portapapeles. Reanudar autorización desde editor de Apps Script (no propiedades) y revisar pantalla de permisos antes de conceder. Mantener flags false y no tocar otros proyectos. Sin producción ni cargos nuevos reportados.
