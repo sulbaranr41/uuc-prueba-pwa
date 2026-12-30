@@ -597,3 +597,7 @@ Captura recortada del titular muestra nombres UUC_QA_ENABLED, UUC_QA_S2S_KID y U
 
 ### CHAT 6 — Paso 4.06 — Confirmación visual de ausencia de secreto HMAC (30-12-2026)
 Captura de nombres runtime del Worker QA muestra UUC_QA_ALLOWED_UID y UUC_QA_FIREBASE_API_KEY; UUC_QA_S2S_KEY no aparece. Junto a captura Apps Script anterior confirma ausencia visible en ambas configuraciones. Proceder generación única local y aprovisionamiento en los dos destinos, sin mostrar valor ni eliminar secretos existentes. Conexión sigue deshabilitada; igualdad se comprobará por HMAC real. No producción.
+
+
+### CHAT 6 — Paso 4.06.1 — Generación local de clave (30-12-2026)
+Titular confirma ejecución de instrucción PowerShell de generación criptográfica de 32 bytes y copia base64url al portapapeles sin impresión. No se conoce ni verifica el valor. Próximo guardar la misma clave en Cloudflare QA y Apps Script QA, sin copiar otros textos ni compartir capturas de valores, y limpiar portapapeles al finalizar. Aún sin prueba HMAC.
