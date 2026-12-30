@@ -645,3 +645,7 @@ Titular confirma registro de UUC_QA_APPS_SCRIPT_URL en Worker QA (URL original /
 
 ### CHAT 6 — Paso 4.11 — Rotación definitiva reportada (30-12-2026)
 Titular confirma cambio de clave HMAC en ambos destinos QA y limpieza solicitada de portapapeles, sin nueva exposición visual. No se recibieron valores, cumplimiento reportado no verificado criptográficamente. Próximo habilitar únicamente el receptor Apps Script QA primero (UUC_QA_ENABLED=true), dejando Worker con UUC_QA_MEMBERSHIP_ENABLED=false, comprobar POST anónimo sin firma denegado, antes de habilitar Worker y consultar por identidad válida. No autorizar datos reales ni cambiar producción. Sin gastos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.12 — Receptor habilitado según titular (30-12-2026)
+Titular confirma UUC_QA_ENABLED=true en proyecto QA. Worker debe permanecer UUC_QA_MEMBERSHIP_ENABLED=false. Próximo 4.13 comprobar POST directo anónimo sin firma con cuerpo vacío JSON {} desde PowerShell/curl, sin credenciales ni cookies; esperar QA_DENEGADO y accesoPrivado:false. No se acredita todavía conexión HMAC legítima. Sin producción.
