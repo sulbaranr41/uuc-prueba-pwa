@@ -709,3 +709,6 @@ Worker uuc-puente-qa: código activo 2.0.2 cotejado SHA-256 c8765d0f5c15be1a4586
 
 ### CHAT 6 — Paso 4.17.5 — Reanudación y evidencia pendiente (30-12-2026)
 Al retomar, la página 2.0.3 se abrió sin mensaje de resultado y con selector inicial; no se puede determinar si la prueba anterior se ejecutó o se perdió por reinicio del navegador. Se seleccionó nuevamente Matriz completa para qa-estandar@example.com. Se intentó consultar metadatos de la hoja QA mediante conector de Drive para adelantar verificación de casos; respondió 403 PERMISSION_DENIED. No se alteraron datos ni permisos, no se solicitó ampliar compartición. Requerida prueba autenticada del titular o reporte literal del resultado ya obtenido. No repetir pruebas locales ni declarar aprobación operativa sin evidencia.
+
+### CHAT 6 — Paso 4.17.6 — Incidencia en consulta de membresía (30-12-2026)
+El titular reporta HTTP 503 con MEMBRESIA_QA_NO_DISPONIBLE y acceso privado bloqueado. En 2.0.3 este código aparece después de verificar la identidad, la lista autorizada y el estado de la cuenta. El texto corresponde a una consulta individual en esa interfaz. No acredita los cuatro resultados de la matriz. La etapa exacta de la consulta firmada todavía es desconocida. No cambiar credenciales, permisos o datos a partir de este síntoma.
