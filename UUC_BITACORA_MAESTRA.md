@@ -637,3 +637,7 @@ No se documentó detalle de ámbitos OAuth ni confirmación inequívoca de URL /
 
 ### CHAT 6 — Paso 4.09.2 — Receptor Apps Script QA implementado, GET denegado (30-12-2026)
 Titular reporta respuesta exacta {ok:false,error:QA_SOLO_POST,accesoPrivado:false} al abrir URL /exec del receptor aislado. Se acredita ejecución GET y bloqueo según código; no se acredita POST, autenticación HMAC, acceso anónimo desde Cloudflare ni permisos OAuth revisados. Próximo 4.10 registrar URL /exec de receptor QA en Worker como binding secreto UUC_QA_APPS_SCRIPT_URL (URL no es credencial, ocultarla por prudencia), conservar UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_ENABLED=false. Rotación final de HMAC pendiente obligatoria antes de activar. Sin producción ni gastos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.10 — URL del receptor configurada según titular (30-12-2026)
+Titular confirma registro de UUC_QA_APPS_SCRIPT_URL en Worker QA (URL original /exec de proyecto ficticio). No se recibió ni verificó valor. Flags se mantienen false según instrucciones; no declarar conexión remota validada. Próximo 4.11 rotación definitiva HMAC debido a segunda exposición visual, nueva clave en ambos destinos, limpieza portapapeles; ninguna captura de propiedades ni valores. Solo después habilitar y verificar intercambio con cuenta ficticia. Sin producción ni gastos nuevos reportados.
