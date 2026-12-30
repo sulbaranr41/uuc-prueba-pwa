@@ -593,3 +593,7 @@ Titular autoriza ciclo autónomo con árbitro y mínimo 90/100. Se implementa ca
 
 ### CHAT 6 — Paso 4.06 — Inspección parcial de aprovisionamiento HMAC (30-12-2026)
 Captura recortada del titular muestra nombres UUC_QA_ENABLED, UUC_QA_S2S_KID y UUC_QA_SPREADSHEET_ID en Apps Script QA; UUC_QA_S2S_KEY no aparece. No se muestran valores. Confirmar existencia del secreto en Worker QA antes de aprovisionar ambos con la misma clave. No se afirma igualdad de claves ni cierre del paso. Mantener todo deshabilitado.
+
+
+### CHAT 6 — Paso 4.06 — Confirmación visual de ausencia de secreto HMAC (30-12-2026)
+Captura de nombres runtime del Worker QA muestra UUC_QA_ALLOWED_UID y UUC_QA_FIREBASE_API_KEY; UUC_QA_S2S_KEY no aparece. Junto a captura Apps Script anterior confirma ausencia visible en ambas configuraciones. Proceder generación única local y aprovisionamiento en los dos destinos, sin mostrar valor ni eliminar secretos existentes. Conexión sigue deshabilitada; igualdad se comprobará por HMAC real. No producción.
