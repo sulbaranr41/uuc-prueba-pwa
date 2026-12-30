@@ -176,12 +176,41 @@ function permittedQA(result,resource){
   const roles={COMUN:['ESTANDAR','PREMIUM','ADMINISTRADOR'],PREMIUM:['PREMIUM','ADMINISTRADOR'],ADMINISTRADOR:['ADMINISTRADOR']};
   return result.estado==='APROBADO'&&result.permisoQA===true&&roles[resource]?.includes(result.rol)===true;
 }
+// A bodyless POST may be represented as null or a zero-byte stream by the runtime.
+ // Reject all actual payload bytes, malformed/nonzero Content-Length and stalled input.
+async function emptyMembershipBody(request) {
+  const length=request.headers.get('Content-Length');
+  if(length!==null && length!=='0') return false;
+  if(request.body===null) return true;
+  let reader,timer;
+  try{
+    reader=request.body.getReader();
+    const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
+    const inspect=(async()=>{
+      for(let i=0;i<8;i++){
+        const {done,value}=await reader.read();
+        if(done)return true;
+        if(!(value instanceof Uint8Array)||value.byteLength!==0)return false;
+      }
+      return false;
+    })();
+    return await Promise.race([inspect,timeout]);
+  }catch{return false;}
+  finally{
+    clearTimeout(timer);
+    if(reader){
+      // Cancel without waiting on a peer that may be stalling the body.
+      try{reader.cancel().catch(()=>{});}catch{}
+      try{reader.releaseLock();}catch{}
+    }
+  }
+}
 async function membershipStatus(request,env,origin,resource=null) {
   if(env?.UUC_QA_MEMBERSHIP_ENABLED!=='true') return json({ok:false,error:'MEMBRESIA_QA_DESHABILITADA',accesoPrivado:false},403,origin);
   const match=/^Bearer ([A-Za-z0-9._-]+)$/.exec(request.headers.get('Authorization')||'');
   if(!match) return json({ok:false,error:'TOKEN_REQUERIDO',accesoPrivado:false},401,origin);
   // The route has no input parameters. In particular, client-provided roles/UIDs are not accepted.
-  if(new URL(request.url).search||request.body!==null) return json({ok:false,error:'SOLICITUD_NO_VALIDA',accesoPrivado:false},400,origin);
+  if(new URL(request.url).search||!await emptyMembershipBody(request)) return json({ok:false,error:'SOLICITUD_NO_VALIDA',accesoPrivado:false},400,origin);
   let identity;
   try{
     identity=await verifyFirebaseIdToken(match[1]);
@@ -219,7 +248,7 @@ export default {
         'Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Max-Age':'600','Vary':'Origin','Cache-Control':'no-store'}});
     }
     if (request.method === 'GET' && url.pathname === '/integracion/diagnostico') return json({ok:false,error:'INTEGRACION_NO_HABILITADA',componente:'Diagnostico de integracion',datos:'ficticios',integracionHabilitada:false,membresias:'bloqueadas',version:'1.0.0'},403,origin);
-    if (request.method === 'GET' && url.pathname === '/health') return json({ok:true,servicio:'Universo de Unos y Ceros',componente:'Puente HTTPS',estado:'operativo',autenticacion:'verificacion_preparada',datosPrivados:'bloqueados',version:'qa-membresias-2.0.0',membresiasQA:env?.UUC_QA_MEMBERSHIP_ENABLED==='true'?'configurada':'deshabilitada'},200,origin);
+    if (request.method === 'GET' && url.pathname === '/health') return json({ok:true,servicio:'Universo de Unos y Ceros',componente:'Puente HTTPS',estado:'operativo',autenticacion:'verificacion_preparada',datosPrivados:'bloqueados',version:'qa-membresias-2.0.1',membresiasQA:env?.UUC_QA_MEMBERSHIP_ENABLED==='true'?'configurada':'deshabilitada'},200,origin);
     if (request.method === 'POST' && url.pathname === '/auth/check') {
       const match = /^Bearer ([A-Za-z0-9._-]+)$/.exec(request.headers.get('Authorization') || '');
       if (!match) return json({ok:false,error:'TOKEN_REQUERIDO'},401,origin);
@@ -306,7 +335,7 @@ form.addEventListener('submit',async event=>{
       status.textContent='Recurso ficticio: '+data.recursoQA+'. Permiso QA: '+(data.permitidoQA?'SÍ':'NO')+'. Acceso privado bloqueado.';
     }else if(check.ok&&data.ok===true&&data.entorno==='QA_FICTICIO'&&data.accesoPrivado===false&&m){
       status.textContent='Identidad QA verificada. Membresía: '+m.estado+'. Rol: '+(m.rol||'NINGUNO')+'. Permiso ficticio: '+(m.permisoQA?'SÍ':'NO')+'. Acceso privado bloqueado.';
-    }else{status.textContent='Consulta QA no autorizada o no disponible (HTTP '+check.status+'). Acceso privado bloqueado.';}
+    }else{const errors=['MEMBRESIA_QA_DESHABILITADA','TOKEN_REQUERIDO','SOLICITUD_NO_VALIDA','TOKEN_INVALIDO','VERIFICACION_NO_DISPONIBLE','MEMBRESIA_QA_NO_DISPONIBLE','ORIGEN_NO_PERMITIDO'];status.textContent='Consulta QA no autorizada o no disponible (HTTP '+check.status+'). Código: '+(errors.includes(data.error)?data.error:'NO_DISPONIBLE')+'. Acceso privado bloqueado.';}
   }catch{status.textContent='No se pudo completar la consulta QA. Acceso privado bloqueado.';}
   finally{password='';token=undefined;for(const control of controls)control.disabled=false;button.disabled=false;}
 });
