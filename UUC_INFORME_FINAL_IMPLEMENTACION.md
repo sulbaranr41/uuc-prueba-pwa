@@ -1,3 +1,9 @@
+# Actualización CHAT 6 — 30-12-2026
+
+**Lanzamiento NO AUTORIZADO.** Pasos 3.28 y 3.29 cerrados en alcance de identidad QA: retirada de OAuth temporal y permiso IAM directo, autoconsulta Firebase sin OAuth administrativo permanente, bloqueo de cuenta deshabilitada, rechazo real de token previo tras revocación administrativa explícita y aceptación de sesión nueva. Candidato estable qa-identidad-1.3.0-autoconsulta restaurado y salud comprobada. El cambio de contraseña autoservicio no se validó; el acceso privado sigue bloqueado. Pendientes: receptor QA Apps Script real con datos ficticios, membresías y roles, revocación de autorización, sincronización, aceptación CHAT 7, APK y lanzamiento. Sin producción ni gastos nuevos reportados. Evidencia detallada en bitácora, pasos 3.28–3.29.19.
+
+---
+
 # Actualización CHAT 6 — 23-12-2026
 
 **Lanzamiento sigue NO AUTORIZADO.** Paso 3.28 completado en alcance de limpieza: OAuth temporal retirado del Worker QA, binding condicional directo eliminado, archivo no presente en ubicación original y prueba negativa real HTTP 503 OAUTH_CONFIG con acceso privado bloqueado. Paso 3.29: variante autoconsulta Firebase con ID token del usuario y clave web fija QA, sin OAuth administrativo, preparada en rama técnica (25/25 pruebas locales; criptografía real y red simulada). No desplegada. Debe comprobarse estado de cuenta y revocación reales antes de integración de membresías; Apps Script, autorización, sincronización, Android y lanzamiento pendientes. No se modificó producción ni se generaron cargos reportados. Consultar bitácora para evidencia y siguiente paso.
