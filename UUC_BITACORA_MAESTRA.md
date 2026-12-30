@@ -625,3 +625,7 @@ Captura del titular muestra solicitud de autorización de la aplicación web UUC
 
 ### CHAT 6 — Paso 4.09.1 — Rotación preventiva de clave confirmada por titular (30-12-2026)
 Titular confirma sustitución de UUC_QA_S2S_KEY en Apps Script QA y Cloudflare QA con nueva clave local. Igualdad y anulación efectiva de la anterior se comprobarán por comunicación posterior, no se inspeccionan valores. Se solicitó limpiar portapapeles. Reanudar autorización desde editor de Apps Script (no propiedades) y revisar pantalla de permisos antes de conceder. Mantener flags false y no tocar otros proyectos. Sin producción ni cargos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.09 — Segunda exposición visual; cambio de protocolo de captura (30-12-2026)
+Titular vuelve a enviar captura de modal autorización desde página Configuración con valor HMAC visible detrás. No registrar ni reproducir valores. Receptor confirmado configurado false por captura y Worker flag false previamente comprobado. Para evitar bucle, continuar revisión de consentimiento por texto únicamente, sin autorizar aún hasta revisar alcance solicitado; completar rotación final de clave en ambos servicios después de cerrar pantallas de configuración y antes de habilitar integración. No considerar clave actual apta, ni receptor aprobado. Sin datos reales ni producción.
