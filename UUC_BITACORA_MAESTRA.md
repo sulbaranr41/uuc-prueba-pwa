@@ -533,3 +533,6 @@ Captura de Cloud Shell en proyecto QA muestra HTTP 403 durante consulta de solo 
 
 ### CHAT 6 — Paso 3.29.12.4 — Diagnóstico de error administrativo (30-12-2026)
 Captura del titular confirma HTTP 403, PERMISSION_DENIED, motivo SERVICE_DISABLED. No se identifica el proyecto consumidor ni servicio exacto en salida, no deducir que API Firebase QA esté deshabilitada. Para distinguir proyecto consumidor predeterminado de CLI y QA, siguiente consulta de solo lectura con cabecera x-goog-user-project fijada a uuc-registro-pruebas, según documentación Cloud Quotas. No habilitar servicios o facturación ni ampliar permisos sin nueva evaluación. Sin cambio de contraseña.
+
+### CHAT 6 — Paso 3.29.12.5 — Consulta administrativa QA autorizada (30-12-2026)
+Captura confirma Cuenta encontrada: True tras fijar cabecera x-goog-user-project a uuc-registro-pruebas. Se resolvió rechazo SERVICE_DISABLED indicando el proyecto consumidor explícito, sin activar API, facturación ni cambiar IAM. Próximo: lookup exacto por correo ficticio y comprobación de identidad/UID/estado, actualizar únicamente contraseña mediante projects.accounts.update usando getpass sin eco, con confirmación doble y respuesta mínima. No imprimir credenciales ni UID; no borrar usuario ni cambiar configuración del Worker. Aún no se ejecutó cambio.
