@@ -609,3 +609,7 @@ Titular confirma guardado de la misma clave generada localmente en secreto runti
 
 ### CHAT 6 — Paso 4.07 — Variables de control QA verificadas (30-12-2026)
 Captura del titular en Worker uuc-puente-qa confirma cinco bindings: UID y API key QA cifrados, UUC_QA_S2S_KEY cifrado, UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_S2S_KID=qa-chat6-v1; variables no confidenciales exactas visibles en bloque Wrangler. No se muestra secreto ni se modifica producción real. Próximo 4.08 desplegar candidato auditado qa-membresias-2.0.0 en Worker QA exclusivamente con flag false, confirmar /health y que datos privados y membresías permanecen bloqueados. Receptor Apps Script no implementado aún; URL no configurada. Sin gastos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.08 — Primera verificación de despliegue no aprobada (30-12-2026)
+Captura /health del titular sigue mostrando qa-identidad-1.3.0-autoconsulta, estado operativo y datos privados bloqueados; no aparece qa-membresias-2.0.0 ni membresiasQA. No se acredita despliegue de candidato nuevo. Antes de cambiar código nuevamente comprobar URL /health con query única y recarga; si persiste, revisar Worker QA, versión activa y contenido guardado antes de implementar. Flags deben permanecer false. Sin producción ni cargos nuevos reportados.
