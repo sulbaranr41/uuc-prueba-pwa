@@ -322,7 +322,7 @@ form.addEventListener('submit',async event=>{
   const api=key.value.trim(),action=document.getElementById('action').value;let password=input.value,token;input.value='';key.value='';
   try{
     if(!/^AIza[A-Za-z0-9_-]{20,80}$/.test(api)) {status.textContent='Configuración web QA inválida.';return;}
-    const reply=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(api),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+    const reply=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(api),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',...(action==='matriz'?{signal:AbortSignal.timeout(15000)}:{})});
     password='';
     if(!reply.ok){status.textContent='Firebase no autorizó el inicio de sesión.';return;}
     token=(await reply.json()).idToken;
@@ -333,7 +333,7 @@ form.addEventListener('submit',async event=>{
       for(const [path,label] of cases){
         let verdict='INCONCLUSO';
         try{
-          const check=await fetch(path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error'});
+          const check=await fetch(path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
           const data=await check.json();
           if(data.accesoPrivado!==false)verifiedPrivate=false;
           if(data.accesoPrivado===false&&check.status===401&&data.ok===false&&data.error==='TOKEN_INVALIDO'){
@@ -349,9 +349,10 @@ form.addEventListener('submit',async event=>{
             }
           }
         }catch{verifiedPrivate=false;}
+        if(verdict==='INCONCLUSO')verifiedPrivate=false;
         results.push(label+': '+verdict);
       }
-      status.textContent=results.join(' | ')+(verifiedPrivate?' | Acceso privado bloqueado.':' | Acceso privado: respuesta no verificable.');
+      status.textContent=results.join(' | ')+(verifiedPrivate?' | Acceso privado bloqueado.':' | Acceso privado: respuesta no verificable.')+' Cada consulta es independiente; no es una instantánea atómica.';
       return;
     }
     if(!['/qa/membership/status','/qa/resource/comun','/qa/resource/premium','/qa/resource/admin'].includes(action))throw Error('Acción inválida');
