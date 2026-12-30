@@ -530,3 +530,6 @@ Titular reporta que no encontró la contraseña de cuenta ficticia QA. Para pres
 
 ### CHAT 6 — Paso 3.29.12.3 — Consulta administrativa previa denegada (30-12-2026)
 Captura de Cloud Shell en proyecto QA muestra HTTP 403 durante consulta de solo lectura de cuenta ficticia por correo con credencial activa del operador; no se obtuvo UID/estado ni causa detallada, no se modificó contraseña. No ampliar permisos ni crear nueva clave. Próximo diagnóstico acotado: obtener únicamente status/reason de ErrorInfo del rechazo para determinar si es alcance o autorización; sin imprimir token ni cuerpo completo. Sin producción ni cargos.
+
+### CHAT 6 — Paso 3.29.12.4 — Diagnóstico de error administrativo (30-12-2026)
+Captura del titular confirma HTTP 403, PERMISSION_DENIED, motivo SERVICE_DISABLED. No se identifica el proyecto consumidor ni servicio exacto en salida, no deducir que API Firebase QA esté deshabilitada. Para distinguir proyecto consumidor predeterminado de CLI y QA, siguiente consulta de solo lectura con cabecera x-goog-user-project fijada a uuc-registro-pruebas, según documentación Cloud Quotas. No habilitar servicios o facturación ni ampliar permisos sin nueva evaluación. Sin cambio de contraseña.
