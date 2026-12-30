@@ -629,3 +629,7 @@ Titular confirma sustitución de UUC_QA_S2S_KEY en Apps Script QA y Cloudflare Q
 
 ### CHAT 6 — Paso 4.09 — Segunda exposición visual; cambio de protocolo de captura (30-12-2026)
 Titular vuelve a enviar captura de modal autorización desde página Configuración con valor HMAC visible detrás. No registrar ni reproducir valores. Receptor confirmado configurado false por captura y Worker flag false previamente comprobado. Para evitar bucle, continuar revisión de consentimiento por texto únicamente, sin autorizar aún hasta revisar alcance solicitado; completar rotación final de clave en ambos servicios después de cerrar pantallas de configuración y antes de habilitar integración. No considerar clave actual apta, ni receptor aprobado. Sin datos reales ni producción.
+
+
+### CHAT 6 — Paso 4.09 — Titular informa salida de pantalla de permisos (30-12-2026)
+No se documentó detalle de ámbitos OAuth ni confirmación inequívoca de URL /exec; no declarar consentimiento auditado ni despliegue aprobado. Solicitar recuperar URL de aplicación web QA desde Administrar implementaciones y comprobar GET directo devuelve QA_SOLO_POST y accesoPrivado:false, sin compartir URL. Mantener flags false; rotación final de secreto todavía pendiente. No producción.
