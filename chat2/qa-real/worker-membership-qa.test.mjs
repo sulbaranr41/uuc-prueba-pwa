@@ -119,3 +119,33 @@ test('response keys cannot be joined or supplemented',async()=>{
   state.tamper=r=>{r['aud|op']=r.aud;delete r.aud;delete r.op;};
   assert.equal((await req()).status,503);
 });
+
+test('empty body represented as stream is accepted and still authenticated',async()=>{
+  const stream=new ReadableStream({start(c){c.close()}});
+  const r=await req(undefined,uid.std,env,{body:stream,duplex:'half'});
+  assert.equal(r.status,200);assert.equal((await body(r)).membresia.rol,'ESTANDAR');assert.equal(state.envelopes.length,1);
+});
+test('zero-length explicit body accepted, nonempty forged length 0 rejected',async()=>{
+  const headers={Authorization:'Bearer '+jwt(),Origin:origin,'Content-Length':'0'};
+  assert.equal((await req(undefined,uid.std,env,{body:'',headers})).status,200);
+  state.calls.length=0;
+  assert.equal((await req(undefined,uid.std,env,{body:'{"role":"ADMIN"}',headers})).status,400);
+  assert.equal(state.calls.length,0);
+});
+test('nonzero or malformed Content-Length fails before network',async()=>{
+  for(const length of ['1','00','garbage']){
+    const r=await req(undefined,uid.std,env,{headers:{Authorization:'Bearer '+jwt(),Origin:origin,'Content-Length':length}});
+    assert.equal(r.status,400);assert.equal((await body(r)).error,'SOLICITUD_NO_VALIDA');
+  }
+  assert.equal(state.calls.length,0);
+});
+test('stream containing nonempty chunk rejects prior to JWT or S2S',async()=>{
+  const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array([1]));c.close()}});
+  assert.equal((await req(undefined,uid.std,env,{body:stream,duplex:'half'})).status,400);assert.equal(state.calls.length,0);
+});
+test('stalled stream is bounded and rejected',async()=>{
+  let canceled=false;
+  const stream=new ReadableStream({pull(){return new Promise(()=>{});},cancel(){canceled=true;}});
+  const r=await req(undefined,uid.std,env,{body:stream,duplex:'half'});
+  assert.equal(r.status,400);assert.equal(state.calls.length,0);assert.equal(canceled,true);
+});
