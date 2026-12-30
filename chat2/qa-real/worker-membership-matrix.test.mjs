@@ -157,8 +157,9 @@ async function batchUI(replyFor,{loginOk=true,action='matriz'}={}){
   let handler;
   const form={querySelector:()=>button,querySelectorAll:()=>controls,addEventListener:(event,fn)=>{assert.equal(event,'submit');handler=fn}};
   const elements={member:form,status,api,password:input,email,action:select};
+  const signalTimeouts=[];
   const mock=async(url,options)=>{
-    calls.push({url,options});assert.equal(button.disabled,true);assert.ok(controls.every(c=>c.disabled));
+    calls.push({url,options});if(action==='matriz')assert.ok(options.signal);assert.equal(button.disabled,true);assert.ok(controls.every(c=>c.disabled));
     assert.equal(input.value,'');assert.equal(api.value,'');
     if(String(url).startsWith('https://identitytoolkit.googleapis.com/')){
       assert.equal(JSON.parse(options.body).password,'FICTITIOUS_PASSWORD');
@@ -168,18 +169,18 @@ async function batchUI(replyFor,{loginOk=true,action='matriz'}={}){
     assert.equal(options.cache,'no-store');assert.equal(options.redirect,'error');assert.equal(options.credentials,'omit');
     return replyFor(url);
   };
-  vm.runInNewContext(code,{document:{getElementById:id=>elements[id]},fetch:mock});
+  vm.runInNewContext(code,{document:{getElementById:id=>elements[id]},fetch:mock,AbortSignal:{timeout(ms){signalTimeouts.push(ms);return new AbortController().signal}}});
   await handler({preventDefault(){}});
   assert.equal(button.disabled,false);assert.ok(controls.every(c=>!c.disabled));
   assert.equal(input.value,'');assert.equal(api.value,'');
   assert.doesNotMatch(status.textContent,/FAKE_QA_TOKEN|FICTITIOUS_PASSWORD|UNUSED/);
-  return {calls,status:status.textContent};
+  return {calls,status:status.textContent,signalTimeouts};
 }
 const membershipUi=(estado='APROBADO',rol='ESTANDAR',permisoQA=true)=>Response.json({ok:true,identidad:'verificada',entorno:'QA_FICTICIO',accesoPrivado:false,membresia:{estado,rol,permisoQA}});
 const qaResource=(recursoQA,permitidoQA)=>Response.json({ok:permitidoQA,recursoQA,permitidoQA,entorno:'QA_FICTICIO',accesoPrivado:false},{status:permitidoQA?200:403});
 test('batch UI performs one login and four fixed requests; Standard matrix',async()=>{
-  const {calls,status}=await batchUI(path=>path.endsWith('/status')?membershipUi():qaResource({'/qa/resource/comun':'COMUN','/qa/resource/premium':'PREMIUM','/qa/resource/admin':'ADMINISTRADOR'}[path],path.endsWith('/comun')));
-  assert.equal(calls.length,5);
+  const {calls,status,signalTimeouts}=await batchUI(path=>path.endsWith('/status')?membershipUi():qaResource({'/qa/resource/comun':'COMUN','/qa/resource/premium':'PREMIUM','/qa/resource/admin':'ADMINISTRADOR'}[path],path.endsWith('/comun')));
+  assert.equal(calls.length,5);assert.deepEqual(signalTimeouts,[15000,15000,15000,15000,15000]);
   assert.deepEqual(calls.slice(1).map(c=>c.url),['/qa/membership/status','/qa/resource/comun','/qa/resource/premium','/qa/resource/admin']);
   assert.match(status,/MEMBRESIA: APROBADO \/ ESTANDAR \/ SÍ \| COMUN: SÍ \| PREMIUM: NO \| ADMINISTRADOR: NO \| Acceso privado bloqueado\./);
 });
@@ -202,4 +203,11 @@ test('batch UI rejects mismatched membership status and invalid action',async()=
   const {status}=await batchUI(path=>path.endsWith('/status')?membershipUi('REVOCADO','ESTANDAR',true):qaResource(path.endsWith('/admin')?'ADMINISTRADOR':path.endsWith('/premium')?'PREMIUM':'COMUN',false));
   assert.match(status,/MEMBRESIA: INCONCLUSO/);
   const bad=await batchUI(()=>{throw Error('unexpected')},{action:'https://example.invalid'});assert.equal(bad.calls.length,1);
+});
+
+test('batch UI inconclusive response with false accessPrivado does not attest privacy',async()=>{
+  const {status}=await batchUI(path=>path.endsWith('/status')?membershipUi():path.endsWith('/premium')?qaResource('COMUN',false):qaResource(path.endsWith('/admin')?'ADMINISTRADOR':'COMUN',false));
+  assert.match(status,/PREMIUM: INCONCLUSO/);
+  assert.match(status,/Acceso privado: respuesta no verificable/);
+  assert.match(status,/no es una instantánea atómica/);
 });
