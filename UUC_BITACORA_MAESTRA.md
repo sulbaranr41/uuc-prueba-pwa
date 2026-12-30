@@ -601,3 +601,7 @@ Captura de nombres runtime del Worker QA muestra UUC_QA_ALLOWED_UID y UUC_QA_FIR
 
 ### CHAT 6 — Paso 4.06.1 — Generación local de clave (30-12-2026)
 Titular confirma ejecución de instrucción PowerShell de generación criptográfica de 32 bytes y copia base64url al portapapeles sin impresión. No se conoce ni verifica el valor. Próximo guardar la misma clave en Cloudflare QA y Apps Script QA, sin copiar otros textos ni compartir capturas de valores, y limpiar portapapeles al finalizar. Aún sin prueba HMAC.
+
+
+### CHAT 6 — Pasos 4.06.2–4.06.3 — Clave HMAC aprovisionada según titular (30-12-2026)
+Titular confirma guardado de la misma clave generada localmente en secreto runtime UUC_QA_S2S_KEY del Worker uuc-puente-qa y propiedad homónima de Apps Script UUC_QA_INTEGRACION_MEMBRESIAS. No se reciben valores ni capturas sensibles; confirmación operativa de igualdad pendiente por intercambio HMAC. Instruir limpieza inmediata de portapapeles y configuración no secreta Worker QA: UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_S2S_KID=qa-chat6-v1, conservar bindings existentes. No habilitar ni desplegar receptor aún. Sin producción ni cargos nuevos reportados.
