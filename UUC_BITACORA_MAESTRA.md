@@ -633,3 +633,7 @@ Titular vuelve a enviar captura de modal autorización desde página Configuraci
 
 ### CHAT 6 — Paso 4.09 — Titular informa salida de pantalla de permisos (30-12-2026)
 No se documentó detalle de ámbitos OAuth ni confirmación inequívoca de URL /exec; no declarar consentimiento auditado ni despliegue aprobado. Solicitar recuperar URL de aplicación web QA desde Administrar implementaciones y comprobar GET directo devuelve QA_SOLO_POST y accesoPrivado:false, sin compartir URL. Mantener flags false; rotación final de secreto todavía pendiente. No producción.
+
+
+### CHAT 6 — Paso 4.09.2 — Receptor Apps Script QA implementado, GET denegado (30-12-2026)
+Titular reporta respuesta exacta {ok:false,error:QA_SOLO_POST,accesoPrivado:false} al abrir URL /exec del receptor aislado. Se acredita ejecución GET y bloqueo según código; no se acredita POST, autenticación HMAC, acceso anónimo desde Cloudflare ni permisos OAuth revisados. Próximo 4.10 registrar URL /exec de receptor QA en Worker como binding secreto UUC_QA_APPS_SCRIPT_URL (URL no es credencial, ocultarla por prudencia), conservar UUC_QA_MEMBERSHIP_ENABLED=false y UUC_QA_ENABLED=false. Rotación final de HMAC pendiente obligatoria antes de activar. Sin producción ni gastos nuevos reportados.
