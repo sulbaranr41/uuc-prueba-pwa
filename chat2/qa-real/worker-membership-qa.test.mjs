@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {createHmac,createHash,randomBytes,generateKeyPairSync,sign} from 'node:crypto';
+import worker from './worker-membership-qa.mjs';
+const origin='https://uuc-puente-qa.sulbaranr41.workers.dev',project='uuc-registro-pruebas';
+const endpoint='https://script.google.com/macros/s/QA_TEST_MOCK/exec',redirect='https://script.googleusercontent.com/macros/echo?test=mock';
+const uid={std:'FictitiousStandard',premium:'FictitiousPremium',admin:'FictitiousAdmin',unlinked:'FictitiousUnlinked',revoked:'FictitiousRevoked',outside:'FictitiousOutside'};
+const secret=randomBytes(32).toString('base64url'),kid='qa-chat6-v1';
+const env={UUC_QA_ALLOWED_UID:uid.std,UUC_QA_ALLOWED_UIDS:JSON.stringify([uid.premium,uid.admin,uid.unlinked,uid.revoked]),UUC_QA_FIREBASE_API_KEY:'AIzaFictitiousTestKey0000000000000000',UUC_QA_MEMBERSHIP_ENABLED:'true',UUC_QA_S2S_KEY:secret,UUC_QA_S2S_KID:kid,UUC_QA_APPS_SCRIPT_URL:endpoint};
+const qaKey=(id,p=project)=>'qa-'+createHash('sha256').update(JSON.stringify(['UUC_QA_UID_V1',p,id])).digest('hex');
+const now=()=>Math.floor(Date.now()/1000);
+const {publicKey,privateKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+const jwk={...publicKey.export({format:'jwk'}),kid:'qa-test',alg:'RS256',use:'sig'};
+const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+function jwt(id=uid.std,extra={}){
+  const n=now(),p=encode({alg:'RS256',kid:jwk.kid})+'.'+encode({aud:project,iss:'https://securetoken.google.com/'+project,sub:id,exp:n+1800,iat:n,auth_time:n,firebase:{sign_in_provider:'password'},...extra});
+  return p+'.'+sign('RSA-SHA256',Buffer.from(p),privateKey).toString('base64url');
+}
+const gas=readFileSync(new URL('../qa/membership.gs',import.meta.url),'utf8');
+const realFetch=globalThis.fetch,realNow=Date.now;
+let state;
+test.beforeEach(()=>{
+  const n=now();
+  const sheets={
+    QA_META:[['TIPO'],['SOLO_DATOS_FICTICIOS_V1']],
+    QA_UID_LINKS:[['UID','MIEMBRO_ID','ESTADO'],[qaKey(uid.std),'QA-STD','ACTIVO'],[qaKey(uid.premium),'QA-PREMIUM','ACTIVO'],[qaKey(uid.admin),'QA-ADMIN','ACTIVO'],[qaKey(uid.revoked),'QA-REVOKED','REVOCADO']],
+    QA_MIEMBROS:[['ID','ESTADO','ROL','ADMINISTRADOR'],['QA-STD','APROBADO','MIEMBRO','NO'],['QA-PREMIUM','APROBADO','PREMIUM','NO'],['QA-ADMIN','APROBADO','ADMIN','SI'],['QA-REVOKED','APROBADO','MIEMBRO','NO']],
+    QA_PREMIUM:[['MIEMBRO_ID','ESTADO','HASTA_EPOCH','FUENTE'],['QA-PREMIUM','ACTIVO',n+3600,'QA_FICTICIA']]
+  };
+  const properties=new Map([['UUC_QA_ENABLED','true'],['UUC_QA_SPREADSHEET_ID','QA_ONLY'],['UUC_QA_S2S_KEY',secret],['UUC_QA_S2S_KID',kid]]);
+  const accounts=Object.fromEntries(Object.values(uid).map(id=>[id,{localId:id,validSince:String(n-10)}]));
+  const context=vm.createContext({
+    PropertiesService:{getScriptProperties:()=>({getProperty:k=>properties.get(k)??null,setProperty:(k,v)=>properties.set(k,v)})},
+    LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},
+    Utilities:{Charset:{UTF_8:'UTF-8'},computeHmacSha256Signature:(value,key)=>[...createHmac('sha256',key).update(value).digest()],base64EncodeWebSafe:bytes=>Buffer.from(bytes).toString('base64url')},
+    ContentService:{MimeType:{JSON:'JSON'},createTextOutput:x=>({setMimeType:()=>({text:x})})},
+    SpreadsheetApp:{openById:id=>{assert.equal(id,'QA_ONLY');return {getName:()=>state.bookName,getSheetByName:name=>{const rows=sheets[name];return rows?{getLastColumn:()=>rows[0].length,getLastRow:()=>rows.length,getRange:()=>({getValues:()=>structuredClone(rows)})}:null;}};}}
+  });
+  vm.runInContext(gas,context);
+  state={sheets,properties,accounts,context,calls:[],envelopes:[],bookName:'UUC_QA_MEMBRESIAS_FICTICIAS_CHAT2'};
+  let response;
+  globalThis.fetch=async(url,opt)=>{
+    url=String(url);state.calls.push(url);
+    if(url.includes('/jwk/'))return Response.json({keys:[jwk]});
+    if(url==='https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+env.UUC_QA_FIREBASE_API_KEY){
+      const {idToken}=JSON.parse(opt.body),id=JSON.parse(Buffer.from(idToken.split('.')[1],'base64url')).sub;
+      assert.equal(opt.cache,'no-store');assert.equal(opt.headers.Authorization,undefined);
+      return state.lookupFail?new Response('',{status:400}):Response.json({users:[accounts[id]]});
+    }
+    if(url===endpoint){
+      assert.equal(opt.method,'POST');assert.equal(opt.cache,'no-store');assert.equal(opt.redirect,'manual');
+      if(state.network)throw Error('offline');
+      const envelope=JSON.parse(opt.body);state.envelopes.push(envelope);
+      response=JSON.parse(context.doPost({postData:{type:'application/json',contents:opt.body}}).text);
+      if(state.tamper)state.tamper(response);
+      return new Response(null,{status:302,headers:{Location:state.redirect||redirect}});
+    }
+    if(url===redirect){if(state.clockJump)Date.now=()=>realNow()+state.clockJump;assert.equal(opt.method,'GET');assert.equal(opt.cache,'no-store');assert.equal(opt.body,undefined);assert.equal(opt.headers,undefined);return state.large?new Response('x'.repeat(4100)):Response.json(response);}
+    throw Error('unexpected '+url);
+  };
+});
+test.afterEach(()=>{globalThis.fetch=realFetch;Date.now=realNow;});
+const req=(path='/qa/membership/status',id=uid.std,e=env,opts={})=>worker.fetch(new Request(origin+path,{method:'POST',headers:{Authorization:'Bearer '+jwt(id),Origin:origin},...opts}),e);
+const body=async r=>{const j=await r.json();assert.equal(j.accesoPrivado,false);assert.equal(r.headers.get('cache-control'),'no-store');return j;};
+function noS2S(){assert.equal(state.envelopes.length,0)}
+test('default-off denies before token or remote',async()=>{const e={...env};delete e.UUC_QA_MEMBERSHIP_ENABLED;assert.equal((await req(undefined,uid.std,e)).status,403);assert.equal(state.calls.length,0)});
+test('missing token denied without network',async()=>{assert.equal((await req(undefined,uid.std,env,{headers:{Origin:origin}})).status,401);assert.equal(state.calls.length,0)});
+test('production token denied',async()=>{assert.equal((await req(undefined,uid.std,env,{headers:{Authorization:'Bearer '+jwt(uid.std,{aud:'club-de-los-mil-uuc'})}})).status,401);assert.equal(state.calls.length,0)});
+test('forged signature denied',async()=>{const parts=jwt().split('.');parts[2]=Buffer.alloc(256).toString('base64url');assert.equal((await req(undefined,uid.std,env,{headers:{Authorization:'Bearer '+parts.join('.')}})).status,401);noS2S()});
+test('outside allowlist denied before account lookup',async()=>{assert.equal((await req(undefined,uid.outside)).status,401);assert.equal(state.calls.length,1);noS2S()});
+for(const bad of ['[','["FictitiousStandard"]','[42]','["*"]','null'])test('invalid allowlist '+bad,async()=>{assert.equal((await req(undefined,uid.std,{...env,UUC_QA_ALLOWED_UIDS:bad})).status,503);noS2S()});
+test('single existing UID compatible without additional list',async()=>{const e={...env};delete e.UUC_QA_ALLOWED_UIDS;assert.equal((await req(undefined,uid.std,e)).status,200)});
+test('disabled account before S2S',async()=>{state.accounts[uid.std].disabled=true;assert.equal((await req()).status,401);noS2S()});
+test('revoked token before S2S',async()=>{state.accounts[uid.std].validSince=String(now()+2);assert.equal((await req()).status,401);noS2S()});
+test('failed Firebase lookup fails closed',async()=>{state.lookupFail=true;assert.equal((await req()).status,503);noS2S()});
+test('no caller-controlled UID or role',async()=>{assert.equal((await req('/qa/membership/status?uid=other')).status,400);assert.equal((await req(undefined,uid.std,env,{body:'{"rol":"ADMINISTRADOR"}'})).status,400);assert.equal(state.calls.length,0)});
+test('origin denied and private routes blocked',async()=>{assert.equal((await req(undefined,uid.std,env,{headers:{Origin:'https://example.invalid'}})).status,403);assert.equal((await req('/private')).status,403);noS2S()});
+test('pseudonym stable, project-separated and raw UID absent from signed transport and response',async()=>{const a=await body(await req()),b=await body(await req());assert.equal(a.membresia.rol,'ESTANDAR');assert.deepEqual(a,b);const [e1,e2]=state.envelopes;assert.equal(e1.uid,qaKey(uid.std));assert.equal(e1.uid,e2.uid);assert.notEqual(e1.uid,qaKey(uid.std,'other'));assert.notEqual(e1.nonce,e2.nonce);assert.doesNotMatch(JSON.stringify(e1),new RegExp(uid.std));for(const value of [uid.std,e1.uid,e1.mac,secret])assert.ok(!JSON.stringify(a).includes(value))});
+for(const [id,rol] of [[uid.std,'ESTANDAR'],[uid.premium,'PREMIUM'],[uid.admin,'ADMINISTRADOR']])test('role '+rol,async()=>{const r=await req(undefined,id);assert.equal(r.status,200);const j=await body(r);assert.equal(j.membresia.rol,rol);assert.equal(j.membresia.permisoQA,true)});
+for(const [id,role,allowed] of [[uid.std,'ESTANDAR',[true,false,false]],[uid.premium,'PREMIUM',[true,true,false]],[uid.admin,'ADMINISTRADOR',[true,true,true]],[uid.unlinked,'SIN_VINCULO',[false,false,false]],[uid.revoked,'REVOCADO',[false,false,false]]])for(const [i,path] of ['comun','premium','admin'].entries())test('matrix '+role+' '+path,async()=>{const r=await req('/qa/resource/'+path,id);assert.equal(r.status,allowed[i]?200:403);assert.equal((await body(r)).permitidoQA,allowed[i])});
+test('same bearer membership revocation checked fresh',async()=>{const token=jwt(),opts={headers:{Authorization:'Bearer '+token,Origin:origin}};assert.equal((await req('/qa/resource/comun',uid.std,env,opts)).status,200);state.sheets.QA_MIEMBROS[1][1]='REVOCADO';assert.equal((await req('/qa/resource/comun',uid.std,env,opts)).status,403);assert.equal(state.envelopes.length,2)});
+test('expired Premium degrades to Standard',async()=>{state.sheets.QA_PREMIUM[1][2]=now()-1;assert.equal((await body(await req(undefined,uid.premium))).membresia.rol,'ESTANDAR');assert.equal((await req('/qa/resource/premium',uid.premium)).status,403)});
+test('missing relation returns SIN_VINCULO',async()=>{assert.equal((await body(await req(undefined,uid.unlinked))).membresia.estado,'SIN_VINCULO')});
+test('duplicate sheet relation denied',async()=>{state.sheets.QA_UID_LINKS.push([...state.sheets.QA_UID_LINKS[1]]);assert.equal((await req()).status,503)});
+test('wrong spreadsheet marker denied',async()=>{state.sheets.QA_META[1][0]='REAL';assert.equal((await req()).status,503)});
+test('disabled Apps Script denied',async()=>{state.properties.set('UUC_QA_ENABLED','false');assert.equal((await req()).status,503)});
+test('network failures denied',async()=>{state.network=true;assert.equal((await req()).status,503)});
+test('wrong shared secret denied',async()=>{assert.equal((await req(undefined,uid.std,{...env,UUC_QA_S2S_KEY:randomBytes(32).toString('base64url')})).status,503)});
+test('signature tampering denied',async()=>{state.tamper=r=>{r.result.rol='ADMINISTRADOR'};assert.equal((await req()).status,503)});
+test('replay nonce substitution denied',async()=>{state.tamper=r=>{r.nonce='0'.repeat(32)};assert.equal((await req()).status,503)});
+test('untrusted endpoint or redirect denied',async()=>{assert.equal((await req(undefined,uid.std,{...env,UUC_QA_APPS_SCRIPT_URL:'https://example.invalid/exec'})).status,503);noS2S();state.redirect='https://example.invalid/macros/echo';assert.equal((await req()).status,503);assert.ok(!state.calls.some(x=>x.includes('example.invalid')))});
+test('oversized response denied',async()=>{state.large=true;assert.equal((await req()).status,503)});
+test('legacy auth check no membership or private access',async()=>{const j=await body(await req('/auth/check'));assert.equal(j.identidad,'verificada');assert.equal(j.membresia,'no_validada');noS2S()});
+test('diagnostic UI CSP, fixed choices, no storage and syntax',async()=>{const r=await worker.fetch(new Request(origin+'/qa/membership'),env);assert.match(r.headers.get('content-security-policy'),/form-action 'none'/);assert.match(await r.text(),/qa-no-autorizado@example.com/);const code=await(await worker.fetch(new Request(origin+'/qa/membership.js'),env)).text();assert.doesNotMatch(code,/localStorage|sessionStorage|console\.|innerHTML/);assert.doesNotThrow(()=>new Function(code))});
+
+test('wrong issuer and expired JWT denied before network',async()=>{
+  for(const extra of [{iss:'https://securetoken.google.com/other'},{iat:now()-100,auth_time:now()-100,exp:now()-1}]){
+    assert.equal((await req(undefined,uid.std,env,{headers:{Authorization:'Bearer '+jwt(uid.std,extra)}})).status,401);
+  }assert.equal(state.calls.length,0);
+});
+test('JWT expires during remote membership lookup',async()=>{
+  state.clockJump=3000;
+  const t=jwt(uid.std,{exp:now()+2});
+  assert.equal((await req('/qa/resource/comun',uid.std,env,{headers:{Authorization:'Bearer '+t}})).status,503);
+  assert.equal(state.envelopes.length,1);
+});
+test('Premium expires in transit, fails closed',async()=>{
+  state.sheets.QA_PREMIUM[1][2]=now()+2;state.clockJump=3000;
+  assert.equal((await req('/qa/resource/premium',uid.premium)).status,503);
+});
+for(const status of ['PENDIENTE','RECHAZADO'])test(status+' denies all resources',async()=>{
+  state.sheets.QA_MIEMBROS[1][1]=status;
+  assert.equal((await body(await req())).membresia.estado,status);
+  for(const path of ['comun','premium','admin'])assert.equal((await req('/qa/resource/'+path)).status,403);
+});
+test('response keys cannot be joined or supplemented',async()=>{
+  state.tamper=r=>{r['aud|op']=r.aud;delete r.aud;delete r.op;};
+  assert.equal((await req()).status,503);
+});
