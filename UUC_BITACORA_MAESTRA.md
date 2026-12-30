@@ -613,3 +613,7 @@ Captura del titular en Worker uuc-puente-qa confirma cinco bindings: UID y API k
 
 ### CHAT 6 — Paso 4.08 — Primera verificación de despliegue no aprobada (30-12-2026)
 Captura /health del titular sigue mostrando qa-identidad-1.3.0-autoconsulta, estado operativo y datos privados bloqueados; no aparece qa-membresias-2.0.0 ni membresiasQA. No se acredita despliegue de candidato nuevo. Antes de cambiar código nuevamente comprobar URL /health con query única y recarga; si persiste, revisar Worker QA, versión activa y contenido guardado antes de implementar. Flags deben permanecer false. Sin producción ni cargos nuevos reportados.
+
+
+### CHAT 6 — Paso 4.08 — Candidato nuevo activo con flag apagado (30-12-2026)
+Captura titular de URL /health con query única confirma ok=true, estado operativo, verificacion_preparada, datosPrivados bloqueados, version qa-membresias-2.0.0 y membresiasQA deshabilitada. La primera respuesta anterior ya no aparece; no inferir causa exacta. Candidato QA reportado activo, integración real todavía no validada. Próximo 4.09 implementar exclusivamente Apps Script QA como aplicación web ejecutada por titular con acceso de transporte a cualquiera, UUC_QA_ENABLED=false, código receptor niega GET y POST sin configuración/firmas. Endpoint públicamente invocable con riesgo residual de cuota; ningún dato real ni finalidad productiva, no compartir URL ni credenciales en repo. No activar flags hasta configurar URL y validar bloqueo.
