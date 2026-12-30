@@ -565,3 +565,7 @@ Captura del titular de /health del Worker uuc-puente-qa confirma ok=true, estado
 
 ### CHAT 6 — Paso 4.01 — Creación de libro QA aislado (30-12-2026)
 El titular confirma creación de una nueva hoja de cálculo vacía con nombre solicitado UUC_QA_MEMBRESIAS_FICTICIAS_CHAT2. Confirmación por mensaje, no inspección directa ni verificación de ID. No se solicitó compartir ID ni acceso, ni copiar base real. Próximo 4.02: crear cuatro pestañas y encabezados exactos del receptor QA existente, marcador ficticio y sin registros todavía; posteriormente adaptar validación de UID y desplegar receptor separado. Presupuesto US$0, no producción.
+
+
+### CHAT 6 — Paso 4.02 — Esquema de fuente ficticia QA comprobado visualmente (30-12-2026)
+Cuatro capturas del titular muestran libro UUC_QA_MEMBRESIAS_FICTICIAS_CHAT2 con las cuatro pestañas requeridas y cabeceras exactas del receptor existente: QA_META [TIPO] con SOLO_DATOS_FICTICIOS_V1; QA_UID_LINKS [UID,MIEMBRO_ID,ESTADO]; QA_MIEMBROS [ID,ESTADO,ROL,ADMINISTRADOR]; QA_PREMIUM [MIEMBRO_ID,ESTADO,HASTA_EPOCH,FUENTE]. Sin filas de miembros visibles. Aprobación visual de estructura, pendiente comprobación automática de datos y permisos por receptor. No registrar ID de hoja en GitHub. Próximo 4.03: crear proyecto Apps Script independiente para QA, sin desplegar ni cambiar acceso, después adaptar candidato y pruebas. Sin producción ni cargos nuevos reportados.
