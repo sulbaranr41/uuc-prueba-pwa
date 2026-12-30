@@ -561,3 +561,7 @@ Dos capturas del titular muestran identidad anterior borrada de memoria con boto
 
 ### CHAT 6 — Paso 3.29.19 — Retorno al candidato estable de identidad QA (30-12-2026)
 Captura del titular de /health del Worker uuc-puente-qa confirma ok=true, estado operativo, autenticación verificacion_preparada, datosPrivados bloqueados y versión qa-identidad-1.3.0-autoconsulta. Retirada del arnés temporal 1.5 confirmada por versión reportada; no se repiten suites previas. La revocación real y nueva sesión aceptada ya constan en 3.29.16–18; cambio autoservicio no validado. Se abre fase 4: preparar fuente ficticia aislada y receptor Apps Script QA. Revisión del candidato chat2/qa/membership.gs y transport.mjs identifica restricción de UID sintético qa- que requiere adaptación segura antes de conectar Firebase real; no instalar aún. No se modifica producción ni se reportan nuevos gastos.
+
+
+### CHAT 6 — Paso 4.01 — Creación de libro QA aislado (30-12-2026)
+El titular confirma creación de una nueva hoja de cálculo vacía con nombre solicitado UUC_QA_MEMBRESIAS_FICTICIAS_CHAT2. Confirmación por mensaje, no inspección directa ni verificación de ID. No se solicitó compartir ID ni acceso, ni copiar base real. Próximo 4.02: crear cuatro pestañas y encabezados exactos del receptor QA existente, marcador ficticio y sin registros todavía; posteriormente adaptar validación de UID y desplegar receptor separado. Presupuesto US$0, no producción.
