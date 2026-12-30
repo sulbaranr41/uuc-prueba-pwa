@@ -542,3 +542,6 @@ Captura de Cloud Shell confirma CONTRASEÑA ACTUALIZADA. UID CONSERVADO. Se util
 
 ### CHAT 6 — Paso 3.29.13 — Identidad recuperada y token previo de revocación obtenido (30-12-2026)
 Captura de formulario QA de cambio de contraseña confirma identidad verificada con contraseña restablecida, membresía no validada y acceso privado bloqueado; botones de revalidación y cambio habilitados, campos vacíos. Se acredita recuperación funcional con UID conservado. Próximo: cambio controlado en sección inferior con nueva contraseña distinta, sin recargar ni iniciar sesión nuevamente, posteriormente revalidar token anterior. No se ha cambiado contraseña por segunda vez todavía. Sin datos privados ni producción.
+
+### CHAT 6 — Paso 3.29.14 — Cambio de contraseña por usuario no confirmado (30-12-2026)
+Captura de arnés QA muestra Firebase no confirmó el cambio (HTTP 400), acceso privado bloqueado; botones de revalidación/borrado continúan activos y sección inferior inhabilitada. No se conoce causa del 400 (no afirmar contraseña modificada ni revocación). Antes de otra mutación, revalidar token previo sin recargar. Si continúa aceptado, usar alternativa de revocación administrativa explícita validSince en misma cuenta QA, con credencial humana ya autorizada y proyecto de cuota QA; evita nuevo cambio de contraseña. Ningún dato sensible compartido ni producción modificada.
