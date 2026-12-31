@@ -1,3 +1,11 @@
+# CHAT 6.1 · Estado de continuidad al 31-12-2026
+
+**Membresías ficticias QA APROBADAS; sincronización objetivo 7 NO ACREDITADA.** Se emitió un [traspaso parcial con bloqueo explícito](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/6d439b38ed697f67a28b620ab1eea45f9a638b76). Objetivos 1–6 acreditados QA, 7 pendiente, 8 bitácora al día, 9 traspaso parcial. No iniciar aceptación final CHAT 7/G12 ni APK/CHAT 8.
+
+Se identificó en consola el candidato previo `UUC_QA_AREA_COMPLETA_V166_NO_PRODUCCION`, con datos sintéticos y despliegue de QA; no se comprobó conexión con el receptor actual ni se modificó el proyecto o su implementación. Se preserva su uso previo hasta decisión de alcance. La PWA conserva configuración de producción inactiva; reutilizar código técnico en candidato separado orientado únicamente a QA. Ver [paso 4.20](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/656443e1a93826ddd06a0f0dc8dbc16a67945c46) para condiciones precisas. No nueva prueba remota de sincronización. Mantener producción, pagos y datos protegidos bloqueados.
+
+---
+
 # CHAT 6.1 · Identidad externa denegada · 31-12-2026
 
 **Paso 4.19 aprobado en QA.** Una nueva cuenta ficticia independiente, autenticada con éxito en Firebase QA, recibió IDENTIDAD DENEGADA en membresía, recurso común, Premium y administrador: **4/4**, datos privados bloqueados. Se observó resultado en diagnóstico y fecha de acceso de cuenta nueva en Firebase. No se modificó la lista de acceso ni se otorgó vínculo/rol. Cuenta ficticia retenida sin autorización para regresiones QA. Evidencia en [bitácora](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/3cf9a14cf6c836d788259b569af0057de55d4969).
