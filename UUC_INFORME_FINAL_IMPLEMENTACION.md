@@ -1,3 +1,37 @@
+# CHAT 6 · Estado de la integración al 30 de diciembre de 2026
+
+**Continuar en CHAT 6, paso 4.18.** El entorno de pruebas responde. La aplicación productiva, sus datos privados, los pagos y el empaquetado continúan fuera de alcance. Esta sección actualiza los informes históricos que siguen.
+
+| Control observado | Resultado | Alcance |
+| --- | --- | --- |
+| Cuenta ficticia Estándar en 2.0.4 | 4 de 4 | Membresía aprobada y recurso común permitido. Premium y administrador denegados. |
+| Consulta sin sesión en 2.0.5 | 4 de 4 | El servidor rechazó las cuatro operaciones con HTTP 401 y `TOKEN_REQUERIDO`. En cada una, `accesoPrivado` fue falso. |
+| Nueva versión de diagnóstico | `fd7bd9d2` | El estado de `uuc-puente-qa` confirmó `qa-membresias-2.0.5-secuencia`, membresías configuradas y datos privados bloqueados. |
+| Pruebas con servicios simulados | 147 de 147 | Se incluyen las 109 anteriores y 38 comprobaciones adicionales. El árbitro reprodujo la suite y calificó el candidato local con 98/100. |
+
+La consulta sin sesión solo ensaya el rechazo de peticiones sin identidad. Sigue pendiente comprobar la denegación de una identidad válida ajena a la lista y la retirada de una membresía durante una sesión abierta. La hoja de pruebas sigue privada. En las filas revisadas solo se identificó el miembro ficticio Estándar, con vínculo activo y sin registro Premium. Firebase solo tiene uno de los perfiles de prueba previstos.
+
+## Criterios para la siguiente verificación
+
+La [pantalla QA de secuencia](https://uuc-puente-qa.sulbaranr41.workers.dev/qa/secuencia-v205) conserva el ID token en la pestaña durante un máximo de diez minutos. Cada acción autentica la petición y vuelve a consultar la fuente. El formulario anterior termina la sesión al completar una ronda. El ensayo de transición requiere una sesión nueva en la pantalla de secuencia. Antes de empezar, confirmar el marcador de datos ficticios, la fila Estándar y la ausencia de cambios concurrentes. No registrar credenciales ni identificadores personales.
+
+| Estado del ensayo | Común | Premium | Administrador | Evidencia en la sesión 2.0.5 |
+| --- | --- | --- | --- | --- |
+| Estándar inicial | Sí | No | No | Pendiente |
+| Premium vigente | Sí | Sí | No | Pendiente |
+| Premium vencido, vuelve a Estándar | Sí | No | No | Pendiente |
+| Administrador ficticio | Sí | Sí | Sí | Pendiente |
+| Vínculo revocado, sin rol | No | No | No | Pendiente |
+| Estándar restaurado | Sí | No | No | Pendiente |
+
+Mantener fijos el usuario, el UID y la lista de identidades admitidas. Preparar únicamente filas ficticias, comprobar cada escritura y esperar las cuatro respuestas antes del siguiente cambio. Rechazar como evidencia cualquier error de transporte, estado contradictorio o lectura parcial. Aunque concuerden, las cuatro lecturas son independientes. Al terminar o interrumpir, restaurar el rol base y retirar la vigencia temporal antes de reactivar el vínculo. Confirmar la restauración, cerrar con **Finalizar y borrar** y actualizar la bitácora.
+
+El comportamiento de una cuenta al cambiar de rol y la separación entre cuentas son pruebas distintas. Falta además contrastar los cambios de la aplicación y la web en ambos sentidos. Ninguna ejecución de la matriz de permisos acredita por sí sola esa sincronización.
+
+[Registro 4.18.5](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/56ad9262eefa8f35e971906c66361fdb347cce54) · [Código auditado](https://github.com/sulbaranr41/uuc-prueba-pwa/blob/e0da68876a5c964053d989ab7b08115e804595cc/chat2/qa-real/worker-membership-matrix-v205.mjs) · [Pruebas reproducibles](https://github.com/sulbaranr41/uuc-prueba-pwa/blob/763df4fa1e1a0420c36ca17bc272cc60e91c4432/chat2/qa-real/worker-membership-matrix-v205.test.mjs)
+
+---
+
 # CHAT 6 · Evidencia remota de permisos Estándar · 30 de diciembre de 2026
 
 **Estándar aprobado en QA. Lanzamiento bloqueado.** En la versión `qa-membresias-2.0.4-matriz` del Worker de pruebas, la cuenta ficticia completó estas cuatro consultas independientes con una sola autenticación.
