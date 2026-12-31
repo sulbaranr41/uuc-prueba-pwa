@@ -1,3 +1,24 @@
+# CHAT 6.1 · Matriz autenticada y revocación QA · 31-12-2026
+
+**Secuencia 4.18 APROBADA en QA; integración integral y lanzamiento aún no aprobados.** Versión remota `qa-membresias-2.0.5-secuencia`, con identidad ficticia única, seis rondas sucesivas en una sesión y cuatro respuestas verificadas por ronda.
+
+| Estado | Membresía/rol | Común | Premium | Administrador | Resultado |
+|---|---|---|---|---|---|
+| Estándar inicial | APROBADO / ESTANDAR | Sí | No | No | 4/4 |
+| Premium vigente | APROBADO / PREMIUM | Sí | Sí | No | 4/4 |
+| Premium vencido | APROBADO / ESTANDAR | Sí | No | No | 4/4 |
+| Administrador | APROBADO / ADMINISTRADOR | Sí | Sí | Sí | 4/4 |
+| Vínculo revocado | REVOCADO / NINGUNO | No | No | No | 4/4 |
+| Estándar restaurado | APROBADO / ESTANDAR | Sí | No | No | 4/4 |
+
+**24/24 respuestas autenticadas**, datos privados bloqueados, más **4/4 HTTP 401** sin identidad después de cerrar la sesión. Restauración íntegra y cotejada de los tres rangos modificados respecto de línea base inicial, guardada en Drive. No cambios reales ni producción. Las lecturas son independientes, no transacción atómica. La eliminación de sesión en página no equivale a revocación global JWT.
+
+Auditoría de recuperación independiente: **98/100 LOCAL**, 147/147 pruebas reproducidas sobre los archivos exactos de GitHub; sin hallazgos críticos detectados en ese alcance. No sumar estas pruebas a las remotas ni interpretar el puntaje como porcentaje de proyecto.
+
+**Continuar 4.19:** verificar denegación de otra identidad Firebase QA válida pero fuera de la lista. Separación de identidades y sincronización real aplicación/web siguen pendientes; la matriz acredita autorización de recursos ficticios y transiciones de una misma cuenta, no integración de contenido privado o autorización de lanzamiento. No activar pagos ni modificar producción. Ver [bitácora de evidencia](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/ed1b96ec3437309e6e8e733f7db4d0179fb9610b).
+
+---
+
 # CHAT 6 · Estado de la integración al 30 de diciembre de 2026
 
 **Continuar en CHAT 6, paso 4.18.** El entorno de pruebas responde. La aplicación productiva, sus datos privados, los pagos y el empaquetado continúan fuera de alcance. Esta sección actualiza los informes históricos que siguen.
