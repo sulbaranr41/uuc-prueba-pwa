@@ -1,3 +1,13 @@
+# CHAT 6.1 · Identidad externa denegada · 31-12-2026
+
+**Paso 4.19 aprobado en QA.** Una nueva cuenta ficticia independiente, autenticada con éxito en Firebase QA, recibió IDENTIDAD DENEGADA en membresía, recurso común, Premium y administrador: **4/4**, datos privados bloqueados. Se observó resultado en diagnóstico y fecha de acceso de cuenta nueva en Firebase. No se modificó la lista de acceso ni se otorgó vínculo/rol. Cuenta ficticia retenida sin autorización para regresiones QA. Evidencia en [bitácora](https://github.com/sulbaranr41/uuc-prueba-pwa/commit/3cf9a14cf6c836d788259b569af0057de55d4969).
+
+La matriz autenticada de seis estados (24/24), denegación tras cierre (4/4) y rechazo de identidad independiente (4/4) acumulan **32/32 observaciones remotas nuevas**; todos los datos de membresía temporal restaurados. Las 147 pruebas locales reproducidas y la calificación local 98/100 son evidencias distintas.
+
+Cierre del alcance de membresías ficticias de QA **no equivale a sincronización app/web ni a aprobación de producción**. Pendiente objetivo 7 del CHAT 6, contrato de integración de app/web y pruebas de sincronización de PWA real con fuente autorizada exclusivamente QA; bitácora actualizada y traspaso aún pendiente. No publicar ni habilitar datos privados, pagos o APK.
+ 
+---
+
 # CHAT 6.1 · Matriz autenticada y revocación QA · 31-12-2026
 
 **Secuencia 4.18 APROBADA en QA; integración integral y lanzamiento aún no aprobados.** Versión remota `qa-membresias-2.0.5-secuencia`, con identidad ficticia única, seis rondas sucesivas en una sesión y cuatro respuestas verificadas por ronda.
